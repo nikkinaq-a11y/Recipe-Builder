@@ -1,0 +1,134 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@healthywith.alex",
+  "ingredients": [
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "almond flour",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "protein powder",
+      "note": "unflavored or vanilla",
+      "qty": 0.33,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "cinnamon",
+      "note": "or pumpkin pie spice",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "pumpkin puree",
+      "note": "more for a softer dough",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "vanilla extract",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "cashew butter",
+      "note": "",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "maple syrup",
+      "note": "more if you like it sweeter",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "flaky sea salt",
+      "note": "mixed in and on top",
+      "qty": 1,
+      "store": null,
+      "unit": "pinch"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "mini chocolate chips",
+      "note": "",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Snack",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "42cc494937266348ba1616147cfc5981",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "9d8c7dbd2bf9f94e7789fba7e8b5ec97",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 8,
+  "source": {
+    "url": "https://www.instagram.com/p/DOuCejcjRBV/"
+  },
+  "status": "want",
+  "steps": [
+    "Mix the almond flour, protein powder, cinnamon and salt in a bowl.",
+    "Add the pumpkin, vanilla, cashew butter and maple syrup and stir until a dough forms. Add more pumpkin if it's too stiff.",
+    "Fold in the mini chocolate chips.",
+    "Top with flaky salt and eat with a spoon. Keeps in a jar in the fridge."
+  ],
+  "stores": [],
+  "tags": [
+    "no bake",
+    "fall",
+    "make ahead"
+  ],
+  "time": "10 min",
+  "title": "Pumpkin cookie dough",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

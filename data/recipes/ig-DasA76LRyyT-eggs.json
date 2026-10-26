@@ -1,0 +1,97 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@drhazelwallace",
+  "ingredients": [
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "eggs",
+      "note": "",
+      "qty": 10,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "pesto",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "spinach",
+      "note": "chopped",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "red bell pepper",
+      "note": "diced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "feta",
+      "note": "crumbled",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "olive oil spray",
+      "note": "for the tin",
+      "qty": null,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "f9ab9a11ca8922b6839a545224149f38",
+      "from": "video",
+      "id": "v1"
+    }
+  ],
+  "servings": 12,
+  "source": {
+    "url": "https://www.instagram.com/p/DasA76LRyyT/"
+  },
+  "status": "want",
+  "steps": [
+    "Heat the oven to 350°F and spray a 12-cup muffin tin.",
+    "Whisk the eggs with the pesto, salt and pepper.",
+    "Divide the spinach, red pepper and feta between the cups and pour the egg over.",
+    "Bake 20–25 minutes until set. Cool, then refrigerate for the week."
+  ],
+  "stores": [],
+  "tags": [
+    "meal prep",
+    "mediterranean"
+  ],
+  "time": "30 min",
+  "title": "Pesto, spinach & feta egg cups",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

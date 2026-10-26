@@ -1,0 +1,174 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@healthy_floflo",
+  "ingredients": [
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "peppers",
+      "note": "sliced",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "red onion",
+      "note": "sliced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "garlic",
+      "note": "finely chopped",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Meat & Seafood",
+      "guess": false,
+      "guessNote": "",
+      "item": "chicken breast",
+      "note": "sliced into thin even strips",
+      "qty": 300,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "lime",
+      "note": "juiced",
+      "qty": 0.5,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "oil",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "fajita seasoning",
+      "note": "",
+      "qty": 30,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "yogurt",
+      "note": "for the sauce",
+      "qty": 100,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "garlic powder",
+      "note": "for the sauce",
+      "qty": 0.5,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "salt",
+      "note": "for the sauce",
+      "qty": 0.25,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Bakery",
+      "guess": true,
+      "guessNote": "Caption just says 'wrap'",
+      "item": "wraps",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "Caption lists coriander without an amount",
+      "item": "cilantro",
+      "note": "to serve",
+      "qty": 0.5,
+      "store": null,
+      "unit": "bunch"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "avocado",
+      "note": "to serve",
+      "qty": 0.5,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "920418ce5d1fbb38f69f888d5b69e95f",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "2e3281c67646f574a153b228dc63099b",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 2,
+  "source": {
+    "url": "https://www.instagram.com/p/C7wtv-UI_tn/"
+  },
+  "status": "want",
+  "steps": [
+    "Put the peppers, onion, garlic, chicken, oil, lime juice and fajita seasoning in the air fryer basket and toss with tongs until coated.",
+    "Air-fry at 350°F (180°C) for 12 minutes, mixing halfway.",
+    "Stir the yogurt, garlic powder and salt into a quick sauce.",
+    "Fill the wraps with the chicken and veggies, then top with the yogurt sauce, avocado and cilantro."
+  ],
+  "stores": [],
+  "tags": [
+    "air fryer",
+    "one basket",
+    "quick"
+  ],
+  "time": "20 min",
+  "title": "Air fryer chicken fajitas",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

@@ -1,0 +1,116 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@drhazelwallace",
+  "ingredients": [
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "rolled oats",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Snacks & Drinks",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "pistachios",
+      "note": "chopped",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "mixed seeds",
+      "note": "pumpkin and sunflower",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "olive oil",
+      "note": "",
+      "qty": 3,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "maple syrup",
+      "note": "or honey",
+      "qty": 3,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "cinnamon",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "plain yogurt",
+      "note": "live yogurt",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "raspberries",
+      "note": "or mixed berries",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    }
+  ],
+  "level": "",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "8b267e2088a2a7cbd4e7b559111924ea",
+      "from": "video",
+      "id": "v1"
+    }
+  ],
+  "servings": 4,
+  "source": {
+    "url": "https://www.instagram.com/p/DasA76LRyyT/"
+  },
+  "status": "want",
+  "steps": [
+    "Heat the oven to 325°F. Toss the oats, pistachios, seeds, olive oil, maple syrup and cinnamon on a lined tray.",
+    "Bake 20–25 minutes, stirring halfway, until golden. Cool completely.",
+    "Layer yogurt, berries and granola in jars for the week."
+  ],
+  "stores": [],
+  "tags": [
+    "meal prep",
+    "mediterranean"
+  ],
+  "time": "35 min",
+  "title": "Pistachio granola yogurt parfaits",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

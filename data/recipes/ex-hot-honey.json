@@ -1,0 +1,121 @@
+{
+  "createdAt": "2026-10-24T18:00:00.000Z",
+  "creator": "",
+  "ingredients": [
+    {
+      "aisle": "Meat & Seafood",
+      "guess": false,
+      "guessNote": "",
+      "item": "chicken thighs",
+      "note": "boneless",
+      "qty": 1.5,
+      "store": null,
+      "unit": "lb"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "Hot Honey",
+      "note": "",
+      "qty": 0.25,
+      "store": "Trader Joe's",
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "soy sauce",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "jasmine rice",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cucumber",
+      "note": "sliced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cilantro",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "bunch"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "green onions",
+      "note": "sliced",
+      "qty": 3,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "The reel said \"a sprinkle\", so this is an estimate.",
+      "item": "Everything but the Bagel seasoning",
+      "note": "",
+      "qty": 1,
+      "store": "Trader Joe's",
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "lime",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "loved": true,
+  "mealType": "Dinner",
+  "notes": [],
+  "servings": 4,
+  "source": {
+    "url": ""
+  },
+  "status": "tried",
+  "steps": [
+    "Toss the chicken with soy sauce and half the hot honey. Air fry at 400°F for 18 minutes, flipping once.",
+    "Cook the rice while the chicken goes. Slice the cucumber and green onions and chop the cilantro.",
+    "Slice the chicken and drizzle with the rest of the hot honey.",
+    "Build bowls: rice, chicken, cucumber, herbs, bagel seasoning and a squeeze of lime."
+  ],
+  "stores": [
+    "Trader Joe's"
+  ],
+  "tags": [
+    "example",
+    "meal prep",
+    "air fryer"
+  ],
+  "time": "30 min",
+  "title": "Hot honey chicken bowls",
+  "updatedAt": "2026-10-24T18:00:00.000Z"
+}

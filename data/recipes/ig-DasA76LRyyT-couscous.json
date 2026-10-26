@@ -1,0 +1,154 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@drhazelwallace",
+  "ingredients": [
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "pearl couscous",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "butter beans",
+      "note": "drained",
+      "qty": 1,
+      "store": null,
+      "unit": "can"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "halloumi",
+      "note": "cubed and pan-fried",
+      "qty": 8,
+      "store": null,
+      "unit": "oz"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "olives",
+      "note": "kalamata",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "cherry tomatoes",
+      "note": "halved",
+      "qty": 1,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "cucumber",
+      "note": "diced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "red onion",
+      "note": "diced",
+      "qty": 0.5,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "fresh herbs",
+      "note": "parsley and mint, chopped",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "extra virgin olive oil",
+      "note": "for the dressing",
+      "qty": 3,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "lemon",
+      "note": "juiced, for the dressing",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Snacks & Drinks",
+      "guess": true,
+      "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+      "item": "pistachios",
+      "note": "chopped",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    }
+  ],
+  "level": "",
+  "loved": false,
+  "mealType": "Lunch",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "6a8747ff49b37047eb1ce0956f4992f0",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "fddc56a9699e97f807248280efa826c6",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 4,
+  "source": {
+    "url": "https://www.instagram.com/p/DasA76LRyyT/"
+  },
+  "status": "want",
+  "steps": [
+    "Cook the pearl couscous, drain and let cool.",
+    "Pan-fry the halloumi cubes until golden.",
+    "Shake the olive oil, lemon juice, herbs, salt and pepper into a dressing.",
+    "Combine the couscous, butter beans, tomatoes, cucumber, red onion, olives and halloumi, pour over the dressing and toss.",
+    "Top with pistachios and divide into containers for the week."
+  ],
+  "stores": [],
+  "tags": [
+    "meal prep",
+    "mediterranean"
+  ],
+  "time": "30 min",
+  "title": "Pearl couscous & butter bean salad",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

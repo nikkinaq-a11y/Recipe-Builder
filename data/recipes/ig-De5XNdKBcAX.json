@@ -1,0 +1,95 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@makayla_thomas_fit",
+  "ingredients": [
+    {
+      "aisle": "Snacks & Drinks",
+      "guess": false,
+      "guessNote": "",
+      "item": "Oreo Thins",
+      "note": "2 for the crust, 1 for the middle, 1 on top",
+      "qty": 4,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "Filling is from her cookbook; usual fluff recipe",
+      "item": "Greek yogurt",
+      "note": "for the filling",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "Filling is from her cookbook; usual fluff recipe",
+      "item": "sugar-free chocolate pudding mix",
+      "note": "for the filling",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Frozen",
+      "guess": true,
+      "guessNote": "Filling is from her cookbook; usual fluff recipe",
+      "item": "light whipped topping",
+      "note": "for the filling",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Snacks & Drinks",
+      "guess": false,
+      "guessNote": "",
+      "item": "gummy worms",
+      "note": "for topping",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "95410c118b8711ae20322abd24ae3d35",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "1c4da5a4c9949515e02ba4984805aef3",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 1,
+  "source": {
+    "url": "https://www.instagram.com/p/De5XNdKBcAX/"
+  },
+  "status": "want",
+  "steps": [
+    "Crush 2 Oreo Thins into the bottom of a small glass cup.",
+    "Mix the filling until thick, like a no-bake cheesecake.",
+    "Spread half the filling over the crust.",
+    "Crush 1 more Oreo Thin over the top, then add the rest of the filling.",
+    "Crush the last Oreo Thin on top and add gummy worms. Keep in the fridge."
+  ],
+  "stores": [],
+  "tags": [
+    "no bake",
+    "single serve",
+    "halloween"
+  ],
+  "time": "10 min",
+  "title": "Halloween dirt pudding fluff cups",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

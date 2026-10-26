@@ -1,0 +1,179 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@sportsdietitiantracy",
+  "ingredients": [
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "extra virgin olive oil",
+      "note": "for the vinaigrette",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "water",
+      "note": "for the vinaigrette",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "lemon",
+      "note": "juiced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "Dijon mustard",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "maple syrup",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "salt and pepper",
+      "note": "to taste",
+      "qty": null,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "bell peppers",
+      "note": "diced",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "grape tomatoes",
+      "note": "diced",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "red onion",
+      "note": "finely diced",
+      "qty": 0.5,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Frozen",
+      "guess": false,
+      "guessNote": "",
+      "item": "corn",
+      "note": "frozen or canned",
+      "qty": 1,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "black-eyed peas",
+      "note": "drained and rinsed",
+      "qty": 1,
+      "store": null,
+      "unit": "can"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "black beans",
+      "note": "drained and rinsed",
+      "qty": 1,
+      "store": null,
+      "unit": "can"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cilantro",
+      "note": "chopped",
+      "qty": 1,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Bakery",
+      "guess": false,
+      "guessNote": "",
+      "item": "protein tortillas",
+      "note": "cut into triangles",
+      "qty": 5,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Snack",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "852d3786d285f0859c0a24a1a825ea1d",
+      "from": "video",
+      "id": "v1"
+    }
+  ],
+  "servings": 5,
+  "source": {
+    "url": "https://www.instagram.com/p/C3pwvB3O4Fc/"
+  },
+  "status": "want",
+  "steps": [
+    "Shake the olive oil, water, lemon juice, Dijon, maple syrup, salt and pepper together in a lidded jar.",
+    "Combine the peppers, tomatoes, red onion, corn, black-eyed peas, black beans and cilantro in a big bowl.",
+    "Pour in about ¾ of the vinaigrette and mix. Taste and add more as you like.",
+    "Cut the tortillas into triangles with kitchen scissors and air-fry at 400°F for 6–8 minutes until golden and crispy. Let cool a bit.",
+    "Meal prep: the salad gets better as it sits. Cool the chips on a wire rack before bagging so they don't go soggy."
+  ],
+  "stores": [],
+  "tags": [
+    "meal prep",
+    "air fryer",
+    "make ahead"
+  ],
+  "time": "20 min",
+  "title": "Bean salad dip with crispy tortilla chips",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

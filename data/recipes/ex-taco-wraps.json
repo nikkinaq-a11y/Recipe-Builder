@@ -1,0 +1,97 @@
+{
+  "createdAt": "2026-10-23T18:00:00.000Z",
+  "creator": "",
+  "ingredients": [
+    {
+      "aisle": "Meat & Seafood",
+      "guess": false,
+      "guessNote": "",
+      "item": "ground turkey",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "lb"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "taco seasoning",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "butter lettuce",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "head"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cilantro",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "bunch"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "limes",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "avocado",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "pico de gallo",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    }
+  ],
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "servings": 4,
+  "source": {
+    "url": ""
+  },
+  "status": "tried",
+  "steps": [
+    "Brown the turkey in a skillet, breaking it up as it cooks.",
+    "Stir in the taco seasoning with a splash of water and simmer for 2 minutes.",
+    "Spoon into lettuce cups and top with avocado, pico, cilantro and lime."
+  ],
+  "stores": [],
+  "tags": [
+    "example",
+    "quick"
+  ],
+  "time": "20 min",
+  "title": "Turkey taco lettuce wraps",
+  "updatedAt": "2026-10-23T18:00:00.000Z"
+}

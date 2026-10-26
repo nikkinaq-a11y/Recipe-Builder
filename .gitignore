@@ -1,0 +1,8 @@
+# Whisper speech model (148 MB) — re-download with:
+# curl -L -o importer/models/ggml-base.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
+importer/models/
+
+# Watermarked stock preview (not used; the cropped icons in assets/ are)
+assets/Ingredients1.webp
+
+.DS_Store

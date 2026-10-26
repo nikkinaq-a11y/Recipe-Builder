@@ -1,0 +1,164 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@bakedbymelissa",
+  "ingredients": [
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "lemon",
+      "note": "juiced",
+      "qty": 0.5,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "toasted sesame oil",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "white miso",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "garlic",
+      "note": "grated",
+      "qty": 1,
+      "store": null,
+      "unit": "clove"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "rice vinegar",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "nutritional yeast",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "salt",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "pinch"
+    },
+    {
+      "aisle": "Frozen",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "shelled edamame",
+      "note": "thawed",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "Persian cucumbers",
+      "note": "quartered and chopped to edamame size",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "green onions",
+      "note": "sliced",
+      "qty": 3,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "shown in the video; amount not stated",
+      "item": "sesame seeds",
+      "note": "black and white",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Snacks & Drinks",
+      "guess": true,
+      "guessNote": "She uses the Costco seaweed snacks",
+      "item": "roasted seaweed snacks",
+      "note": "cut into thin strips",
+      "qty": 1,
+      "store": null,
+      "unit": "package"
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Side",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "c4e6058ae8908a7cf3e34cfe741f998e",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "dc82a8f0c0941434fadede1d2ef3c37e",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 2,
+  "source": {
+    "url": "https://www.instagram.com/p/DaBxm8SRspp/"
+  },
+  "status": "want",
+  "steps": [
+    "Whisk the lemon juice, sesame oil, miso, garlic, rice vinegar, nutritional yeast and salt until creamy.",
+    "Add the edamame, chopped cucumber and green onion and toss to coat.",
+    "Sprinkle with black and white sesame seeds.",
+    "Top with thin strips of seaweed snacks right before eating."
+  ],
+  "stores": [],
+  "tags": [
+    "no cook",
+    "snack",
+    "vegetarian"
+  ],
+  "time": "15 min",
+  "title": "Miso edamame cucumber salad",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

@@ -1,0 +1,124 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@zmargotz",
+  "ingredients": [
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "banana",
+      "note": "mashed, fresh or frozen",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "plain Greek yogurt",
+      "note": "",
+      "qty": 0.33,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "almond butter",
+      "note": "or any nut butter",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "scoop chocolate protein powder",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "black cocoa powder",
+      "note": "1–2 tbsp; regular cocoa works",
+      "qty": 1.5,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "salt",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "pinch"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "Toppings are optional and unmeasured",
+      "item": "rainbow candy-coated chocolate chips",
+      "note": "or chocolate chips, nuts, cacao nibs",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "Only needed with some protein powders",
+      "item": "almond flour",
+      "note": "only if it needs thickening",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "d419f22cdef774bbd1aede0af592f888",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "e48dd9bb4fdb0c5ea72751344eb84b0b",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 1,
+  "source": {
+    "url": "https://www.instagram.com/p/DZpenSlxmN3/"
+  },
+  "status": "want",
+  "steps": [
+    "Mix the banana, Greek yogurt and nut butter in a medium bowl.",
+    "Add the protein powder, cocoa and salt and mix again. Thicken with a little almond or oat flour (or more yogurt) if needed.",
+    "Freeze about 10 minutes to firm up, or eat right away.",
+    "Top with your favorite mix-ins."
+  ],
+  "stores": [],
+  "tags": [
+    "no bake",
+    "single serve",
+    "chocolate"
+  ],
+  "time": "10 min",
+  "title": "Cosmic brownie batter",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

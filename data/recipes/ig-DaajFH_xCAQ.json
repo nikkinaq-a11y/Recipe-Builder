@@ -1,0 +1,242 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@jenneatsgoood",
+  "ingredients": [
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "coconut aminos",
+      "note": "or tamari / soy sauce",
+      "qty": 0.33,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "limes",
+      "note": "juiced (about 4 tbsp)",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "maple syrup",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "white miso",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "toasted sesame oil",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "chili garlic sauce",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "fresh ginger",
+      "note": "grated",
+      "qty": 2,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "garlic powder",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "red pepper flakes",
+      "note": "optional",
+      "qty": 0.25,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "extra-firm tofu",
+      "note": "high-protein style, ½-inch cubes",
+      "qty": 16,
+      "store": null,
+      "unit": "oz"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "tapioca flour",
+      "note": "or arrowroot / cornstarch",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Frozen",
+      "guess": false,
+      "guessNote": "",
+      "item": "shelled edamame",
+      "note": "thawed",
+      "qty": 12,
+      "store": null,
+      "unit": "oz"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "mangoes",
+      "note": "diced",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "English cucumber",
+      "note": "diced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "red bell pepper",
+      "note": "diced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "green onions",
+      "note": "sliced, plus more to garnish",
+      "qty": 6,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cilantro",
+      "note": "chopped, plus more to garnish",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "sesame seeds",
+      "note": "optional",
+      "qty": null,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "Served over rice in the video; not in her written recipe",
+      "item": "cooked rice",
+      "note": "to serve",
+      "qty": null,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "level": "",
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [
+    {
+      "date": "2026-10-26",
+      "id": "src1",
+      "kind": "Note",
+      "text": "Amounts from Jenn's website (jenneatsgoood.com), since the post had no recipe."
+    }
+  ],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "7e952dc08096369790bcaf4be9c6d878",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "c05c4e4f7c3fa7923fd90a67c60a0058",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 4,
+  "source": {
+    "url": "https://www.instagram.com/p/DaajFH_xCAQ/"
+  },
+  "status": "want",
+  "steps": [
+    "Heat the oven to 425°F and line a sheet pan with parchment.",
+    "Shake all the sauce ingredients together in a jar. Pour about half into a big bowl.",
+    "Toss the tofu and tapioca flour in the bowl until coated. Spread on the pan with space between pieces and bake about 20 minutes, flipping halfway.",
+    "Meanwhile add the edamame, mango, cucumber, pepper, green onion and cilantro to the same bowl with the rest of the sauce and mix.",
+    "Divide over rice, top with the tofu, and garnish with more green onion, cilantro and sesame seeds."
+  ],
+  "stores": [],
+  "tags": [
+    "meal prep",
+    "vegan",
+    "sheet pan"
+  ],
+  "time": "40 min",
+  "title": "Mango miso edamame salad with crispy tofu",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

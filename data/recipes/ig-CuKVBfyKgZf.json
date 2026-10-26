@@ -1,0 +1,115 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@wellnesswsandra",
+  "ingredients": [
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "oats",
+      "note": "",
+      "qty": 40,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "banana",
+      "note": "plus slices for topping",
+      "qty": 0.5,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "cinnamon",
+      "note": "plus more for topping",
+      "qty": 1,
+      "store": null,
+      "unit": "pinch"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "maple syrup",
+      "note": "or honey",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "water",
+      "note": "",
+      "qty": 100,
+      "store": null,
+      "unit": "ml"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "Greek yogurt",
+      "note": "thick, high-protein style like Fage",
+      "qty": 100,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "sweetener",
+      "note": "optional",
+      "qty": 0.5,
+      "store": null,
+      "unit": "tsp"
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "705387b0226e2d9709cbb075549bc7f7",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "ce5688b587185e73fa82ef3a76a1b17c",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 1,
+  "source": {
+    "url": "https://www.instagram.com/p/CuKVBfyKgZf/"
+  },
+  "status": "want",
+  "steps": [
+    "Mix the oats, water, half banana (mashed in), cinnamon and maple syrup until combined.",
+    "Microwave for 1½ minutes.",
+    "Stir the sweetener into the yogurt and spread it over the oat layer.",
+    "Refrigerate 2 hours or overnight.",
+    "Top with a few banana slices and a sprinkle of cinnamon."
+  ],
+  "stores": [],
+  "tags": [
+    "make ahead",
+    "microwave",
+    "no protein powder"
+  ],
+  "time": "5 min + chilling",
+  "title": "Banana cinnamon overnight oats",
+  "updatedAt": "2026-10-26T22:07:29.965Z"
+}

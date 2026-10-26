@@ -1,0 +1,111 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@jakecohen",
+  "ingredients": [
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "cottage cheese",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "lb"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "maple syrup",
+      "note": "",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "vanilla",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "almond flour",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "vanilla protein powder",
+      "note": "optional",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "dark chocolate chips",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "cup"
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [
+    {
+      "date": "2026-10-26",
+      "id": "src1",
+      "kind": "Note",
+      "text": "Video is Dr. Amy Shah reacting to Jake Cohen's recipe. Amounts are from his published version."
+    }
+  ],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "8e5a487ba45200555c84148f199711a9",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "9d48ba3a754f910a04c52137e2de4b22",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 6,
+  "source": {
+    "url": "https://www.instagram.com/p/C4--uo8RdaI/"
+  },
+  "status": "want",
+  "steps": [
+    "Blend the cottage cheese, maple syrup and vanilla until completely smooth.",
+    "Scrape into a bowl and stir in the almond flour and protein powder.",
+    "Fold in the chocolate chips.",
+    "Eat with a spoon. Keep in an airtight container in the fridge. Don't bake it."
+  ],
+  "stores": [],
+  "tags": [
+    "no bake",
+    "blender",
+    "make ahead"
+  ],
+  "time": "10 min",
+  "title": "Cottage cheese cookie dough",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}

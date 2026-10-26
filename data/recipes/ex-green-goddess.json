@@ -1,0 +1,90 @@
+{
+  "createdAt": "2026-10-25T18:00:00.000Z",
+  "creator": "",
+  "ingredients": [
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "shredded cabbage",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "bag"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cucumbers",
+      "note": "diced",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "green onions",
+      "note": "",
+      "qty": 3,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cilantro",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "bunch"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "Green Goddess Dressing",
+      "note": "",
+      "qty": 1,
+      "store": "Trader Joe's",
+      "unit": "jar"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "lime",
+      "note": "juiced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "loved": false,
+  "mealType": "Lunch",
+  "notes": [],
+  "servings": 4,
+  "source": {
+    "url": ""
+  },
+  "status": "want",
+  "steps": [
+    "Finely chop the cabbage, cucumbers, green onions and cilantro.",
+    "Toss with the dressing and lime juice.",
+    "Eat with chips or split into containers for the week."
+  ],
+  "stores": [
+    "Trader Joe's"
+  ],
+  "tags": [
+    "example",
+    "meal prep",
+    "no cook"
+  ],
+  "time": "15 min",
+  "title": "Green goddess crunch salad",
+  "updatedAt": "2026-10-25T18:00:00.000Z"
+}

@@ -1,0 +1,135 @@
+{
+  "createdAt": "2026-10-26T21:10:00.000Z",
+  "creator": "@thrivekenzie",
+  "ingredients": [
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "pumpkin puree",
+      "note": "",
+      "qty": 180,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "egg whites",
+      "note": "liquid",
+      "qty": 195,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": false,
+      "guessNote": "",
+      "item": "egg",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "arrowroot",
+      "note": "",
+      "qty": 8,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "Caption says vanilla but not how much",
+      "item": "vanilla",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "Caption doesn't give an amount",
+      "item": "pumpkin pie spice",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "salt",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "pinch"
+    },
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "Topping amount not stated",
+      "item": "Greek yogurt",
+      "note": "for topping",
+      "qty": 0.33,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Snacks & Drinks",
+      "guess": true,
+      "guessNote": "Topping amount not stated",
+      "item": "almonds",
+      "note": "diced, for topping",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "8a674ad49a68cc27c6056ccb629a78a0",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "8051947fd27404b04e8f487f75f72b90",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 1,
+  "source": {
+    "url": "https://www.instagram.com/p/DeFaF2kyZBO/"
+  },
+  "status": "want",
+  "steps": [
+    "In a microwave-safe bowl, whisk the pumpkin puree, egg whites, egg, arrowroot, vanilla, pumpkin pie spice and salt until smooth.",
+    "Microwave for 60 seconds, then stir.",
+    "Microwave another 30 to 45 seconds, until set.",
+    "Let it sit for 1 to 2 minutes.",
+    "Top with Greek yogurt and diced almonds."
+  ],
+  "stores": [],
+  "tags": [
+    "microwave",
+    "warm breakfast",
+    "no stove"
+  ],
+  "time": "5 min",
+  "title": "Microwave pumpkin custard",
+  "updatedAt": "2026-10-26T21:10:00.000Z"
+}

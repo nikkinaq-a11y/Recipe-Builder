@@ -1,0 +1,87 @@
+{
+  "createdAt": "2026-10-22T18:00:00.000Z",
+  "creator": "",
+  "ingredients": [
+    {
+      "aisle": "Meat & Seafood",
+      "guess": false,
+      "guessNote": "",
+      "item": "shrimp",
+      "note": "peeled",
+      "qty": 1,
+      "store": null,
+      "unit": "lb"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "chili powder",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "limes",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Bakery",
+      "guess": false,
+      "guessNote": "",
+      "item": "corn tortillas",
+      "note": "",
+      "qty": 8,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "shredded cabbage",
+      "note": "",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "cilantro",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "bunch"
+    }
+  ],
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "servings": 3,
+  "source": {
+    "url": ""
+  },
+  "status": "want",
+  "steps": [
+    "Toss the shrimp with chili powder and the juice of one lime.",
+    "Sear in a hot pan for 2 minutes per side.",
+    "Warm the tortillas and fill with cabbage, shrimp, cilantro and more lime."
+  ],
+  "stores": [],
+  "tags": [
+    "example",
+    "quick"
+  ],
+  "time": "20 min",
+  "title": "Chili-lime shrimp tacos",
+  "updatedAt": "2026-10-22T18:00:00.000Z"
+}

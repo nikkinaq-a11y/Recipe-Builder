@@ -1,0 +1,18 @@
+{
+  "appName": "Recipe Builder",
+  "mainStore": "Vons",
+  "palette": "terracotta",
+  "pantry": [
+    "Olive oil",
+    "Salt",
+    "Black pepper",
+    "Garlic powder"
+  ],
+  "stores": [
+    "Trader Joe's",
+    "Vons",
+    "Whole Foods",
+    "Gelson's",
+    "Harris Teeter"
+  ]
+}

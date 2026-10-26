@@ -1,0 +1,202 @@
+{
+  "createdAt": "2026-10-26T18:30:00.000Z",
+  "creator": "@parsleyandprosecco",
+  "ingredients": [
+    {
+      "aisle": "Meat & Seafood",
+      "guess": false,
+      "guessNote": "",
+      "item": "salmon",
+      "note": "skinned, center cut, cubed",
+      "qty": 2,
+      "store": null,
+      "unit": "lb"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "fresh ginger",
+      "note": "grated (about 1 knob)",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "garlic",
+      "note": "grated",
+      "qty": 5,
+      "store": null,
+      "unit": "clove"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "soy sauce",
+      "note": "for the salmon",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "rice wine vinegar",
+      "note": "for the salmon",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "sesame oil",
+      "note": "for the salmon",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "honey",
+      "note": "",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "sesame seeds",
+      "note": "for the salmon",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "Persian cucumbers",
+      "note": "sliced (4 to 5)",
+      "qty": 4.5,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "soy sauce",
+      "note": "for the cucumber salad",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "sesame oil",
+      "note": "for the cucumber salad",
+      "qty": 0.5,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "rice wine vinegar",
+      "note": "for the cucumber salad",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "sesame seeds",
+      "note": "for the cucumber salad",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "Rice is in the video but not the caption, so the amount is an estimate.",
+      "item": "white rice",
+      "note": "uncooked, to serve",
+      "qty": 2,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "Avocado shows up at the end of the video but isn't in the caption.",
+      "item": "avocado",
+      "note": "sliced, to serve",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "7dc1a675a639c53a7459643778556d94",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "d2b4f2f15d643d3194277a9e65936489",
+      "from": "video",
+      "id": "v2"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "56fe8c87658c050f99a3357883f6489b",
+      "from": "video",
+      "id": "v3"
+    }
+  ],
+  "servings": 4,
+  "source": {
+    "url": "https://www.instagram.com/reel/DeecDpcoCVF/"
+  },
+  "status": "want",
+  "steps": [
+    "Cut the salmon into bite-size cubes and put them in a bowl.",
+    "Start the rice.",
+    "Grate the ginger and garlic, then stir them into the soy sauce, rice wine vinegar, sesame oil and honey.",
+    "Pour the sauce over the salmon and toss to coat.",
+    "Slice the cucumbers and toss with the soy sauce, sesame oil, rice wine vinegar and sesame seeds for the cucumber salad.",
+    "Sear the salmon in a hot pan, then add the rest of the sauce and let it reduce until sticky. Finish with sesame seeds.",
+    "Serve the salmon over rice with the cucumber salad and sliced avocado."
+  ],
+  "stores": [],
+  "tags": [
+    "meal prep",
+    "bowls",
+    "cucumber salad"
+  ],
+  "time": "30 min",
+  "title": "Honey soy salmon bowls",
+  "updatedAt": "2026-10-26T18:30:00.000Z"
+}

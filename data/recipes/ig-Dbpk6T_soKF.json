@@ -1,0 +1,126 @@
+{
+  "createdAt": "2026-10-26T21:10:00.000Z",
+  "creator": "@dandumbrell",
+  "ingredients": [
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "carrots",
+      "note": "peeled, cut into rounds",
+      "qty": 400,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "glutinous rice flour",
+      "note": "200 to 250 g, as needed",
+      "qty": 225,
+      "store": null,
+      "unit": "g"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "garlic",
+      "note": "minced",
+      "qty": 2,
+      "store": null,
+      "unit": "clove"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "spring onions",
+      "note": "finely sliced",
+      "qty": 2,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "red chili flakes",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "neutral oil",
+      "note": "heated until hot",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "soy sauce",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "black vinegar",
+      "note": "or rice vinegar",
+      "qty": 1,
+      "store": null,
+      "unit": "tbsp"
+    }
+  ],
+  "level": "aspirational",
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "b50b1bf46df46b1261ed21674aaed70c",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "8c118ae5793492cef0b7cf7c6fb2e100",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 2,
+  "source": {
+    "url": "https://www.instagram.com/p/Dbpk6T_soKF/"
+  },
+  "status": "want",
+  "steps": [
+    "Put the carrots in a saucepan, just cover with salted water, and boil until fork tender. Drain, then mash or blend until smooth while still hot.",
+    "While it's still warm, mix in 200 g of the rice flour until a dough forms. Add more flour until smooth and not sticky; if it's crumbly, add a little hot water.",
+    "Pinch off small pieces, roll into balls, and press a finger into the center of each to make a button shape.",
+    "Cook in boiling water for about 3 minutes, or until 30 seconds after they float.",
+    "Divide between two bowls and top with the garlic, spring onions and chili flakes.",
+    "Pour the hot oil over the top, stir in the soy sauce and vinegar, toss with the noodles and serve right away."
+  ],
+  "stores": [],
+  "tags": [
+    "homemade noodles",
+    "gluten free",
+    "chili oil"
+  ],
+  "time": "45 min",
+  "title": "Carrot button noodles",
+  "updatedAt": "2026-10-26T21:10:00.000Z"
+}

@@ -1,0 +1,171 @@
+{
+  "createdAt": "2026-10-26T21:10:00.000Z",
+  "creator": "@itsvegansis",
+  "ingredients": [
+    {
+      "aisle": "Dairy & Eggs",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "extra-firm tofu",
+      "note": "pressed, sliced into a slab",
+      "qty": 14,
+      "store": null,
+      "unit": "oz"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "Breading shown in the video; exact coating not given",
+      "item": "panko",
+      "note": "for breading the tofu",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "neutral oil",
+      "note": "for pan-frying",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": true,
+      "guessNote": "She says 3 sheets; size is a guess",
+      "item": "rice paper sheets",
+      "note": "large",
+      "qty": 3,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "large lettuce leaves",
+      "note": "green leaf or romaine, for the outer layer",
+      "qty": 3,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "cucumber",
+      "note": "julienned",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "carrot",
+      "note": "julienned",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "red cabbage",
+      "note": "thinly shredded",
+      "qty": 1,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "avocado",
+      "note": "thinly sliced",
+      "qty": 1,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Produce",
+      "guess": true,
+      "guessNote": "from the video, amount not stated",
+      "item": "green onions",
+      "note": "whole",
+      "qty": 3,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "Sauce recipe is only in her bio link; usual bang bang ratio",
+      "item": "mayo",
+      "note": "for the bang bang sauce",
+      "qty": 0.25,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "Usual bang bang sauce ingredient",
+      "item": "sweet chili sauce",
+      "note": "for the bang bang sauce",
+      "qty": 2,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "Usual bang bang sauce ingredient",
+      "item": "sriracha",
+      "note": "for the bang bang sauce",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    }
+  ],
+  "level": "aspirational",
+  "loved": false,
+  "mealType": "Lunch",
+  "notes": [],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "2638a8fa197712694b50e9d51f0abf9c",
+      "from": "video",
+      "id": "v1"
+    }
+  ],
+  "servings": 2,
+  "source": {
+    "url": "https://www.instagram.com/p/DcBwWYtBwPk/"
+  },
+  "status": "want",
+  "steps": [
+    "Whisk the mayo, sweet chili sauce and sriracha into a bang bang sauce.",
+    "Julienne the cucumber and carrot, shred the red cabbage, and slice the avocado.",
+    "Bread the tofu slab and pan-fry in oil until golden and crispy on both sides, then cut into strips.",
+    "Dip 3 rice paper sheets in water and overlap them on a board to make one big wrapper.",
+    "Layer the lettuce leaves, then the green onions, veggies, avocado and tofu strips.",
+    "Roll it up tightly, tucking in the sides, then cut in half.",
+    "Serve with the bang bang sauce for dunking."
+  ],
+  "stores": [],
+  "tags": [
+    "vegan",
+    "crispy tofu",
+    "no-cook veggies"
+  ],
+  "time": "40 min",
+  "title": "Giant bang bang summer roll",
+  "updatedAt": "2026-10-26T21:10:00.000Z"
+}

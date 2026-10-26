@@ -1,0 +1,36 @@
+{
+  "cells": {
+    "0|dinner": [
+      {
+        "id": "exp1",
+        "kind": "cook",
+        "name": "Hot honey chicken bowls",
+        "rid": "ex-hot-honey"
+      }
+    ],
+    "1|lunch": [
+      {
+        "id": "exp2",
+        "kind": "prep",
+        "name": "Hot honey chicken bowls",
+        "rid": "ex-hot-honey"
+      }
+    ],
+    "2|dinner": [
+      {
+        "id": "exp3",
+        "kind": "cook",
+        "name": "Turkey taco lettuce wraps",
+        "rid": "ex-taco-wraps"
+      }
+    ],
+    "3|lunch": [
+      {
+        "id": "exp4",
+        "kind": "prep",
+        "name": "Turkey taco lettuce wraps",
+        "rid": "ex-taco-wraps"
+      }
+    ]
+  }
+}

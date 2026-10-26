@@ -1,0 +1,152 @@
+{
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@bromabakery",
+  "ingredients": [
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "tahini",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "maple syrup",
+      "note": "",
+      "qty": 0.33,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "vanilla extract",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "cinnamon",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": false,
+      "guessNote": "",
+      "item": "salt",
+      "note": "",
+      "qty": 0.5,
+      "store": null,
+      "unit": "tsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "old-fashioned oats",
+      "note": "",
+      "qty": 1,
+      "store": null,
+      "unit": "cup"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "almond flour",
+      "note": "",
+      "qty": 3,
+      "store": null,
+      "unit": "tbsp"
+    },
+    {
+      "aisle": "Pantry",
+      "guess": false,
+      "guessNote": "",
+      "item": "dark chocolate",
+      "note": "chopped",
+      "qty": 4,
+      "store": null,
+      "unit": "oz"
+    },
+    {
+      "aisle": "Produce",
+      "guess": false,
+      "guessNote": "",
+      "item": "dates",
+      "note": "chopped",
+      "qty": 3,
+      "store": null,
+      "unit": ""
+    },
+    {
+      "aisle": "Spices & Sauces",
+      "guess": true,
+      "guessNote": "Sprinkled on in the video; not in her written recipe",
+      "item": "flaky sea salt",
+      "note": "for topping",
+      "qty": null,
+      "store": null,
+      "unit": ""
+    }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [
+    {
+      "date": "2026-10-26",
+      "id": "src1",
+      "kind": "Note",
+      "text": "Amounts from Broma Bakery's website (bromabakery.com), since the post had no recipe."
+    }
+  ],
+  "photos": [
+    {
+      "added": "2026-10-26",
+      "asset": "22d8de8059d9c439e60eb1f24d4a5066",
+      "from": "video",
+      "id": "v1"
+    },
+    {
+      "added": "2026-10-26",
+      "asset": "486d75a38b010722b2193cce0dad2e48",
+      "from": "video",
+      "id": "v2"
+    }
+  ],
+  "servings": 12,
+  "source": {
+    "url": "https://www.instagram.com/p/CtuxWG-pYqu/"
+  },
+  "status": "want",
+  "steps": [
+    "Heat the oven to 350°F and line a baking sheet with parchment.",
+    "Stir the tahini, maple syrup and vanilla together in a large bowl.",
+    "Mix in the oats, almond flour, salt, cinnamon, dates and chocolate. Let it rest 10 minutes to thicken. Too runny: add 1 tbsp almond flour. Too thick: add 1 tbsp tahini.",
+    "Scoop onto the sheet, flatten each slightly with your palm, and sprinkle with flaky salt.",
+    "Bake 10–12 minutes, until the edges are golden but the centers still look underbaked."
+  ],
+  "stores": [],
+  "tags": [
+    "gluten free",
+    "vegan",
+    "one bowl"
+  ],
+  "time": "30 min",
+  "title": "Tahini oatmeal chocolate chunk cookies",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+}
