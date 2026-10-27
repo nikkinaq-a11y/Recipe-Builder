@@ -43,6 +43,7 @@ main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap:
 .menu button[aria-current="page"] { color: var(--accent); }
 .menu .sub { list-style: none; margin: 6px 0 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 4px; }
 .menu .sub button { font-size: 18px; color: var(--light); }
+.menu .sub button[aria-current] { color: var(--accent); }
 .side .add { margin-top: auto; }
 
 /* Bottom nav (phone) */
@@ -1381,7 +1382,7 @@ function App() {
         <div class="rule"></div>
         <ul class="menu">
           ${nav.map(([k, l]) => html`<li><button aria-current=${current === k ? 'page' : null} onClick=${() => { if (k === 'recipes') setFilter({ ...filter, store: null }); go(k); }}>${l}</button>
-            ${k === 'recipes' ? html`<ul class="sub">${settings.stores.map((s) => html`<li><button onClick=${() => { setFilter({ store: s, meal: 'all', level: null, starred: false }); go('recipes'); }}>${s}</button></li>`)}</ul>` : null}
+            ${k === 'recipes' ? html`<ul class="sub">${Object.entries(MEAL_GROUPS).map(([mk, g]) => html`<li><button aria-current=${view === 'recipes' && filter.meal === mk ? 'true' : null} onClick=${() => { setFilter({ store: null, meal: mk, level: null, starred: false }); go('recipes'); }}>${g.label}</button></li>`)}</ul>` : null}
           </li>`)}
           <li><button aria-current=${current === 'prefs' ? 'page' : null} onClick=${() => go('prefs')}>Settings</button></li>
         </ul>
