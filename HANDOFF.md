@@ -10,7 +10,7 @@ protein or macros. Leave nutrition lines out of captions when importing.
 Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
 
 ## Where things live
-- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (a private claude.ai artifact, version 13)
+- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (a private claude.ai artifact, version 14)
 - **Source:** `app/index.html`, a single file built with Preact + htm from jsDelivr.
   - Update the app by publishing this file to the URL above with the Artifact tool.
   - A new chat must pass `url`. Without it, the publish creates a new artifact instead of updating this one.
@@ -78,6 +78,8 @@ Gotchas:
   - Star, level buttons, servings scaling, highlighted guesses, method, and notes (How I felt / Changes I made /
     Note)
   - Edit, delete, and add to meal plan
+  - **Rewrite method** (on the edit page): sends the ingredients from before and after the edit, the current steps and
+    an optional note to Claude, which rewrites the steps to match. Shows what changed, and Undo puts the old steps back.
   - **Photos gallery** at the bottom: video stills plus "Add my photos" (uploads shrink to 1600px JPEG), with a
     tap-to-view lightbox and remove.
 - **Meal plan:**

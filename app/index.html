@@ -419,6 +419,26 @@ ${String(text).slice(0, 24000)}
 """`;
   return sample.json(prompt, { signal });
 }
+// Rewrites a recipe's method to match edited ingredients
+const ingLine = (i) => [i.qtyText ?? (i.qty == null ? '' : String(i.qty)), i.unit, i.item].filter(Boolean).join(' ') + (i.note ? ', ' + i.note : '');
+async function rewriteSteps({ title, servings, before, after, steps, ask }, signal) {
+  const sample = window.claude?.use ? await window.claude.use('sample') : null;
+  if (!sample) throw { code: 'not_available' };
+  const prompt = `I edited the ingredients of a saved recipe, either because I prefer something different or to fix mistakes from the import. Rewrite the method so it matches the ingredients as they are now.
+
+Recipe: ${title || 'Untitled'} (serves ${servings || 2})
+${before ? 'Ingredients before my edits:\n' + before.map((x) => '- ' + x).join('\n') + '\n' : ''}
+Ingredients now:
+${after.map((x) => '- ' + x).join('\n')}
+
+Current method:
+${steps.length ? steps.map((x, n) => n + 1 + '. ' + x).join('\n') : '(none yet, write one)'}
+${ask ? '\nAlso: ' + ask + '\n' : ''}
+Rules: keep the original steps' wording, order and technique wherever they still fit, and only change what the ingredient edits require (swapped items, new amounts, removed or added ingredients, different prep). Use the new amounts where the steps mention amounts. Every ingredient now listed should be used somewhere; drop anything no longer listed. Keep steps short and plain, one action or two per step. Don't include calories, macros or nutrition numbers.
+
+Reply with only one JSON object: {"steps": [string], "changes": "one short sentence on what you changed"}`;
+  return sample.json(prompt, { signal });
+}
 function cleanRecipe(x, settings, url) {
   const stores = settings.stores;
   const ings = (Array.isArray(x?.ingredients) ? x.ingredients : []).map((i) => ({
@@ -941,6 +961,11 @@ function AddPage({ ctx }) {
   const [busy, setBusy] = useState(null);
   const [err, setErr] = useState('');
   const [draft, setDraft] = useState(editing ? toDraft(editing) : null);
+  // Ingredients as they were before this edit, so a rewrite knows what changed
+  const [origIngs, setOrigIngs] = useState(() => (editing ? (editing.ingredients || []).map(ingLine) : null));
+  const [stepAsk, setStepAsk] = useState('');
+  const [stepBusy, setStepBusy] = useState(null);
+  const [stepMsg, setStepMsg] = useState(null);
   useEffect(() => { lsSet('rb-draft-text', text); }, [text]);
 
   const read = async () => {
@@ -950,13 +975,33 @@ function AddPage({ ctx }) {
     setBusy(ctl);
     try {
       const x = await extractRecipe(text, url.trim(), ctx.settings, ctl.signal);
-      setDraft(toDraft(cleanRecipe(x, ctx.settings, url.trim())));
+      const rec = cleanRecipe(x, ctx.settings, url.trim());
+      setDraft(toDraft(rec));
+      setOrigIngs(rec.ingredients.map(ingLine));
       setStage('edit');
     } catch (e) {
       if (e?.code !== 'cancelled') setErr(SAMPLE_ERRORS[e?.code] || "Something went wrong reading that. Try again, or type the recipe in yourself.");
     } finally { setBusy(null); }
   };
   const set = (patch) => setDraft({ ...draft, ...patch });
+  const redoSteps = async () => {
+    const after = draft.ingredients.filter((i) => i.item.trim()).map(ingLine);
+    if (!after.length) { setStepMsg({ err: 'Add some ingredients first.' }); return; }
+    setStepMsg(null);
+    const ctl = new AbortController();
+    setStepBusy(ctl);
+    const prevText = draft.stepsText;
+    try {
+      const x = await rewriteSteps({ title: draft.title, servings: draft.servings, before: origIngs, after,
+        steps: prevText.split('\n').map((t) => t.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean), ask: stepAsk.trim() }, ctl.signal);
+      const steps = (Array.isArray(x?.steps) ? x.steps : []).map((t) => String(t).trim()).filter(Boolean);
+      if (!steps.length) { setStepMsg({ err: "Claude didn't send back any steps. Try again." }); return; }
+      setDraft((dr) => ({ ...dr, stepsText: steps.join('\n') }));
+      setStepMsg({ ok: String(x?.changes || 'Method rewritten.'), prevText });
+    } catch (e) {
+      if (e?.code !== 'cancelled' && e?.name !== 'AbortError') setStepMsg({ err: { ...PREP_ERRORS, not_available: 'Rewriting the method needs this page open in Claude.', not_granted: "Claude isn't allowed on this page yet, so it can't rewrite the method." }[e?.code] || 'Something went wrong. Try again.' });
+    } finally { setStepBusy(null); }
+  };
   const setIng = (k, patch) => set({ ingredients: draft.ingredients.map((i) => (i.key === k ? { ...i, ...patch } : i)) });
   const save = () => {
     if (!draft.title.trim()) { setErr('Give the recipe a name.'); return; }
@@ -1031,6 +1076,15 @@ function AddPage({ ctx }) {
     <section class="panel white">
       <div class="field"><label class="label" for="esteps">Method, one step per line</label>
         <textarea id="esteps" class="textarea" value=${d.stepsText} onInput=${(e) => set({ stepsText: e.target.value })}></textarea></div>
+      <div class="field"><label class="label" for="eask">Changed the ingredients? Rewrite the method to match</label>
+        <input id="eask" class="input" placeholder="Anything else to change? (optional) Like: bake instead of air fry" value=${stepAsk} onInput=${(e) => setStepAsk(e.target.value)} /></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        ${stepBusy ? html`<button class="btn dark small" disabled><span class="spin"></span> Rewriting the method…</button><button class="btn small" onClick=${() => stepBusy.abort()}>Stop</button>`
+          : html`<button class="btn dark small" onClick=${redoSteps}>Rewrite method</button>`}
+        ${stepMsg?.prevText != null && !stepBusy ? html`<button class="linkbtn" onClick=${() => { set({ stepsText: stepMsg.prevText }); setStepMsg(null); }}>Undo</button>` : null}
+      </div>
+      ${stepMsg?.ok ? html`<p class="muted" style="margin:0" role="status">${stepMsg.ok} Check it over, then save.</p>` : null}
+      ${stepMsg?.err ? html`<div class="banner" role="alert">${stepMsg.err}</div>` : null}
       ${err ? html`<div class="banner" role="alert">${err}</div>` : null}
       <div style="display:flex;flex-wrap:wrap;gap:10px">
         <button class="btn solid" onClick=${save}>Save recipe ${Ico.arrow(34)}</button>
