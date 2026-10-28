@@ -10,7 +10,7 @@ protein or macros. Leave nutrition lines out of captions when importing.
 Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
 
 ## Where things live
-- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (a private claude.ai artifact, version 14)
+- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (a private claude.ai artifact, version 15)
 - **Source:** `app/index.html`, a single file built with Preact + htm from jsDelivr.
   - Update the app by publishing this file to the URL above with the Artifact tool.
   - A new chat must pass `url`. Without it, the publish creates a new artifact instead of updating this one.
@@ -89,6 +89,8 @@ Gotchas:
   - **Plan my prep:** sends the recipes, the week, the day notes and an optional note to Claude (`sample`), and gets back
     prep sessions with tasks plus meals per day, each addable on its own or all at once. Packed lunches are prepped
     and travel-friendly; active days get food before and after. The prompt bans nutrition numbers.
+    Suggestions not yet added also show in the grid as light dashed "Suggested" items: tap to add, × to dismiss
+    (which removes it from `prep.meals`).
   - **Meals that pair up:** recipe pairs that share 2 or more non-pantry ingredients, with fresh items weighted
     double and pairs involving already-planned meals ranked first. Names match loosely (`pairKey`/`pairMatch`:
     "plain Greek yogurt" pairs with "yogurt"). Meal tabs filter the pairs, and no recipe shows in more than 2

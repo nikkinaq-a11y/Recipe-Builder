@@ -160,6 +160,9 @@ main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap:
 .pitem.cook { background: var(--light); }
 .pitem.prep { background: var(--card); border: 2px dashed var(--main); }
 .pitem.snack { background: var(--soft); }
+.pitem.ghost { background: transparent; border: 2px dashed var(--mid); }
+.pitem.ghost .pname { font-weight: 700; }
+.pitem.ghost .pname small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--main); }
 .pitem .pname { flex: 1; min-width: 0; padding: 7px 0 7px 10px; background: none; border: 0; text-align: left; font: inherit; color: var(--dark); cursor: pointer; }
 .pitem .x { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 0; background: transparent; color: var(--dark); font-size: 15px; font-weight: 900; cursor: pointer; }
 .addslot { align-self: flex-start; min-width: 44px; height: 32px; border-radius: 99px; border: 2px dashed var(--mid); background: transparent; color: var(--main); font-size: 17px; font-weight: 900; cursor: pointer; }
@@ -531,6 +534,8 @@ Reply with only one JSON object:
 {"summary": "2 or 3 plain sentences about the week's approach", "sessions": [{"when": "Sunday before", "tasks": [string]}], "meals": [{"day": 0-6, "meal": "breakfast" | "lunch" | "dinner" | "snacks", "rid": recipe id or null, "name": short name when rid is null, "kind": "cook" | "prep" | "snack", "why": "short reason"}]}`;
   return sample.json(prompt, { signal });
 }
+const prepAdded = (cells, m) => (cells[m.day + '|' + m.meal] || []).some((it) => (m.rid ? it.rid === m.rid : it.name === m.name));
+const putPrep = (c, m) => { const k = m.day + '|' + m.meal; (c[k] = c[k] || []).push({ id: uid(), rid: m.rid, name: m.name, kind: m.kind }); };
 function cleanPrep(x, recipes) {
   const meals = (Array.isArray(x?.meals) ? x.meals : []).map((m) => {
     const day = Number(m?.day);
@@ -1293,8 +1298,8 @@ function PrepPlanner({ ctx, mutate }) {
       if (e?.code !== 'cancelled' && e?.name !== 'AbortError') setErr(PREP_ERRORS[e?.code] || 'Something went wrong. Try again.');
     } finally { setBusy(null); }
   };
-  const isAdded = (m) => (cells[m.day + '|' + m.meal] || []).some((it) => (m.rid ? it.rid === m.rid : it.name === m.name));
-  const put = (c, m) => { const k = m.day + '|' + m.meal; (c[k] = c[k] || []).push({ id: uid(), rid: m.rid, name: m.name, kind: m.kind }); };
+  const isAdded = (m) => prepAdded(cells, m);
+  const put = putPrep;
   const addOne = (m) => { mutate((c) => put(c, m)); showToast(m.name + ' added to ' + DAYS[m.day]); };
   const left = prep ? prep.meals.filter((m) => !isAdded(m)) : [];
   const addAll = () => { mutate((c) => left.forEach((m) => put(c, m))); showToast(left.length + ' meals added to your plan'); };
@@ -1364,6 +1369,9 @@ function PlanPage({ ctx }) {
   const toggleKind = (k, id) => mutate((c) => { c[k] = (c[k] || []).map((x) => (x.id === id && x.kind !== 'snack' ? { ...x, kind: x.kind === 'prep' ? 'cook' : 'prep' } : x)); });
   const kindLabel = { cook: 'cook that day', prep: 'prepped ahead or leftovers', snack: 'snack' };
   const days = plan.days || {};
+  const ghosts = (plan.prep?.meals || []).filter((m) => !prepAdded(cells, m));
+  const addGhost = (m) => { mutate((c) => putPrep(c, m)); showToast(m.name + ' added to ' + DAYS[m.day]); };
+  const dismissGhost = (m) => { const next = clone(plan); next.prep = { ...next.prep, meals: next.prep.meals.filter((x) => x.id !== m.id) }; ctx.savePlan(next); };
   const setDay = (i, patch) => {
     const next = clone(plan) || {};
     const o = { ...((next.days || {})[i] || {}), ...patch };
@@ -1407,6 +1415,10 @@ function PlanPage({ ctx }) {
               <button class="pname" title=${it.kind === 'snack' ? '' : 'Tap to switch between cook that day and prepped ahead'} aria-label=${it.name + ', ' + kindLabel[it.kind || 'cook'] + (it.kind === 'snack' ? '' : '. Tap to switch')} onClick=${() => (it.rid && recipes[it.rid] && it.kind === 'snack' ? ctx.openRecipe(it.rid) : toggleKind(k, it.id))}>${it.name}</button>
               <button class="x" aria-label=${'Remove ' + it.name + ' from ' + d + ' ' + ml} onClick=${() => remove(k, it.id)}>×</button>
             </div>`)}
+            ${ghosts.filter((m) => m.day === di && m.meal === mk).map((m) => html`<div class="pitem ghost">
+              <button class="pname" title=${m.why} aria-label=${'Suggested: ' + m.name + '. Tap to add to ' + d + ' ' + ml} onClick=${() => addGhost(m)}><small>Suggested</small>+ ${m.name}</button>
+              <button class="x" aria-label=${'Dismiss suggestion ' + m.name} onClick=${() => dismissGhost(m)}>×</button>
+            </div>`)}
             <button class="addslot" aria-label=${'Add to ' + d + ' ' + ml} onClick=${() => add(di, mk)}>+</button>
           </div>`; })}
         `)}
@@ -1416,6 +1428,7 @@ function PlanPage({ ctx }) {
       <span><i class="sw" style="background:var(--light)"></i>Cook that day</span>
       <span><i class="sw" style="border:2px dashed var(--main)"></i>Prepped ahead or leftovers (tap a meal to switch; these don't add groceries twice)</span>
       <span><i class="sw" style="background:var(--soft)"></i>Snack</span>
+      <span><i class="sw" style="border:2px dashed var(--mid)"></i>Suggested by Plan my prep (tap to add, × to dismiss)</span>
     </div>
     <${PrepPlanner} ctx=${ctx} mutate=${mutate} />
     <${MealPairs} ctx=${ctx} mutate=${mutate} />
