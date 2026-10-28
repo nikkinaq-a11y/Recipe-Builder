@@ -10,7 +10,7 @@ protein or macros. Leave nutrition lines out of captions when importing.
 Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
 
 ## Where things live
-- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (a private claude.ai artifact, version 11)
+- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (a private claude.ai artifact, version 13)
 - **Source:** `app/index.html`, a single file built with Preact + htm from jsDelivr.
   - Update the app by publishing this file to the URL above with the Artifact tool.
   - A new chat must pass `url`. Without it, the publish creates a new artifact instead of updating this one.
@@ -34,6 +34,8 @@ Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
   - IDs: imports are `ig-<post code>`; the examples are `ex-*`, tagged "example", and can be removed in Settings.
 - `plans/<Monday ISO date>`: `cells` keyed `"<dayIndex>|<breakfast|lunch|dinner|snacks>"`, each a list of
   `{id, rid, name, kind: cook|prep|snack}`
+  - `days`: keyed by day index, `{pack, active, activity}` (packed-lunch / active-day notes)
+  - `prep`: the last Claude prep suggestion, `{summary, sessions: [{when, tasks}], meals: [{id, day, meal, rid, name, kind, why}], at}`
 - `grocery/<Monday ISO date>`: `{checked, extras, out}`
 - `imports/<id>`: `{url, status: waiting|working|done|failed, recipeId, error, createdAt}`
 - Every write to an existing doc needs `if_version`. Batch writes when there are several.
@@ -81,8 +83,14 @@ Gotchas:
 - **Meal plan:**
   - a 7-day × 4-meal grid with week navigation
   - tap an item to switch between cook and prepped/leftover
+  - a "My day" row: Pack lunch and Active toggles per day, with a short activity note
+  - **Plan my prep:** sends the recipes, the week, the day notes and an optional note to Claude (`sample`), and gets back
+    prep sessions with tasks plus meals per day, each addable on its own or all at once. Packed lunches are prepped
+    and travel-friendly; active days get food before and after. The prompt bans nutrition numbers.
   - **Meals that pair up:** recipe pairs that share 2 or more non-pantry ingredients, with fresh items weighted
-    double and pairs involving already-planned meals ranked first. "Add both" puts different meals on the same day
+    double and pairs involving already-planned meals ranked first. Names match loosely (`pairKey`/`pairMatch`:
+    "plain Greek yogurt" pairs with "yogurt"). Meal tabs filter the pairs, and no recipe shows in more than 2
+    pairs until the rest are shown. "Add both" puts different meals on the same day
     and the same meal on back-to-back days.
 - **Grocery list:**
   - combines ingredients across recipes with unit conversion

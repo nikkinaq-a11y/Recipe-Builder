@@ -163,6 +163,17 @@ main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap:
 .pitem .pname { flex: 1; min-width: 0; padding: 7px 0 7px 10px; background: none; border: 0; text-align: left; font: inherit; color: var(--dark); cursor: pointer; }
 .pitem .x { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 0; background: transparent; color: var(--dark); font-size: 15px; font-weight: 900; cursor: pointer; }
 .addslot { align-self: flex-start; min-width: 44px; height: 32px; border-radius: 99px; border: 2px dashed var(--mid); background: transparent; color: var(--main); font-size: 17px; font-weight: 900; cursor: pointer; }
+.plan-grid .dayopts { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 0; border-bottom: 2px solid var(--light); }
+.dtog { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 99px; border: 1.5px solid var(--main); background: transparent; color: var(--dark); font-size: 11px; font-weight: 800; cursor: pointer; }
+.dtog[aria-pressed="true"] { background: var(--main); border-color: var(--main); color: #fff; }
+.dayopts .input { font-size: 12px; padding: 4px 8px; min-height: 30px; border-radius: 10px; border-width: 1.5px; }
+.prep-sessions { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.prep-sessions .pair ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+.prep-days { display: flex; flex-direction: column; gap: 14px; }
+.prep-day { display: flex; flex-direction: column; gap: 6px; }
+.prep-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 18px; background: var(--light); }
+.prep-row .txt { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.prep-row .t { font-weight: 800; }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; font-weight: 700; padding: 0 4px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
@@ -447,6 +458,73 @@ const SAMPLE_ERRORS = {
   prompt_too_large: 'That text is too long. Paste just the recipe part.',
   session_expired: 'Sign in to Claude again, then retry.',
 };
+
+const PREP_ERRORS = {
+  not_available: 'Prep suggestions need this page open in Claude.',
+  not_granted: "Claude isn't allowed on this page yet, so it can't suggest prep.",
+  sampling_disabled: "Claude isn't available on this account.",
+  rate_limited: 'Too many requests right now. Wait a minute and try again.',
+  invalid_json: "Claude's answer didn't come through right. Try again.",
+  prompt_too_large: 'Too many recipes to send at once. Remove a few examples in Settings and try again.',
+  session_expired: 'Sign in to Claude again, then retry.',
+};
+// Asks Claude for a week of prep: what to cook when, what to batch ahead, and which meals go where
+async function suggestPrep({ recipes, plan, week, settings, prepDay, extra }, signal) {
+  const sample = window.claude?.use ? await window.claude.use('sample') : null;
+  if (!sample) throw { code: 'not_available' };
+  const cells = plan.cells || {};
+  const days = plan.days || {};
+  const lib = Object.values(recipes).map((r) => ({
+    id: r.id, title: r.title, meal: r.mealType || '', level: r.level || '', time: r.time || '', servings: r.servings || 2,
+    starred: !!r.loved, tags: (r.tags || []).filter((t) => t !== 'example'),
+    ingredients: (r.ingredients || []).map((i) => i.item).join(', '),
+  }));
+  const weekInfo = DAYS.map((d, i) => {
+    const o = days[i] || {};
+    const planned = MEALS.map(([mk, ml]) => (cells[i + '|' + mk] || []).map((it) => ml + ': ' + it.name + (it.kind === 'prep' ? ' (prepped/leftovers)' : ''))).flat();
+    return { day: i, name: d + ' ' + fmtShort(parseIso(addDaysIso(week, i))), packLunch: !!o.pack, active: o.active ? o.activity || 'yes' : '', alreadyPlanned: planned };
+  });
+  const when = prepDay < 0 ? 'the Sunday before the week starts' : DAYS[prepDay];
+  const prompt = `You plan meal prep for one person's week. They save recipes from Instagram and want to cook less often, waste less and keep shopping simple.
+
+My recipes (use these ids):
+${JSON.stringify(lib)}
+
+Pantry staples I always have: ${(settings.pantry || []).join(', ') || 'none listed'}.
+
+My week (day 0 is Monday):
+${JSON.stringify(weekInfo)}
+
+Main prep time: ${when}.
+${extra ? 'Notes from me: ' + extra + '\n' : ''}
+How to plan:
+- Fill empty meal slots only. Never change or repeat what's already planned. You don't have to fill every slot; leave a slot empty if my notes say I'm eating out or it doesn't make sense.
+- Packed-lunch days: lunch has to travel to work. Pick things that hold up in a container and eat well cold or reheated, prepped ahead (kind "prep").
+- Active days: account for the activity. Put something satisfying and easy to grab before it and a hearty meal or snack after it, and say why in "why" (mention the activity). Snacks can be recipes or simple foods by name.
+- Batch cook: one batch of a recipe covers about as many meals as its servings. Spread a batch across days as leftovers. Prefer recipes that share fresh ingredients so produce gets used up. Use breakfast, lunch and snack recipes too, not just dinners.
+- Kinds: "cook" means cooked fresh that day (it adds groceries). "prep" means made during a prep session or leftovers from a batch (it doesn't add groceries again, the first batch already did). "snack" for anything in the snacks slot. If a recipe is cooked in a prep session, every meal from that batch is "prep".
+- Keep aspirational recipes for days with more time. Easy ones suit busy or active days. Lean toward starred recipes.
+- Prep sessions: 1 to 3, each with when it happens and short, concrete tasks in order (like "Bake the egg cups and portion into 4 containers").
+- Never mention calories, macros, protein amounts or any nutrition numbers.
+
+Reply with only one JSON object:
+{"summary": "2 or 3 plain sentences about the week's approach", "sessions": [{"when": "Sunday before", "tasks": [string]}], "meals": [{"day": 0-6, "meal": "breakfast" | "lunch" | "dinner" | "snacks", "rid": recipe id or null, "name": short name when rid is null, "kind": "cook" | "prep" | "snack", "why": "short reason"}]}`;
+  return sample.json(prompt, { signal });
+}
+function cleanPrep(x, recipes) {
+  const meals = (Array.isArray(x?.meals) ? x.meals : []).map((m) => {
+    const day = Number(m?.day);
+    const meal = MEALS.some(([k]) => k === m?.meal) ? m.meal : null;
+    const rid = recipes[m?.rid] ? m.rid : null;
+    const name = rid ? recipes[rid].title : String(m?.name || '').trim();
+    const kind = meal === 'snacks' ? 'snack' : m?.kind === 'prep' ? 'prep' : 'cook';
+    return Number.isInteger(day) && day >= 0 && day < 7 && meal && name ? { id: uid(), day, meal, rid, name, kind, why: String(m?.why || '') } : null;
+  }).filter(Boolean).slice(0, 40);
+  const sessions = (Array.isArray(x?.sessions) ? x.sessions : []).map((p) => ({
+    when: String(p?.when || 'Prep'), tasks: (Array.isArray(p?.tasks) ? p.tasks : []).map(String).filter(Boolean).slice(0, 12),
+  })).filter((p) => p.tasks.length).slice(0, 3);
+  return { summary: String(x?.summary || ''), sessions, meals, at: new Date().toISOString() };
+}
 
 // ---------- planning / grocery logic ----------
 function planRecipeIds(plan) {
@@ -1013,17 +1091,41 @@ function ImportQueue({ ctx }) {
 // waste); pairs with one recipe already planned rank higher.
 const FRESH_AISLES = ['Produce', 'Meat & Seafood', 'Dairy & Eggs', 'Bakery'];
 const MEAL_SLOT = { Breakfast: 'breakfast', Lunch: 'lunch', Dinner: 'dinner', Side: 'dinner', Snack: 'snacks', Dessert: 'snacks' };
+// Looser names for pairing only: "plain Greek yogurt" pairs with "yogurt", "rolled oats" with "oats"
+const PAIR_DROP = new Set(['plain', 'rolled', 'old', 'fashioned', 'quick', 'persian', 'english', 'extra', 'firm', 'shelled', 'toasted',
+  'light', 'mini', 'baby', 'virgin', 'unsweetened', 'nonfat', 'whole', 'frozen', 'canned', 'dried', 'natural', 'regular', 'large', 'leaf']);
+const PAIR_ALIAS = { 'spring onion': 'green onion', scallion: 'green onion', 'vanilla extract': 'vanilla', 'egg white': 'egg', 'bell pepper': 'pepper', 'red bell pepper': 'pepper' };
+// Too broad to pair on alone ("oil" shouldn't pair "sesame oil" with "olive oil")
+const PAIR_GENERIC = new Set(['oil', 'sauce', 'powder', 'flour', 'seasoning', 'vinegar', 'chip', 'butter', 'seed', 'cheese', 'milk', 'paste', 'mix', 'juice', 'sugar', 'spice', 'herb']);
+const PAIR_SKIP = new Set(['water', 'ice', 'salt', 'salt pepper', 'neutral oil', 'oil']);
+function pairKey(n) {
+  const k = n.split(' ').filter((w) => !PAIR_DROP.has(w)).join(' ') || n;
+  return PAIR_ALIAS[k] || k;
+}
+function pairMatch(x, y) {
+  if (x === y) return true;
+  const [s, l] = x.length < y.length ? [x, y] : [y, x];
+  return !PAIR_GENERIC.has(s) && (' ' + l).endsWith(' ' + s);
+}
 function mealPairs(recipes, settings, planned) {
   const sets = Object.values(recipes).map((r) => {
     const m = new Map();
-    (r.ingredients || []).forEach((i) => { const n = normName(i.item); if (n && !pantryMatch(n, settings) && !m.has(n)) m.set(n, { name: i.item, fresh: FRESH_AISLES.includes(i.aisle) }); });
+    (r.ingredients || []).forEach((i) => {
+      const n = normName(i.item);
+      if (!n || PAIR_SKIP.has(n) || pantryMatch(n, settings)) return;
+      const k = pairKey(n);
+      const prev = m.get(k);
+      if (!prev) m.set(k, { name: i.item, fresh: FRESH_AISLES.includes(i.aisle) });
+      else prev.fresh = prev.fresh || FRESH_AISLES.includes(i.aisle);
+    });
     return [r, m];
   });
   const out = [];
   for (let i = 0; i < sets.length; i++) for (let j = i + 1; j < sets.length; j++) {
     const [a, ma] = sets[i], [b, mb] = sets[j];
     if (planned.has(a.id) && planned.has(b.id)) continue;
-    const hits = [...ma.keys()].filter((n) => mb.has(n)).map((n) => ({ ...ma.get(n), fresh: ma.get(n).fresh || mb.get(n).fresh }));
+    const hits = [];
+    for (const [ka, va] of ma) for (const [kb, vb] of mb) if (pairMatch(ka, kb)) { hits.push({ name: (ka.length <= kb.length ? va : vb).name, fresh: va.fresh || vb.fresh }); break; }
     if (hits.length < 2) continue;
     hits.sort((u, v) => v.fresh - u.fresh);
     const shared = hits.map((h) => h.name.toLowerCase());
@@ -1034,6 +1136,15 @@ function mealPairs(recipes, settings, planned) {
   }
   return out.sort((p, q) => q.score - p.score || p.a.title.localeCompare(q.a.title));
 }
+// Spread the list so one recipe (or one meal) doesn't fill every slot: at most two pairs per recipe until the rest run out
+function spreadPairs(pairs) {
+  const seen = {}, first = [], rest = [];
+  for (const p of pairs) {
+    const ok = (seen[p.a.id] || 0) < 2 && (seen[p.b.id] || 0) < 2;
+    if (ok) { seen[p.a.id] = (seen[p.a.id] || 0) + 1; seen[p.b.id] = (seen[p.b.id] || 0) + 1; first.push(p); } else rest.push(p);
+  }
+  return first.concat(rest);
+}
 function plannedDay(cells, rid) {
   for (const k of Object.keys(cells)) if (cells[k].some((x) => x.rid === rid)) return Number(k.split('|')[0]);
   return null;
@@ -1043,7 +1154,13 @@ function MealPairs({ ctx, mutate }) {
   const cells = plan.cells || {};
   const [day, setDay] = useState(0);
   const [more, setMore] = useState(false);
-  const pairs = useMemo(() => mealPairs(recipes, settings, planRecipeIds(plan)), [recipes, settings, plan]);
+  const [meal, setMeal] = useState('all');
+  const allPairs = useMemo(() => mealPairs(recipes, settings, planRecipeIds(plan)), [recipes, settings, plan]);
+  const pairs = useMemo(() => {
+    if (meal === 'all') return spreadPairs(allPairs);
+    const types = MEAL_GROUPS[meal].types;
+    return spreadPairs(allPairs.filter((p) => types.includes(p.a.mealType) || types.includes(p.b.mealType)));
+  }, [allPairs, meal]);
   if (Object.keys(recipes).length < 2) return null;
   const place = (c, d, r) => {
     const slot = MEAL_SLOT[r.mealType] || 'dinner';
@@ -1078,6 +1195,10 @@ function MealPairs({ ctx, mutate }) {
           ${DAYS.map((d, i) => { const dt = new Date(wkStart); dt.setDate(dt.getDate() + i); return html`<option value=${i}>${d} ${fmtShort(dt)}</option>`; })}
         </select></div>
     </div>
+    <div class="tabs" role="tablist" aria-label="Pairs for">
+      <button role="tab" aria-selected=${meal === 'all'} onClick=${() => setMeal('all')}>All</button>
+      ${Object.entries(MEAL_GROUPS).map(([k, g]) => html`<button role="tab" aria-selected=${meal === k} onClick=${() => setMeal(k)}>${g.label}</button>`)}
+    </div>
     ${shown.length ? html`<div class="pairs">${shown.map((p) => html`<div class="pair">
       ${p.planned ? html`<span class="chip acc" style="align-self:flex-start">Goes with your plan</span>` : null}
       <div class="names">
@@ -1090,7 +1211,82 @@ function MealPairs({ ctx, mutate }) {
       <div class="acts"><button class="btn dark small" onClick=${() => addPair(p)}>${p.planned ? 'Add ' + p.b.title : 'Add both to plan'}</button></div>
     </div>`)}</div>
     ${pairs.length > 6 ? html`<button class="linkbtn" style="align-self:flex-start" onClick=${() => setMore(!more)}>${more ? 'Show fewer' : 'Show more pairs'}</button>` : null}`
+    : meal !== 'all' ? html`<p class="muted" style="margin:0">No ${MEAL_GROUPS[meal].label.toLowerCase()} recipes share two or more ingredients with another recipe yet.</p>`
     : html`<p class="muted" style="margin:0">None of your recipes share two or more ingredients yet (not counting pantry staples). Save a few more and pairs show up here.</p>`}
+  </section>`;
+}
+
+function PrepPlanner({ ctx, mutate }) {
+  const { plan, recipes, settings, week } = ctx;
+  const cells = plan.cells || {};
+  const prep = plan.prep;
+  const [prepDay, setPrepDay] = useState(-1);
+  const [extra, setExtra] = useState('');
+  const [busy, setBusy] = useState(null);
+  const [err, setErr] = useState('');
+  if (!Object.keys(recipes).length) return null;
+  const savePrep = (p) => { const next = clone(plan) || {}; if (p) next.prep = p; else delete next.prep; ctx.savePlan(next); };
+  const run = async () => {
+    setErr('');
+    const ctl = new AbortController();
+    setBusy(ctl);
+    try {
+      const x = await suggestPrep({ recipes, plan, week, settings, prepDay, extra: extra.trim() }, ctl.signal);
+      const p = cleanPrep(x, recipes);
+      if (!p.meals.length && !p.sessions.length) setErr("Claude didn't come back with any suggestions. Try again, or add a note about what you want.");
+      else savePrep(p);
+    } catch (e) {
+      if (e?.code !== 'cancelled' && e?.name !== 'AbortError') setErr(PREP_ERRORS[e?.code] || 'Something went wrong. Try again.');
+    } finally { setBusy(null); }
+  };
+  const isAdded = (m) => (cells[m.day + '|' + m.meal] || []).some((it) => (m.rid ? it.rid === m.rid : it.name === m.name));
+  const put = (c, m) => { const k = m.day + '|' + m.meal; (c[k] = c[k] || []).push({ id: uid(), rid: m.rid, name: m.name, kind: m.kind }); };
+  const addOne = (m) => { mutate((c) => put(c, m)); showToast(m.name + ' added to ' + DAYS[m.day]); };
+  const left = prep ? prep.meals.filter((m) => !isAdded(m)) : [];
+  const addAll = () => { mutate((c) => left.forEach((m) => put(c, m))); showToast(left.length + ' meals added to your plan'); };
+  const mealLabel = Object.fromEntries(MEALS);
+  const kindNote = { cook: 'cook that day', prep: 'prepped ahead', snack: 'snack' };
+  const byDay = prep ? DAYS.map((d, i) => [i, prep.meals.filter((m) => m.day === i)]).filter(([, ms]) => ms.length) : [];
+  const days = plan.days || {};
+  const noted = DAYS.filter((d, i) => days[i]?.pack || days[i]?.active).length;
+  return html`<section class="panel white" aria-labelledby="prep-h">
+    <div class="panel-head" style="align-items:flex-end;flex-wrap:wrap;gap:12px">
+      <div><h2 id="prep-h">Plan my prep</h2>
+        <p class="muted" style="margin:4px 0 0">Claude looks at your week, including packed lunches, active days and what's already planned, and suggests what to batch cook, when to prep, and which meals go where.${noted ? '' : ' Mark packed-lunch and active days in the plan above first.'}</p></div>
+    </div>
+    <div class="inline-form">
+      <div class="field" style="flex:0 0 auto"><label class="label" for="pprep">Main prep day</label>
+        <select id="pprep" class="select" value=${prepDay} onChange=${(e) => setPrepDay(Number(e.target.value))}>
+          <option value="-1">Sunday before</option>
+          ${DAYS.map((d, i) => html`<option value=${i}>${d} ${fmtShort(parseIso(addDaysIso(week, i)))}</option>`)}
+        </select></div>
+      <div class="field"><label class="label" for="pextra">Anything else? (optional)</label>
+        <input id="pextra" class="input" placeholder="Out for dinner Friday, want to use up spinach" value=${extra} onInput=${(e) => setExtra(e.target.value)} /></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      ${busy ? html`<button class="btn dark" disabled><span class="spin"></span> Planning your week…</button><button class="btn" onClick=${() => busy.abort()}>Cancel</button>`
+        : html`<button class="btn dark" onClick=${run}>${prep ? 'Suggest again' : 'Suggest my prep'}</button>`}
+      ${prep && !busy ? html`<button class="linkbtn" onClick=${() => savePrep(null)}>Clear suggestions</button>` : null}
+    </div>
+    ${err ? html`<p role="alert" style="margin:0;font-weight:700;color:#9B2C1F">${err}</p>` : null}
+    ${prep ? html`
+      ${prep.summary ? html`<p style="margin:0;font-weight:600;line-height:1.45">${prep.summary}</p>` : null}
+      ${prep.sessions.length ? html`<div class="prep-sessions">${prep.sessions.map((p) => html`<div class="pair">
+        <span class="label">${p.when}</span>
+        <ul>${p.tasks.map((t) => html`<li>${t}</li>`)}</ul>
+      </div>`)}</div>` : null}
+      ${byDay.length ? html`<div class="prep-days">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 class="h3" style="margin:0">Suggested meals</h3>
+          ${left.length ? html`<button class="btn solid small" onClick=${addAll}>Add all ${left.length} to plan</button>` : html`<span class="chip acc">All added</span>`}</div>
+        ${byDay.map(([i, ms]) => html`<div class="prep-day">
+          <span class="label">${DAYS[i]} ${fmtShort(parseIso(addDaysIso(week, i)))}${days[i]?.pack ? ' · packed lunch' : ''}${days[i]?.active ? ' · ' + (days[i].activity || 'active') : ''}</span>
+          ${ms.map((m) => html`<div class="prep-row">
+            <span class="txt"><span class="t">${mealLabel[m.meal]}: ${m.rid ? html`<button class="linkbtn" style="text-decoration:none" onClick=${() => ctx.openRecipe(m.rid)}>${m.name}</button>` : m.name}</span>
+              <span class="muted">${kindNote[m.kind]}${m.why ? ' · ' + m.why : ''}</span></span>
+            ${isAdded(m) ? html`<span class="chip line">Added</span>` : html`<button class="btn small" onClick=${() => addOne(m)}>Add</button>`}
+          </div>`)}
+        </div>`)}
+      </div>` : null}` : null}
   </section>`;
 }
 
@@ -1113,6 +1309,14 @@ function PlanPage({ ctx }) {
   const remove = (k, id) => mutate((c) => { c[k] = (c[k] || []).filter((x) => x.id !== id); if (!c[k].length) delete c[k]; });
   const toggleKind = (k, id) => mutate((c) => { c[k] = (c[k] || []).map((x) => (x.id === id && x.kind !== 'snack' ? { ...x, kind: x.kind === 'prep' ? 'cook' : 'prep' } : x)); });
   const kindLabel = { cook: 'cook that day', prep: 'prepped ahead or leftovers', snack: 'snack' };
+  const days = plan.days || {};
+  const setDay = (i, patch) => {
+    const next = clone(plan) || {};
+    const o = { ...((next.days || {})[i] || {}), ...patch };
+    next.days = { ...(next.days || {}), [i]: o };
+    if (!o.pack && !o.active) delete next.days[i];
+    ctx.savePlan(next);
+  };
   return html`
     <${TopBar} left=${weekLabel(week)} ctx=${ctx} />
     <div class="head-row">
@@ -1136,6 +1340,12 @@ function PlanPage({ ctx }) {
       <div class="plan-grid">
         <span></span>
         ${DAYS.map((d, i) => { const iso = addDaysIso(week, i); return html`<div class=${'dh' + (iso === todayIso ? ' today' : '')}><span class="d">${d}</span><span class="muted">${fmtShort(parseIso(iso))}</span></div>`; })}
+        <span class="label rl">My day</span>
+        ${DAYS.map((d, i) => { const o = days[i] || {}; return html`<div class="dayopts">
+          <button class="dtog" aria-pressed=${!!o.pack} onClick=${() => setDay(i, { pack: !o.pack })}>${o.pack ? '✓ ' : ''}Pack lunch</button>
+          <button class="dtog" aria-pressed=${!!o.active} onClick=${() => setDay(i, { active: !o.active })}>${o.active ? '✓ ' : ''}Active</button>
+          ${o.active ? html`<label class="sr" for=${'act' + i}>${'Activity on ' + d}</label><input id=${'act' + i} class="input" placeholder="Run, soccer…" value=${o.activity || ''} onChange=${(e) => setDay(i, { activity: e.target.value.trim() })} />` : null}
+        </div>`; })}
         ${MEALS.map(([mk, ml]) => html`
           <span class="label rl">${ml}</span>
           ${DAYS.map((d, di) => { const k = di + '|' + mk; return html`<div class="cell">
@@ -1153,6 +1363,7 @@ function PlanPage({ ctx }) {
       <span><i class="sw" style="border:2px dashed var(--main)"></i>Prepped ahead or leftovers (tap a meal to switch; these don't add groceries twice)</span>
       <span><i class="sw" style="background:var(--soft)"></i>Snack</span>
     </div>
+    <${PrepPlanner} ctx=${ctx} mutate=${mutate} />
     <${MealPairs} ctx=${ctx} mutate=${mutate} />
     <div><button class="btn solid" onClick=${() => ctx.go('grocery')}>Build grocery list ${Ico.arrow(34)}</button></div>`;
 }
