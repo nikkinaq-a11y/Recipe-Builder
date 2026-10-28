@@ -70,7 +70,7 @@ Gotchas:
   - meal tabs (All / Breakfast / Lunch / Dinner / Snacks, where Desserts go under Snacks and Sides under both
     Lunch and Dinner)
   - store buttons
-  - Starred, Easy and Aspirational filters, with starred recipes listed first
+  - a Starred filter, with starred recipes listed first. Easy / Aspirational show as labels on recipes, not filters.
   - The side menu under Recipes links to the four meal tabs.
 - **Recipe page:**
   - Star, level buttons, servings scaling, highlighted guesses, method, and notes (How I felt / Changes I made /

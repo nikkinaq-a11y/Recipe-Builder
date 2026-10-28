@@ -87,7 +87,7 @@ main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap:
 .btn:disabled { opacity: .55; cursor: default; }
 .btn.danger { border-color: #9B2C1F; color: #9B2C1F; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; color: inherit; }
-.toggle { padding: 8px 14px; border-radius: 99px; border: 2px solid var(--dark); background: transparent; color: var(--dark); font-size: 13px; font-weight: 800; cursor: pointer; min-height: 38px; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 99px; border: 2px solid var(--dark); background: transparent; color: var(--dark); font-size: 13px; font-weight: 800; cursor: pointer; min-height: 38px; }
 .toggle[aria-pressed="true"] { background: var(--dark); color: #fff; }
 .tabs { display: flex; gap: 18px; flex-wrap: wrap; }
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0 0 4px; font-size: 22px; font-weight: 900; letter-spacing: -.04em; color: var(--main); cursor: pointer; }
@@ -567,16 +567,18 @@ function RecipeCard({ r, why, onOpen }) {
     ${why ? html`<span class="why">${why}</span>` : null}
     <span class="chips" style="justify-content:center">
       ${(r.stores || []).slice(0, 1).map((s) => html`<span class="chip">${s}</span>`)}
+      ${LEVELS[r.level] ? html`<span class="chip acc">${LEVELS[r.level]}</span>` : null}
       ${isExample(r) ? html`<span class="chip acc">Example</span>` : null}
     </span>
   </button>`;
 }
 function RecipeRow({ r, onOpen, right }) {
-  const meta = [(r.stores || [])[0] || 'Any store', r.time, r.mealType, LEVELS[r.level]].filter(Boolean).join(' · ');
+  const meta = [(r.stores || [])[0] || 'Any store', r.time, r.mealType].filter(Boolean).join(' · ');
   const guesses = (r.ingredients || []).filter((i) => i.guess).length;
   return html`<li><button class="rowbtn" onClick=${onOpen}>
     <span class="thumb">${r.source?.url ? Ico.play() : Ico.bowl(22)}</span>
     <span class="txt"><span class="t">${r.title}</span><span class="muted">${meta}</span></span>
+    ${LEVELS[r.level] ? html`<span class="chip acc">${LEVELS[r.level]}</span>` : null}
     ${guesses ? html`<span class="chip acc">Check ${guesses} ${guesses > 1 ? 'guesses' : 'guess'}</span>` : null}
     ${isExample(r) ? html`<span class="chip acc">Example</span>` : null}
     ${right}
@@ -636,7 +638,6 @@ function Recipes({ ctx }) {
   const list = Object.values(recipes).filter((r) => {
     if (filter.store && !(r.stores || []).includes(filter.store) && !(r.ingredients || []).some((i) => i.store === filter.store)) return false;
     if (filter.meal && filter.meal !== 'all' && !MEAL_GROUPS[filter.meal].types.includes(r.mealType)) return false;
-    if (filter.level && r.level !== filter.level) return false;
     if (filter.starred && !r.loved) return false;
     if (nq && !(r.title.toLowerCase().includes(nq) || (r.ingredients || []).some((i) => i.item.toLowerCase().includes(nq)) || (r.tags || []).some((t) => t.includes(nq)))) return false;
     return true;
@@ -660,7 +661,6 @@ function Recipes({ ctx }) {
       </div>
       <div class="chips" role="group" aria-label="More filters">
         <button class="toggle" aria-pressed=${!!filter.starred} onClick=${() => setFilter({ ...filter, starred: !filter.starred })}>${Ico.star(!!filter.starred)} Starred</button>
-        ${Object.entries(LEVELS).map(([k, l]) => html`<button class="toggle" aria-pressed=${filter.level === k} onClick=${() => setFilter({ ...filter, level: filter.level === k ? null : k })}>${l}</button>`)}
       </div>
       ${list.length ? html`<ul class="rows lib-grid">${list.map((r) => html`<${RecipeRow} r=${r} onOpen=${() => ctx.openRecipe(r.id)} right=${r.loved ? html`<span style="color:var(--dark)" aria-label="Starred">${Ico.star(true)}</span>` : null} />`)}</ul>`
         : html`<div class="empty"><p>${Object.keys(recipes).length ? 'No recipes match. Try another meal or store, or clear the search.' : 'No recipes yet. Add your first one from a reel caption or a recipe you like.'}</p>
@@ -1297,7 +1297,7 @@ function App() {
   const [view, setView] = useState(VIEWS.includes(initial) && initial !== 'recipe' ? initial : 'home');
   const [rid, setRid] = useState(null);
   const [addOpts, setAddOpts] = useState(null);
-  const [filter, setFilter] = useState({ store: null, meal: 'all', level: null, starred: false });
+  const [filter, setFilter] = useState({ store: null, meal: 'all', starred: false });
   const [menuOpen, setMenuOpen] = useState(() => lsGet('rb-menu', true));
   const [toast, setToast] = useState('');
   const [assets, setAssets] = useState(null);
@@ -1382,7 +1382,7 @@ function App() {
         <div class="rule"></div>
         <ul class="menu">
           ${nav.map(([k, l]) => html`<li><button aria-current=${current === k ? 'page' : null} onClick=${() => { if (k === 'recipes') setFilter({ ...filter, store: null }); go(k); }}>${l}</button>
-            ${k === 'recipes' ? html`<ul class="sub">${Object.entries(MEAL_GROUPS).map(([mk, g]) => html`<li><button aria-current=${view === 'recipes' && filter.meal === mk ? 'true' : null} onClick=${() => { setFilter({ store: null, meal: mk, level: null, starred: false }); go('recipes'); }}>${g.label}</button></li>`)}</ul>` : null}
+            ${k === 'recipes' ? html`<ul class="sub">${Object.entries(MEAL_GROUPS).map(([mk, g]) => html`<li><button aria-current=${view === 'recipes' && filter.meal === mk ? 'true' : null} onClick=${() => { setFilter({ store: null, meal: mk, starred: false }); go('recipes'); }}>${g.label}</button></li>`)}</ul>` : null}
           </li>`)}
           <li><button aria-current=${current === 'prefs' ? 'page' : null} onClick=${() => go('prefs')}>Settings</button></li>
         </ul>
