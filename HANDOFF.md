@@ -1,20 +1,29 @@
 # Recipe Builder: handoff for a new chat
 
-Last updated 2026-10-28. Read this first, then `PLAN.md` for the full plan and history.
+Last updated 2026-12-07. Read this first, then `PLAN.md` for the full plan and history.
 
 ## What it is
-A personal recipe app for the user only. It turns saved Instagram reels into recipes, plans the week's meals, and builds
+A recipe app, first built for the user only and now with accounts so classmates and friends can use it (for the
+user's multimedia class). It turns saved Instagram reels into recipes, plans the week's meals, and builds
 grocery lists split by store. It must stay **free**, and it has **no tracking or numbers of any kind**: no calories,
 protein or macros. Leave nutrition lines out of captions when importing.
 
 Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
 
 ## Where things live
-- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (a private claude.ai artifact, version 15)
-- **Source:** `app/index.html`, a single file built with Preact + htm from jsDelivr.
-  - Update the app by publishing this file to the URL above with the Artifact tool.
-  - A new chat must pass `url`. Without it, the publish creates a new artifact instead of updating this one.
-  - Capabilities: `db`, `sample`, `assets`. Omit `capabilities` on publish so the existing ones carry forward.
+- **Live app:** https://claude.ai/artifact/3tPgzVz6NxMZYtALHuBchd (private claude.ai artifact, slug
+  `175f3147-5ca7-4581-944d-c63408cbba30`, version 1796681870-79f4 as of 2026-12-07)
+- **Source:** `app/index.html` (Preact + htm from jsDelivr) plus `app/restaurants.json`, served beside it.
+  - Publish both with `publish_files` (slug + base_version). Capabilities are declared separately and carry forward:
+    `assets`, `sample`, `user`, `db` with rules (below).
+- **Who can use it:** anyone the user invites from the artifact's Share menu. Sign-in is their claude.ai account; the
+  app asks new people for a username. Viewers need a claude.ai account and Contributor ("can use") access to save.
+- **Hosting later:** the user plans to move to Dokploy after the class. Then sign-in, the db, photo storage and the
+  Claude calls (`sample`) all need replacing; restaurants could then query OpenStreetMap live.
+- **Moving the folder:** the user will move this folder into their multimedia class folder at the very end. Wait for
+  them to say so (they don't want to lose the chat thread).
+- **Tests:** `tests/run.mjs` drives the app in headless Chrome against a mock db (see `tests/README.md`). Run it after
+  app changes.
 - **Git repo:** this folder, branch `main`. It's local only, with no GitHub remote yet. The user was offered a
   private GitHub repo and hasn't replied.
 - **Backup:** `data/` holds a snapshot of the database plus the dish photos (`data/photos/<assetId>.jpg`). Re-export
@@ -23,26 +32,41 @@ Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
   (green `#3E7B45` + yellow `#F2C94C`), and other palettes are in Settings. The vegetable line art is the user's own
   images, embedded as CSS masks.
 
-## Database (the artifact's `db`, read and written with the ArtifactData tool)
-- `settings/main`: stores, mainStore, palette, pantry staples, appName
-- `recipes/<id>`. Fields:
-  - basics: `title`, `servings`, `time`, `mealType` (Breakfast|Lunch|Dinner|Snack|Dessert|Side), `level`
-    ('easy'|'aspirational'|''), `stores`, `tags`, `creator`, `source.url`
-  - `ingredients`: a list of `{qty, unit, item, note, store, aisle, guess, guessNote}`
-  - `steps`, `notes` (each `{id, kind, text, date}`), `loved` (= starred)
-  - `photos`: a list of `{id, asset, from: 'video'|'mine', added}`
-  - IDs: imports are `ig-<post code>`; the examples are `ex-*`, tagged "example", and can be removed in Settings.
-- `plans/<Monday ISO date>`: `cells` keyed `"<dayIndex>|<breakfast|lunch|dinner|snacks>"`, each a list of
-  `{id, rid, name, kind: cook|prep|snack}`
-  - `days`: keyed by day index, `{pack, active, activity}` (packed-lunch / active-day notes)
-  - `prep`: the last Claude prep suggestion, `{summary, sessions: [{when, tasks}], meals: [{id, day, meal, rid, name, kind, why}], at}`
-- `grocery/<Monday ISO date>`: `{checked, extras, out}`
-- `imports/<id>`: `{url, status: waiting|working|done|failed, recipeId, error, createdAt}`
-- Every write to an existing doc needs `if_version`. Batch writes when there are several.
+## Database (the artifact's `db`; db_get / db_query / db_write with the slug)
+Every person has an opaque id (`u_…`). The user's is `u_8kDDGYq6vX2h4m7nJulXfw`. Private paths can also use
+`data/users/me/…` in db tools.
+- **Shared (any signed-in viewer can read):**
+  - `users/<id>`: profile `{username, name, friends: [ids], createdAt}`. Friends are mutual when both list each other;
+    one-sided is a request.
+  - `users/<id>/recipes/<rid>`: recipes. Fields:
+    - basics: `title`, `servings`, `time`, `mealType` (Breakfast|Lunch|Dinner|Snack|Dessert|Side), `level`
+      ('easy'|'aspirational'|''), `stores`, `tags`, `creator`, `source.url`, `copiedFrom: {uid, id}` on copies
+    - `ingredients`: a list of `{qty, unit, item, note, store, aisle, guess, guessNote}`
+    - `steps`, `notes` (each `{id, kind, text, date}`), `loved` (= starred)
+    - `photos`: a list of `{id, asset, from: 'video'|'mine', added}`. Photos are never deleted from storage, since
+      copies share them.
+    - IDs: imports are `ig-<post code>`; the examples are `ex-*`, tagged "example".
+  - `usernames/<name>`: `{uid}` (keeps usernames unique)
+  - `shares/<id>`: `{items: [{id, to, recipe, at}], toIds}`: recipes that person sent to friends (last 20)
+- **Private (`data/users/<id>/…`, only that person):**
+  - `settings`: stores, mainStore, palette, pantry, appName, `diet: {allergens, diets, avoid}`, placesArea, placesNear,
+    dismissedShares, ignoredRequests
+  - `plans/weeks/<Monday ISO date>`: `cells` keyed `"<dayIndex>|<breakfast|lunch|dinner|snacks>"`, each a list of
+    `{id, rid, name, kind: cook|prep|snack}`; `days` `{pack, active, activity}`; `prep` (last Plan my prep result)
+  - `grocery/weeks/<Monday ISO date>`: `{checked, extras, out}`
+  - `imports/items/<id>`: `{url, status: waiting|working|done|failed, recipeId, error, createdAt}` (only the owner sees
+    the reel import box)
+- **Rules:** `users` and `shares` are read by viewers and written by the owner; `users/{self}` and `shares/{self}` are
+  written by that person (Contributor level); `usernames` is written by Contributors. Tested 2026-12-07: writing into
+  someone else's `users/<id>/…` is refused.
+- **Old layout:** before accounts, everything sat at the top level (`recipes/`, `settings/main`, `plans/`, …). The app
+  moves it into the owner's account when they make their account, deletes the old private docs, and leaves the old
+  `recipes/` as a backup. Delete those once the user confirms everything moved.
+- Every write to an existing doc needs `ifVersion`. Big multi-doc writes have timed out; write 2–4 docs per call.
 
 ## Importing reels ("import recipes")
 The page can't download from Instagram, so the Mac does imports, by hand in Claude Code for now. Steps:
-1. Query `imports` for `status: waiting`. Batch-set each one to `working`.
+1. Query `data/users/me/imports/items` for `status: waiting`. Set each one to `working`.
 2. Run `importer/fetch.sh "<url>" <scratch dir>` for each link. Running 4 at a time with xargs works.
    - The script writes `caption.txt`, `transcript.txt`, `frames/`, `start/` (opening frames) and `final/` (ending
      frames).
@@ -58,7 +82,8 @@ The page can't download from Instagram, so the Mac does imports, by hand in Clau
    - Upload them with the Artifact tool (`asset: true`, `file_paths`) to the app URL.
    - Put them in `photos` with `from: 'video'`. No cover photo: the user wants photos only in the gallery at the
      bottom.
-5. Batch-write the recipes, and set each import to `done` with its `recipeId`.
+5. Write the recipes to `users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/<id>` (a few per call), and set each import to `done`
+   with its `recipeId`. Photos: `upload_asset` with the slug (10 per call max).
 
 Gotchas:
 - In zsh, `set -- $x` doesn't split words, so pass URLs explicitly.
@@ -66,6 +91,21 @@ Gotchas:
 - yt-dlp has worked on Instagram without cookies so far.
 
 ## Features built
+- **Accounts (2026-12-07):** sign-in through claude.ai, a username picked on first visit, and My account (username,
+  name, allergies and diet). Recipes are visible to other users; plan, grocery list and diet are private.
+- **Allergens and diet:** every recipe shows a "Contains:" line for the nine major US allergens (FDA label order) and
+  the raw/undercooked consumer advisory when it applies. Your clashes are marked in the ingredient list, recipe lists
+  and cards, with built-in swaps scaled to the amount, "Ask Claude for swaps", and "Make my version" (opens a copy
+  with swaps in the editor, where Rewrite method fixes the steps). Plan my prep is told to avoid clashes. Matching is by
+  ingredient name (`ALLERGENS`, `DIETS`, `SWAPS` in index.html), so the page says to check labels.
+- **Friends:** find people by username, requests and accept, browse a friend's recipes read-only, copy them, and send a
+  recipe to a friend (it shows under "Sent to you").
+- **Restaurants:** "Your taste" from saved recipes (cuisine groups in `CUISINES`, starred count double), then nearby
+  places per cuisine from `app/restaurants.json` (OpenStreetMap, Durham / Chapel Hill & Carrboro / Raleigh), sorted by
+  distance from a chosen spot (`NEAR`), with Map / Website / OpenStreetMap links and a diet-tag filter. The page can't
+  fetch outside APIs, so refresh the file with `python3 importer/restaurants.py` and republish. Add areas in `AREAS`
+  there and `NEAR` in index.html.
+- **Phones:** the bottom bar is Home, Plan, Recipes, Groceries, More (Add, Restaurants, Friends, My account, Settings).
 - **Home:** Suggested (recipes that share ingredients with this week's plan) and New (latest recipes and import
   status).
 - **All recipes:**

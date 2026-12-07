@@ -1,4 +1,5 @@
 <title>Recipe Builder</title>
+<meta name="claude:search" content="A recipe and meal-prep app with personal accounts. Save recipes from reels, plan the week, build grocery lists by store, flag allergens with ingredient swaps, browse friends' recipes and find restaurants that match what you cook. Bold green two-tone titles and rounded panels, like a cookbook planner.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&display=swap">
 <style>
@@ -77,6 +78,36 @@ main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap:
 .chip.acc { background: var(--accent); color: var(--dark); }
 .chip.line { background: transparent; border: 1.5px solid currentColor; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.warn { background: #FBE3DC; color: #8A2A14; border: 1.5px solid #C2502E; }
+
+/* Accounts, friends, dietary flags, restaurants */
+.uname { font-size: 13px; color: var(--dark); text-decoration: none; border-bottom: 2px solid var(--accent); }
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: var(--dark); font-size: 12px; font-weight: 900; vertical-align: middle; }
+.badge.dot { position: absolute; top: 6px; right: 14px; min-width: 10px; width: 10px; height: 10px; padding: 0; }
+.bottomnav button { position: relative; }
+.rowbtn .thumb.avatar { background: var(--accent); color: var(--dark); font-weight: 900; font-size: 20px; }
+.loading { min-height: 60vh; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 800; color: var(--dark); }
+.onboard-wrap { padding: clamp(16px, 4vw, 48px); max-width: 860px; margin: 0 auto; }
+.onboard { display: flex; flex-direction: column; gap: 24px; }
+.ing li.clash { background: #FBE3DC; border-radius: 12px; box-shadow: inset 4px 0 0 #C2502E; }
+.ing li.clash .item::after { content: " ⚠"; color: #C2502E; font-weight: 900; }
+.clash-key { background: #FBE3DC; box-shadow: inset 3px 0 0 #C2502E; padding: 0 6px; border-radius: 6px; font-weight: 800; }
+.diet .contains, .diet .advisory { margin: 0; font-size: 15px; line-height: 1.45; }
+.diet .contains { padding: 10px 14px; border: 2px solid var(--dark); border-radius: 14px; }
+.diet .advisory { padding: 10px 14px; background: var(--soft); border-radius: 14px; font-size: 14px; }
+.clashes { display: flex; flex-direction: column; gap: 8px; }
+.clashes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.clashes li { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 14px; background: var(--light); }
+.clashes .swap { font-size: 14px; font-weight: 600; }
+.places { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.place { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 24px; background: var(--light); min-width: 0; }
+.place .ph { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.place .t { font-size: 18px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; overflow-wrap: anywhere; }
+.place .dist { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.place .hours { overflow-wrap: anywhere; }
+.place .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: auto; font-size: 14px; font-weight: 800; }
+.place .links a, .credit a { color: var(--dark); }
+.credit { margin: 0; padding: 0 6px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 20px; border-radius: 99px;
   border: 2px solid var(--main); background: transparent; color: var(--dark); font-size: 15px; font-weight: 800; cursor: pointer; text-decoration: none; }
@@ -291,7 +322,7 @@ const DEFAULT_SETTINGS = {
   pantry: ['Olive oil', 'Salt', 'Black pepper', 'Garlic powder'],
 };
 const EMPTY_GROC = { checked: {}, extras: [], out: {} };
-const VIEWS = ['home', 'plan', 'recipes', 'recipe', 'grocery', 'add', 'prefs'];
+const VIEWS = ['home', 'plan', 'recipes', 'recipe', 'grocery', 'add', 'prefs', 'places', 'friends', 'friend', 'account', 'more'];
 
 // ---------- helpers ----------
 const clone = (x) => JSON.parse(JSON.stringify(x ?? null));
@@ -400,7 +431,7 @@ function removeDoc(path) {
   p.catch(() => showToast("Couldn't delete that. Try again."));
   return p;
 }
-const newRecipeId = () => (DB ? DB.collection('recipes').doc().id : 'r' + uid());
+const newRecipeId = () => (DB && ME ? DB.collection(pub('recipes')).doc().id : 'r' + uid());
 
 // ---------- Claude extraction ----------
 async function extractRecipe(text, url, settings, signal) {
@@ -514,6 +545,7 @@ My recipes (use these ids):
 ${JSON.stringify(lib)}
 
 Pantry staples I always have: ${(settings.pantry || []).join(', ') || 'none listed'}.
+${hasDiet(settings.diet) ? 'My allergies and diet: ' + describeDiet(settings.diet) + '. Skip recipes that clash unless one simple swap fixes it, and name the swap in "why".\n' : ''}
 
 My week (day 0 is Monday):
 ${JSON.stringify(weekInfo)}
@@ -610,9 +642,639 @@ const Ico = {
   gear: () => html`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,
   star: (on) => html`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill=${on ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`,
   back: () => html`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`,
+  pin: () => html`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+  people: () => html`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 4.8"/></svg>`,
   menu: () => html`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
   arrow: (w = 40) => html`<svg aria-hidden="true" width=${w} height="14" viewBox=${'0 0 ' + w + ' 14'} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d=${'M1 7h' + (w - 3) + 'M' + (w - 8) + ' 1l6 6-6 6'}/></svg>`,
 };
+
+// ---------- dietary flags ----------
+// Matched on ingredient names only, so they're a heads-up, not a guarantee: the recipe page says to check labels.
+// The nine major food allergens US labels must declare (FDA), in label order.
+const ALLERGENS = {
+  milk: { label: 'Milk', words: ['milk', 'cheese', 'butter', 'cream', 'yogurt', 'yoghurt', 'parmesan', 'parmigiano', 'feta', 'mozzarella', 'cheddar', 'ricotta', 'halloumi', 'mascarpone', 'burrata', 'brie', 'gouda', 'whey', 'ghee', 'buttermilk', 'kefir', 'custard', 'queso', 'paneer', 'whipped topping', 'pudding mix', 'half and half', 'creme fraiche'],
+    not: ['coconut milk', 'almond milk', 'oat milk', 'soy milk', 'cashew milk', 'rice milk', 'plant milk', 'non dairy', 'nondairy', 'dairy free', 'vegan', 'peanut butter', 'almond butter', 'cashew butter', 'nut butter', 'seed butter', 'sunflower butter', 'apple butter', 'butter bean', 'butter lettuce', 'butternut', 'cocoa butter', 'coconut cream', 'coconut yogurt', 'cream of tartar', 'oat cream', 'soy yogurt'] },
+  eggs: { label: 'Eggs', words: ['egg', 'egg white', 'egg yolk', 'mayo', 'mayonnaise', 'aioli', 'meringue'], not: ['vegan mayo', 'egg free', 'eggless', 'flax egg'] },
+  fish: { label: 'Fish', words: ['fish', 'salmon', 'tuna', 'cod', 'tilapia', 'halibut', 'anchovy', 'anchovie', 'trout', 'sardine', 'mackerel', 'mahi', 'snapper', 'sea bass', 'swordfish', 'haddock', 'pollock', 'catfish', 'fish sauce', 'bonito', 'worcestershire'], not: ['shellfish', 'fish free'] },
+  shellfish: { label: 'Shellfish', words: ['shrimp', 'prawn', 'crab', 'lobster', 'scallop', 'clam', 'mussel', 'oyster', 'crawfish', 'crayfish', 'langoustine'], not: [] },
+  treenuts: { label: 'Tree nuts', words: ['almond', 'cashew', 'walnut', 'pecan', 'pistachio', 'hazelnut', 'macadamia', 'pine nut', 'brazil nut', 'praline', 'marzipan', 'nutella', 'nut butter', 'mixed nut'], not: ['nut free'] },
+  peanuts: { label: 'Peanuts', words: ['peanut'], not: ['peanut free'] },
+  wheat: { label: 'Wheat', words: ['flour', 'wheat', 'pasta', 'spaghetti', 'penne', 'rigatoni', 'linguine', 'fettuccine', 'macaroni', 'orzo', 'couscous', 'bread', 'breadcrumb', 'panko', 'tortilla', 'pita', 'naan', 'bun', 'bagel', 'croissant', 'noodle', 'ramen', 'udon', 'gnocchi', 'soy sauce', 'teriyaki', 'seitan', 'semolina', 'spelt', 'farro', 'bulgur', 'cracker', 'oreo', 'cookie', 'graham', 'biscuit', 'pizza dough', 'pie crust', 'puff pastry', 'wonton', 'dumpling'],
+    not: ['almond flour', 'coconut flour', 'oat flour', 'rice flour', 'buckwheat flour', 'tapioca', 'arrowroot', 'chickpea flour', 'cassava', 'corn tortilla', 'gluten free', 'rice noodle', 'glass noodle', 'tamari', 'coconut aminos', 'cauliflower', 'rice paper', 'corn flour', 'cornflour', 'potato flour'] },
+  soy: { label: 'Soy', words: ['soy', 'soya', 'tofu', 'edamame', 'tempeh', 'miso', 'tamari', 'soybean', 'teriyaki'], not: ['soy free'] },
+  sesame: { label: 'Sesame', words: ['sesame', 'tahini', 'furikake', 'benne'], not: [] },
+};
+const MEAT = ['chicken', 'beef', 'pork', 'bacon', 'turkey', 'ham', 'sausage', 'steak', 'lamb', 'veal', 'prosciutto', 'pepperoni', 'salami', 'chorizo', 'ground meat', 'meatball', 'pancetta', 'duck', 'venison', 'bison', 'gelatin', 'lard', 'bone broth', 'hot dog', 'jerky', 'brisket', 'rib'];
+const MEAT_NOT = ['vegan', 'plant based', 'meatless', 'vegetable broth', 'veggie', 'beyond', 'impossible'];
+const DIETS = {
+  vegetarian: { label: 'Vegetarian', words: [...MEAT, ...ALLERGENS.fish.words, ...ALLERGENS.shellfish.words], not: [...MEAT_NOT, 'fish free'] },
+  vegan: { label: 'Vegan', words: [...MEAT, ...ALLERGENS.fish.words, ...ALLERGENS.shellfish.words, ...ALLERGENS.milk.words, ...ALLERGENS.eggs.words, 'honey'],
+    not: [...MEAT_NOT, ...ALLERGENS.milk.not, ...ALLERGENS.eggs.not, 'honeydew'] },
+  pescatarian: { label: 'Pescatarian', words: MEAT, not: MEAT_NOT },
+  glutenfree: { label: 'Gluten-free', words: [...ALLERGENS.wheat.words, 'barley', 'rye', 'malt', 'beer'], not: [...ALLERGENS.wheat.not, 'root beer'] },
+  dairyfree: { label: 'Dairy-free', words: ALLERGENS.milk.words, not: ALLERGENS.milk.not },
+};
+const EMPTY_DIET = { allergens: [], diets: [], avoid: [] };
+
+const dietNorm = (s) => ' ' + String(s || '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+// Whole words with an optional plural, so "egg" matches "eggs" but not "eggplant"
+const wordRe = (words) => (words.length ? new RegExp(' (' + words.map((w) => dietNorm(w).trim().replace(/ /g, ' ')).join('|') + ')(s|es)? ') : null);
+const RULES = {};
+// Words that clear the whole ingredient ("vegan cheese", "gluten-free pasta"), per clash key
+const KILL = { milk: ['vegan', 'non dairy', 'nondairy', 'dairy free', 'plant based'], eggs: ['vegan', 'egg free', 'eggless'], wheat: ['gluten free'],
+  soy: ['soy free'], treenuts: ['nut free'], peanuts: ['peanut free'], fish: ['vegan'], shellfish: ['vegan'] };
+const killFor = (keys) => wordRe([...new Set(keys.flatMap((k) => KILL[k] || []))]);
+for (const [k, a] of Object.entries(ALLERGENS)) RULES['a:' + k] = { label: a.label, yes: wordRe(a.words), no: wordRe(a.not), kill: killFor([k]) };
+const DIET_KILL = { vegetarian: ['fish', 'shellfish'], vegan: ['milk', 'eggs', 'fish', 'shellfish'], pescatarian: [], glutenfree: ['wheat'], dairyfree: ['milk'] };
+for (const [k, d] of Object.entries(DIETS)) RULES['d:' + k] = { label: d.label, yes: wordRe(d.words), no: wordRe(d.not), kill: killFor(DIET_KILL[k]) };
+function ruleHit(key, name) {
+  const r = RULES[key];
+  let n = dietNorm(name);
+  if (r.kill && r.kill.test(n)) return false;
+  // Drop the excluded phrases first, so "almond milk and butter" still finds the butter
+  if (r.no) { let prev; do { prev = n; n = n.replace(r.no, ' '); } while (n !== prev); }
+  return !!(r.yes && r.yes.test(n));
+}
+// "Contains" statement for any recipe, in FDA label order
+function recipeAllergens(r) {
+  const out = [];
+  for (const k of Object.keys(ALLERGENS)) if ((r.ingredients || []).some((i) => ruleHit('a:' + k, i.item))) out.push(k);
+  return out;
+}
+// Raw or undercooked animal foods get the food-code style consumer advisory
+const RAW_RE = / (raw|rare|undercooked|runny|sushi grade|sashimi|tartare|carpaccio|ceviche|poke|soft boiled|poached egg|over easy|sunny side up|medium rare|jammy) /;
+const RAW_OK = / (raw honey|raw sugar|raw almonds?|raw cashews?|raw nuts?|raw cacao|raw veggies|raw vegetables|raw onion|raw garlic|raw spinach|raw carrots?) /g;
+function needsAdvisory(r) {
+  const text = dietNorm([...(r.ingredients || []).map((i) => i.item + ' ' + (i.note || '')), ...(r.steps || [])].join(' . ')).replace(RAW_OK, ' ');
+  const animal = (r.ingredients || []).some((i) => ['a:eggs', 'a:fish', 'a:shellfish', 'd:pescatarian'].some((k) => ruleHit(k, i.item)));
+  return animal && RAW_RE.test(text);
+}
+// What in this recipe clashes with the viewer's diet: [{ i, ing, keys: ['a:milk', ...], labels: [...] }]
+function dietConflicts(r, diet) {
+  if (!diet) return [];
+  const keys = [...(diet.allergens || []).map((k) => 'a:' + k), ...(diet.diets || []).map((k) => 'd:' + k)].filter((k) => RULES[k]);
+  const avoid = (diet.avoid || []).map((w) => ({ w, re: wordRe([w]) })).filter((x) => x.re);
+  if (!keys.length && !avoid.length) return [];
+  const out = [];
+  (r.ingredients || []).forEach((ing, i) => {
+    const hit = keys.filter((k) => ruleHit(k, ing.item));
+    const words = avoid.filter((x) => x.re.test(dietNorm(ing.item))).map((x) => x.w);
+    if (hit.length || words.length) out.push({ i, ing, keys: hit, labels: [...hit.map((k) => RULES[k].label), ...words.map((w) => 'Avoid: ' + w)] });
+  });
+  return out;
+}
+// One short phrase for a list chip: "Has milk, wheat"
+function conflictSummary(cs) {
+  const names = [...new Set(cs.flatMap((c) => c.keys.map((k) => (k.startsWith('a:') ? RULES[k].label.toLowerCase() : 'not ' + RULES[k].label.toLowerCase()))
+    .concat(c.labels.filter((l) => l.startsWith('Avoid: ')).map((l) => l.slice(7)))))];
+  return names.length ? 'Has ' + names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') : '';
+}
+
+// Built-in swaps. Each fixes some clash keys; `to` may depend on which keys clashed.
+const ANIMAL_DIETS = ['d:vegetarian', 'd:vegan', 'd:pescatarian'];
+const SWAPS = [
+  { w: ['egg white'], k: ['a:eggs', 'd:vegan'], to: 'aquafaba (3 tbsp per egg white)', r: null },
+  { w: ['egg'], k: ['a:eggs', 'd:vegan'], to: 'flax eggs (1 tbsp ground flax + 3 tbsp water each)', r: 1, egg: true },
+  { w: ['mayo', 'mayonnaise', 'aioli'], k: ['a:eggs', 'd:vegan'], to: 'vegan mayo', r: 1 },
+  { w: ['buttermilk'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'oat milk + 1 tsp lemon juice per cup', r: 1 },
+  { w: ['sour cream', 'creme fraiche'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'dairy-free yogurt', r: 1 },
+  { w: ['heavy cream', 'whipping cream', 'half and half', 'cream'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'full-fat coconut milk', r: 1 },
+  { w: ['whipped topping'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'coconut whipped topping', r: 1 },
+  { w: ['milk'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: (ks) => (ks.includes('a:soy') ? 'oat milk' : 'oat or soy milk'), r: 1 },
+  { w: ['butter', 'ghee'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'vegan butter (or ¾ as much olive oil)', r: 1 },
+  { w: ['yogurt', 'yoghurt', 'kefir'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'coconut yogurt', r: 1 },
+  { w: ['cottage cheese', 'ricotta', 'mascarpone'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: (ks) => (ks.includes('a:soy') ? 'dairy-free ricotta' : 'blended silken tofu with a squeeze of lemon'), r: 1 },
+  { w: ['parmesan', 'parmigiano'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'nutritional yeast', r: 0.5 },
+  { w: ['cheese', 'feta', 'mozzarella', 'cheddar', 'halloumi', 'queso', 'paneer', 'burrata', 'brie', 'gouda'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'dairy-free cheese (or leave it out)', r: 1 },
+  { w: ['whey'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'plant protein powder', r: 1 },
+  { w: ['pudding mix'], k: ['a:milk', 'd:dairyfree', 'd:vegan'], to: 'pudding mix made with oat milk (check the box)', r: 1 },
+  { w: ['soy sauce', 'tamari', 'teriyaki'], k: ['a:wheat', 'd:glutenfree', 'a:soy'], to: (ks) => (ks.includes('a:soy') ? 'coconut aminos' : 'tamari'), r: 1 },
+  { w: ['almond flour'], k: ['a:treenuts'], to: 'oat flour (certified gluten-free if you need it)', r: 1 },
+  { w: ['flour'], k: ['a:wheat', 'd:glutenfree'], to: '1:1 gluten-free flour blend', r: 1 },
+  { w: ['couscous', 'bulgur', 'farro'], k: ['a:wheat', 'd:glutenfree'], to: 'quinoa', r: 1 },
+  { w: ['pasta', 'spaghetti', 'penne', 'rigatoni', 'linguine', 'fettuccine', 'macaroni', 'orzo', 'noodle', 'ramen', 'udon', 'gnocchi'], k: ['a:wheat', 'd:glutenfree'], to: 'gluten-free pasta (or rice noodles)', r: 1 },
+  { w: ['tortilla'], k: ['a:wheat', 'd:glutenfree'], to: 'corn tortillas', r: 1 },
+  { w: ['panko', 'breadcrumb'], k: ['a:wheat', 'd:glutenfree'], to: 'gluten-free panko or crushed rice crackers', r: 1 },
+  { w: ['bread', 'pita', 'naan', 'bun', 'bagel', 'croissant', 'cracker', 'biscuit', 'wonton', 'dumpling'], k: ['a:wheat', 'd:glutenfree'], to: 'a gluten-free version', r: 1 },
+  { w: ['oreo', 'cookie', 'graham'], k: ['a:wheat', 'd:glutenfree'], to: 'gluten-free cookies', r: 1 },
+  { w: ['barley', 'farro'], k: ['d:glutenfree'], to: 'brown rice', r: 1 },
+  { w: ['beer'], k: ['d:glutenfree'], to: 'gluten-free beer', r: 1 },
+  { w: ['tofu', 'tempeh', 'edamame'], k: ['a:soy'], to: 'chickpeas', r: 1 },
+  { w: ['miso'], k: ['a:soy'], to: 'chickpea miso', r: 1 },
+  { w: ['peanut butter', 'almond butter', 'cashew butter', 'nut butter'], k: ['a:peanuts', 'a:treenuts'], to: 'sunflower seed butter', r: 1 },
+  { w: ['peanut', 'almond', 'cashew', 'walnut', 'pecan', 'pistachio', 'hazelnut', 'macadamia', 'pine nut', 'mixed nut'], k: ['a:peanuts', 'a:treenuts'], to: 'pumpkin or sunflower seeds', r: 1 },
+  { w: ['tahini'], k: ['a:sesame'], to: 'sunflower seed butter', r: 1 },
+  { w: ['sesame oil'], k: ['a:sesame'], to: 'avocado oil', r: 1 },
+  { w: ['sesame'], k: ['a:sesame'], to: 'hemp seeds (or leave them off)', r: 1 },
+  { w: ['fish sauce', 'worcestershire'], k: ['a:fish', 'd:vegetarian', 'd:vegan'], to: (ks) => (ks.includes('a:soy') ? 'coconut aminos' : 'soy sauce'), r: 1 },
+  { w: ['shrimp', 'prawn', 'scallop', 'crab', 'lobster', 'clam', 'mussel', 'oyster'], k: ['a:shellfish', 'd:vegetarian', 'd:vegan'], to: (ks) => (ks.some((k) => ANIMAL_DIETS.includes(k)) ? 'extra-firm tofu or chickpeas' : 'chicken'), r: 1 },
+  { w: ALLERGENS.fish.words, k: ['a:fish', 'd:vegetarian', 'd:vegan'], to: (ks) => (ks.some((k) => ANIMAL_DIETS.includes(k)) ? 'extra-firm tofu' : 'chicken breast'), r: 1 },
+  { w: ['bone broth', 'chicken broth', 'chicken stock', 'beef broth', 'beef stock'], k: ANIMAL_DIETS, to: 'vegetable broth', r: 1 },
+  { w: ['bacon', 'pancetta', 'prosciutto'], k: ANIMAL_DIETS, to: 'smoked tempeh (or a pinch of smoked paprika)', r: null },
+  { w: ['ground meat', 'ground beef', 'ground turkey', 'ground pork', 'ground chicken', 'sausage', 'meatball'], k: ANIMAL_DIETS, to: 'cooked lentils or crumbled tempeh', r: 1 },
+  { w: MEAT, k: ANIMAL_DIETS, to: 'extra-firm tofu, tempeh or chickpeas', r: 1 },
+  { w: ['honey'], k: ['d:vegan'], to: 'maple syrup', r: 1 },
+];
+SWAPS.forEach((s) => { s.re = wordRe(s.w); });
+// A swap for one clashing ingredient, scaled to its amount: { text, amount }
+function swapFor(c, scale = 1) {
+  const n = dietNorm(c.ing.item);
+  const s = SWAPS.find((x) => x.k.some((k) => c.keys.includes(k)) && x.re.test(n));
+  if (!s) return null;
+  const to = typeof s.to === 'function' ? s.to(c.keys) : s.to;
+  const qty = typeof c.ing.qty === 'number' ? c.ing.qty * scale : null;
+  if (s.egg && qty && qty >= 4) return { text: "Eggs are the main ingredient here, so there isn't a good swap.", amount: '', to: null };
+  const amount = s.r && qty ? fmtAmount(qty * s.r, s.egg ? '' : c.ing.unit) : '';
+  return { text: to, amount, to };
+}
+
+// ---------- restaurants (OpenStreetMap snapshot in restaurants.json, made by importer/restaurants.py) ----------
+// Each cuisine group links recipe words to OpenStreetMap cuisine tags.
+const CUISINES = {
+  mexican: { label: 'Mexican & Latin', osm: ['mexican', 'tacos', 'tex-mex', 'burritos', 'latin_american', 'empanada', 'peruvian', 'guatemalan', 'salvadoran', 'cuban'],
+    words: ['taco', 'tortilla', 'fajita', 'salsa', 'pico de gallo', 'enchilada', 'burrito', 'quesadilla', 'chipotle', 'jalapeno', 'black bean', 'tex mex', 'elote', 'queso', 'cotija'] },
+  japanese: { label: 'Japanese', osm: ['japanese', 'sushi', 'ramen', 'poke'], words: ['miso', 'sushi', 'teriyaki', 'ramen', 'edamame', 'nori', 'seaweed', 'mirin', 'furikake', 'poke', 'udon'] },
+  asian: { label: 'Chinese, Thai & Korean', osm: ['chinese', 'asian', 'korean', 'thai', 'vietnamese', 'sichuan', 'mongolian_grill', 'dumpling', 'noodle', 'bubble_tea', 'filipino', 'taiwanese', 'cantonese'],
+    words: ['soy sauce', 'sesame oil', 'ginger', 'tofu', 'rice vinegar', 'sriracha', 'gochujang', 'coconut aminos', 'sweet chili', 'rice paper', 'noodle', 'bang bang', 'stir fry', 'fish sauce', 'bok choy', 'lemongrass', 'peanut sauce', 'kimchi', 'dumpling', 'chili garlic'] },
+  mediterranean: { label: 'Mediterranean & Middle Eastern', osm: ['mediterranean', 'greek', 'middle_eastern', 'turkish', 'kebab', 'lebanese', 'falafel', 'persian', 'moroccan', 'israeli'],
+    words: ['feta', 'halloumi', 'couscous', 'tahini', 'hummus', 'olive', 'chickpea', 'pita', 'tzatziki', 'zaatar', 'za atar', 'goat cheese', 'butter bean', 'harissa', 'sumac', 'falafel', 'cucumber salad'] },
+  italian: { label: 'Italian & pizza', osm: ['italian', 'pizza', 'pasta', 'italian_pizza'], words: ['pasta', 'parmesan', 'pesto', 'orzo', 'gnocchi', 'mozzarella', 'basil', 'marinara', 'risotto', 'spaghetti', 'penne', 'ricotta', 'burrata', 'pizza'] },
+  american: { label: 'American & BBQ', osm: ['american', 'burger', 'barbecue', 'southern', 'diner', 'chicken', 'wings', 'steak_house', 'steak', 'grill', 'regional', 'hot_dog', 'fries'],
+    words: ['burger', 'bbq', 'barbecue', 'chicken breast', 'ground turkey', 'steak', 'mac and cheese', 'fries', 'air fryer', 'wings', 'slider', 'meatloaf', 'ranch', 'buffalo'] },
+  seafood: { label: 'Seafood', osm: ['seafood', 'fish_and_chips', 'fish', 'oyster'], words: ['salmon', 'shrimp', 'cod', 'tuna', 'fish', 'scallop', 'crab', 'lobster', 'mahi', 'tilapia'] },
+  indian: { label: 'Indian & Nepali', osm: ['indian', 'nepalese', 'pakistani', 'himalayan'], words: ['curry', 'garam masala', 'tikka', 'dal', 'naan', 'turmeric', 'paneer', 'masala', 'chutney', 'cardamom'] },
+  breakfast: { label: 'Breakfast & cafés', osm: ['breakfast', 'brunch', 'coffee_shop', 'coffee', 'bagel', 'pancake', 'crepe', 'tea', 'juice', 'biscuits', 'donut'], cafe: true,
+    words: ['oats', 'overnight oats', 'granola', 'parfait', 'pancake', 'egg cups', 'waffle', 'smoothie', 'toast', 'cinnamon roll', 'muffin', 'banana bread', 'bagel', 'frittata', 'chia'] },
+  sweets: { label: 'Bakeries & sweets', osm: ['dessert', 'ice_cream', 'pastry', 'cake', 'frozen_yogurt', 'cookies', 'bakery', 'chocolate'],
+    words: ['cookie', 'brownie', 'cookie dough', 'cake', 'pudding', 'ninja creami', 'ice cream', 'chocolate chip', 'cupcake', 'pie', 'energy bites', 'fudge'] },
+  bowls: { label: 'Salads & bowls', osm: ['salad', 'grain_bowl', 'farmbowl', 'healthy', 'vegan', 'vegetarian'], words: ['salad', 'bowl', 'quinoa', 'arugula', 'kale', 'grain', 'buddha', 'greens'] },
+};
+// A spot to measure distance from, per area (lat, lon)
+const NEAR = {
+  durham: [['Duke West Campus', 36.0011, -78.9389], ['Duke East Campus', 36.0076, -78.9156], ['Ninth Street', 36.0108, -78.9220], ['Downtown Durham', 35.9960, -78.9018]],
+  'chapel-hill': [['Franklin Street', 35.9132, -79.0558], ['Downtown Carrboro', 35.9101, -79.0753]],
+  raleigh: [['NC State', 35.7847, -78.6821], ['Downtown Raleigh', 35.7796, -78.6382]],
+};
+const CUISINE_RES = Object.fromEntries(Object.entries(CUISINES).map(([k, c]) => [k, wordRe(c.words)]));
+// Which cuisine groups your recipes lean toward: [{ key, label, weight, examples }], biggest first. Starred recipes count double.
+function tasteProfile(recipes) {
+  const t = {};
+  for (const r of Object.values(recipes)) {
+    const text = dietNorm([r.title, ...(r.tags || []), ...(r.ingredients || []).map((i) => i.item)].join(' . '));
+    for (const [k, re] of Object.entries(CUISINE_RES)) {
+      if (!re.test(text)) continue;
+      const e = (t[k] = t[k] || { key: k, label: CUISINES[k].label, weight: 0, examples: [] });
+      e.weight += r.loved ? 2 : 1;
+      if (e.examples.length < 3) e.examples.push(r.title);
+    }
+  }
+  return Object.values(t).sort((a, b) => b.weight - a.weight);
+}
+function placeCuisines(p) {
+  const tags = String(p.cuisine || '').toLowerCase().split(/[;,]/).map((x) => x.trim()).filter(Boolean);
+  const out = Object.keys(CUISINES).filter((k) => CUISINES[k].osm.some((o) => tags.includes(o)));
+  if (p.kind === 'cafe' && !out.includes('breakfast')) out.push('breakfast');
+  return out;
+}
+const prettyCuisine = (p) => String(p.cuisine || (p.kind === 'cafe' ? 'café' : '')).split(/[;,]/).map((x) => x.trim().replace(/_/g, ' ')).filter(Boolean).slice(0, 3).join(', ');
+// Does the place say it caters to a diet? 'yes' | 'only' from OpenStreetMap's diet:* tags
+function placeDietFits(p, diet) {
+  const ds = diet?.diets || [];
+  const want = [];
+  if (ds.includes('vegan')) want.push('diet_vegan');
+  else if (ds.includes('vegetarian')) want.push('diet_vegetarian');
+  if (ds.includes('glutenfree') || (diet?.allergens || []).includes('wheat')) want.push('diet_gluten_free');
+  if (!want.length) return null;
+  return want.every((k) => p[k] === 'yes' || p[k] === 'only');
+}
+function milesBetween(a, b) {
+  const R = 3958.8, rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const mapsLink = (p) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + (p.addr || p.lat + ',' + p.lon));
+const osmLink = (p) => 'https://www.openstreetmap.org/' + ({ n: 'node', w: 'way', r: 'relation' }[p.id[0]] || 'node') + '/' + p.id.slice(1);
+const safeUrl = (u) => (/^https:\/\//i.test(u || '') ? u : /^http:\/\//i.test(u || '') ? u.replace(/^http:/i, 'https:') : '');
+
+// ---------- accounts ----------
+// Everyone signs in with their claude.ai account (the `user` capability gives an id) and picks a username here.
+// Shared, readable by everyone using the app:  users/<id> (profile: username, name, friends), users/<id>/recipes/<rid>,
+//   usernames/<name> ({ uid }), shares/<id> ({ items: recipes sent to friends, toIds }).
+// Private to each person:  data/users/<id>/settings (stores, pantry, palette, diet), .../plans/weeks/<monday>,
+//   .../grocery/weeks/<monday>, .../imports/items/<id>.
+let ME = null;
+let MYDIET = null;
+const pub = (p) => 'users/' + ME + (p ? '/' + p : '');
+const priv = (p) => 'data/users/' + ME + '/' + p;
+const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
+// One read of a doc or collection, through onSnapshot (the db's live API)
+function once(ref) {
+  return new Promise((res, rej) => {
+    let done = false, un = null;
+    un = ref.onSnapshot((s) => { if (done) return; done = true; res(s); setTimeout(() => un && un()); }, (e) => { if (!done) { done = true; rej(e); } });
+  });
+}
+// The owner's data from before accounts lived at the top level (recipes/, settings/main, plans/, grocery/, imports/).
+// Copy it into their account once, then remove the old private copies. Old recipes stay put as a backup.
+async function migrateLegacy(onStep) {
+  const st = await once(DB.doc('settings/main'));
+  const groups = [['recipes', (id) => pub('recipes/' + id)], ['plans', (id) => priv('plans/weeks/' + id)], ['grocery', (id) => priv('grocery/weeks/' + id)], ['imports', (id) => priv('imports/items/' + id)]];
+  const found = [];
+  for (const [col, to] of groups) { const q = await once(DB.collection(col)); q.docs.forEach((d) => found.push({ from: col + '/' + d.id, to: to(d.id), data: clone(d.data()) })); }
+  if (st.exists) found.push({ from: 'settings/main', to: priv('settings'), data: clone(st.data()) });
+  let n = 0;
+  for (const f of found) { await DB.doc(f.to).set(f.data); onStep?.(++n, found.length); }
+  for (const f of found) if (!f.from.startsWith('recipes/')) await DB.doc(f.from).delete().catch(() => {});
+  return found.filter((f) => f.from.startsWith('recipes/')).length;
+}
+const atName = (p) => (p?.username ? '@' + p.username : 'Someone');
+
+function DietEditor({ diet, onChange }) {
+  const d = { ...EMPTY_DIET, ...(diet || {}) };
+  const [word, setWord] = useState('');
+  const flip = (list, k) => (d[list].includes(k) ? d[list].filter((x) => x !== k) : [...d[list], k]);
+  const addWord = (e) => { e.preventDefault(); const w = word.trim().toLowerCase(); if (!w) return; if (!d.avoid.includes(w)) onChange({ ...d, avoid: [...d.avoid, w] }); setWord(''); };
+  return html`<div style="display:flex;flex-direction:column;gap:14px">
+    <div class="field"><span class="label">Allergies</span>
+      <div class="chips" role="group" aria-label="Allergies">${Object.entries(ALLERGENS).map(([k, a]) => html`<button type="button" class="toggle" aria-pressed=${d.allergens.includes(k)} onClick=${() => onChange({ ...d, allergens: flip('allergens', k) })}>${d.allergens.includes(k) ? '✓ ' : ''}${a.label}</button>`)}</div></div>
+    <div class="field"><span class="label">Diet</span>
+      <div class="chips" role="group" aria-label="Diet">${Object.entries(DIETS).map(([k, a]) => html`<button type="button" class="toggle" aria-pressed=${d.diets.includes(k)} onClick=${() => onChange({ ...d, diets: flip('diets', k) })}>${d.diets.includes(k) ? '✓ ' : ''}${a.label}</button>`)}</div></div>
+    <div class="field"><span class="label">Anything else to avoid</span>
+      ${d.avoid.length ? html`<div class="chips">${d.avoid.map((w) => html`<button type="button" class="toggle" aria-label=${'Stop avoiding ' + w} onClick=${() => onChange({ ...d, avoid: d.avoid.filter((x) => x !== w) })}>${w} ×</button>`)}</div>` : null}
+      <form class="inline-form" onSubmit=${addWord}>
+        <div class="field"><label class="sr" for="avw">Add an ingredient to avoid</label><input id="avw" class="input" placeholder="Mushrooms, cilantro…" value=${word} onInput=${(e) => setWord(e.target.value)} /></div>
+        <button class="btn dark" type="submit">Add</button>
+      </form></div>
+  </div>`;
+}
+
+function Onboarding({ ctx }) {
+  const [username, setUsername] = useState('');
+  const [name, setName] = useState('');
+  const [diet, setDiet] = useState(EMPTY_DIET);
+  const [busy, setBusy] = useState('');
+  const [err, setErr] = useState('');
+  const submit = async (e) => {
+    e.preventDefault();
+    const u = username.trim().toLowerCase().replace(/^@/, '');
+    if (!USERNAME_RE.test(u)) { setErr('Usernames are 3 to 20 letters, numbers or underscores.'); return; }
+    setErr(''); setBusy('Saving your account…');
+    try {
+      const taken = await once(DB.doc('usernames/' + u));
+      if (taken.exists && taken.data().uid !== ME) { setErr('@' + u + ' is taken. Try another.'); setBusy(''); return; }
+      await DB.doc('usernames/' + u).set({ uid: ME, at: new Date().toISOString() });
+      const st = await once(DB.doc(priv('settings')));
+      const legacy = ctx.isOwner ? await once(DB.doc('settings/main')) : null;
+      if (legacy?.exists) {
+        const old = clone(legacy.data());
+        await migrateLegacy((n, all) => setBusy('Moving your recipes into your account… ' + n + ' of ' + all));
+        await DB.doc(priv('settings')).set({ ...DEFAULT_SETTINGS, ...old, diet });
+      } else if (!st.exists) await DB.doc(priv('settings')).set({ ...DEFAULT_SETTINGS, diet });
+      else await DB.doc(priv('settings')).set({ ...DEFAULT_SETTINGS, ...clone(st.data()), diet });
+      await DB.doc(pub()).set({ username: u, name: name.trim(), friends: [], createdAt: new Date().toISOString() });
+    } catch (e2) { setErr("Couldn't save that. Check your connection and try again."); setBusy(''); }
+  };
+  return html`<div class="onboard">
+    <${Title} a="Welcome to" b=${ctx.settings.appName} inline />
+    <form class="panel white" onSubmit=${submit} aria-labelledby="ob-h">
+      <h2 id="ob-h" class="h2">Make your account</h2>
+      <p class="muted" style="margin:0">You're signed in with Claude, so there's no password. Pick a username so friends can find you.</p>
+      <div class="grid2">
+        <div class="field"><label class="label" for="obu">Username</label>
+          <input id="obu" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nikki_cooks" value=${username} onInput=${(e) => setUsername(e.target.value)} /></div>
+        <div class="field"><label class="label" for="obn">First name (optional)</label>
+          <input id="obn" class="input" autocomplete="given-name" placeholder="Nikki" value=${name} onInput=${(e) => setName(e.target.value)} /></div>
+      </div>
+      <h3 class="h3">Allergies and diet</h3>
+      <p class="muted" style="margin:0">Recipes that clash get flagged, with swaps where there's a good one. You can change this any time in My account.</p>
+      <${DietEditor} diet=${diet} onChange=${setDiet} />
+      ${err ? html`<div class="banner" role="alert">${err}</div>` : null}
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn solid" type="submit" disabled=${!!busy}>${busy ? html`<span class="spin"></span> ${busy}` : html`Start cooking ${Ico.arrow(34)}`}</button>
+      </div>
+      <p class="muted" style="margin:0">Your recipes can be seen by other people using this app, so friends can browse them. Your meal plan, grocery list and dietary needs stay private.</p>
+    </form>
+  </div>`;
+}
+
+function AccountPage({ ctx }) {
+  const { profile, settings } = ctx;
+  const [username, setUsername] = useState(profile?.username || '');
+  const [name, setName] = useState(profile?.name || '');
+  const [err, setErr] = useState('');
+  const saveProfile = async (e) => {
+    e.preventDefault();
+    const u = username.trim().toLowerCase().replace(/^@/, '');
+    if (!USERNAME_RE.test(u)) { setErr('Usernames are 3 to 20 letters, numbers or underscores.'); return; }
+    setErr('');
+    if (u !== profile.username) {
+      const taken = await once(DB.doc('usernames/' + u)).catch(() => null);
+      if (taken?.exists && taken.data().uid !== ME) { setErr('@' + u + ' is taken. Try another.'); return; }
+      await DB.doc('usernames/' + u).set({ uid: ME, at: new Date().toISOString() });
+      removeDoc('usernames/' + profile.username);
+    }
+    ctx.saveProfile({ ...profile, username: u, name: name.trim() });
+    showToast('Saved');
+  };
+  return html`
+    <${TopBar} left="My account" ctx=${ctx} />
+    <${Title} a="My" b="account" />
+    <section class="panel white" aria-labelledby="ac-h">
+      <h2 id="ac-h" class="h2">${atName(profile)}</h2>
+      <form class="inline-form" onSubmit=${saveProfile}>
+        <div class="field"><label class="label" for="acu">Username</label><input id="acu" class="input" autocapitalize="none" spellcheck="false" value=${username} onInput=${(e) => setUsername(e.target.value)} /></div>
+        <div class="field"><label class="label" for="acn">First name</label><input id="acn" class="input" value=${name} onInput=${(e) => setName(e.target.value)} /></div>
+        <button class="btn dark" type="submit">Save</button>
+      </form>
+      ${err ? html`<div class="banner" role="alert">${err}</div>` : null}
+      <p class="muted" style="margin:0">You sign in with your Claude account. Your recipes can be seen by others using this app (that's how friends browse them). Your meal plan, grocery list and dietary needs are private.</p>
+    </section>
+    <section class="panel white" aria-labelledby="dt-h">
+      <h2 id="dt-h" class="h2">Allergies and diet</h2>
+      <p class="muted" style="margin:0">Recipes with these get flagged on the recipe page and in your lists, with swaps and amounts where there's a good one. Plan my prep avoids them too.</p>
+      <${DietEditor} diet=${settings.diet} onChange=${(d) => ctx.saveSettings({ ...clone(settings), diet: d })} />
+      <p class="muted" style="margin:0">Flags come from ingredient names, so always check labels, especially for allergies.</p>
+    </section>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" onClick=${() => ctx.go('friends')}>Friends</button>
+      <button class="btn" onClick=${() => ctx.go('prefs')}>Stores, pantry and colors</button>
+    </div>`;
+}
+
+// ---------- friends ----------
+// Friends are mutual: I list you in my profile's friends and you list me. One-sided = a request.
+function FriendsPage({ ctx }) {
+  const { profiles, profile, friendIds, incoming, inbox } = ctx;
+  const [q, setQ] = useState('');
+  const nq = q.trim().toLowerCase().replace(/^@/, '');
+  const mine = profile?.friends || [];
+  const people = Object.entries(profiles).filter(([id, p]) => id !== ME && p.username && (!nq || p.username.includes(nq) || (p.name || '').toLowerCase().includes(nq)))
+    .sort((a, b) => a[1].username.localeCompare(b[1].username)).slice(0, nq ? 30 : 12);
+  const state = (id) => (friendIds.includes(id) ? 'friends' : mine.includes(id) ? 'sent' : (profiles[id]?.friends || []).includes(ME) ? 'incoming' : 'none');
+  const action = (id) => {
+    const s = state(id);
+    if (s === 'friends') return html`<button class="btn small" onClick=${() => ctx.go('friend', { id })}>Recipes</button>`;
+    if (s === 'sent') return html`<button class="btn small" onClick=${() => ctx.setFriend(id, false)}>Requested · cancel</button>`;
+    if (s === 'incoming') return html`<button class="btn small dark" onClick=${() => ctx.setFriend(id, true)}>Accept</button>`;
+    return html`<button class="btn small dark" onClick=${() => ctx.setFriend(id, true)}>Add friend</button>`;
+  };
+  const person = (id) => html`<li key=${id}><div class="rowbtn" style="cursor:default">
+    <span class="thumb avatar" aria-hidden="true">${(profiles[id]?.username || '?')[0].toUpperCase()}</span>
+    <span class="txt"><span class="t">${atName(profiles[id])}</span><span class="muted">${profiles[id]?.name || ' '}</span></span>
+    ${action(id)}
+  </div></li>`;
+  return html`
+    <${TopBar} left=${friendIds.length + (friendIds.length === 1 ? ' friend' : ' friends')} ctx=${ctx} />
+    <${Title} a="Your" b="friends" />
+    ${incoming.length ? html`<section class="panel" aria-labelledby="rq-h">
+      <h2 id="rq-h" class="h3">Friend requests</h2>
+      <ul class="rows">${incoming.map(person)}</ul>
+    </section>` : null}
+    ${inbox.length ? html`<section class="panel" aria-labelledby="ib-h">
+      <h2 id="ib-h" class="h3">Sent to you</h2>
+      <ul class="rows">${inbox.map((x) => html`<li key=${x.id}><div class="rowbtn" style="cursor:default">
+        <span class="thumb">${Ico.bowl(22)}</span>
+        <span class="txt"><span class="t">${x.recipe.title}</span><span class="muted">From ${atName(profiles[x.from])} · ${fmtShort(new Date(x.at))}</span></span>
+        <button class="btn small dark" onClick=${() => ctx.acceptShare(x)}>Add to my recipes</button>
+        <button class="linkbtn" style="font-size:12px" onClick=${() => ctx.dismissShare(x.id)}>Dismiss</button>
+      </div></li>`)}</ul>
+    </section>` : null}
+    <section class="panel white" aria-labelledby="fr-h">
+      <h2 id="fr-h" class="h2">Friends</h2>
+      ${friendIds.length ? html`<ul class="rows">${friendIds.map((id) => html`<li key=${id}><button class="rowbtn" onClick=${() => ctx.go('friend', { id })}>
+        <span class="thumb avatar" aria-hidden="true">${(profiles[id]?.username || '?')[0].toUpperCase()}</span>
+        <span class="txt"><span class="t">${atName(profiles[id])}</span><span class="muted">See their recipes</span></span>
+        ${Ico.arrow(30)}
+      </button></li>`)}</ul>` : html`<p class="muted" style="margin:0">No friends yet. Find people below and add them. Once they add you back, you can browse each other's recipes and send recipes to each other.</p>`}
+    </section>
+    <section class="panel white" aria-labelledby="fp-h">
+      <div class="panel-head"><h2 id="fp-h" class="h2">Find people</h2><span class="muted">Your username: ${atName(profile)}</span></div>
+      <div class="field"><label class="sr" for="fpq">Search by username</label>
+        <input id="fpq" class="input search" type="search" autocapitalize="none" spellcheck="false" placeholder="Search by username" value=${q} onInput=${(e) => setQ(e.target.value)} /></div>
+      ${people.length ? html`<ul class="rows">${people.map(([id]) => person(id))}</ul>`
+        : html`<p class="muted" style="margin:0">${nq ? 'Nobody by that name yet. Ask them for their username.' : "You're the first one here. Share the app link with friends."}</p>`}
+    </section>`;
+}
+
+// A friend's recipes, read-only, with Copy to my recipes
+function FriendPage({ ctx }) {
+  const fid = ctx.addOpts?.id;
+  const p = ctx.profiles[fid];
+  const [list, setList] = useState(null);
+  const [q, setQ] = useState('');
+  useEffect(() => {
+    if (!ctx.db || !fid) return;
+    return ctx.db.collection('users/' + fid + '/recipes').onSnapshot((s) => setList(s.docs.map((d) => ({ ...clone(d.data()), id: d.id }))), () => setList([]));
+  }, [ctx.db, fid]);
+  const nq = q.trim().toLowerCase();
+  const shown = (list || []).filter((r) => !nq || r.title.toLowerCase().includes(nq)).sort((a, b) => (b.loved ? 1 : 0) - (a.loved ? 1 : 0) || a.title.localeCompare(b.title));
+  if (!ctx.friendIds.includes(fid)) return html`<${TopBar} left="Friends" ctx=${ctx} /><div class="empty"><p>You can see someone's recipes once you're friends.</p><button class="btn" onClick=${() => ctx.go('friends')}>Back to friends</button></div>`;
+  return html`
+    <div class="topbar"><button class="btn small" onClick=${() => ctx.go('friends')}>${Ico.back()} Friends</button><span>${list ? list.length + ' recipes' : ''}</span></div>
+    <${Title} a=${atName(p) + "'s"} b="recipes" />
+    <section class="panel">
+      <div class="field"><label class="sr" for="fq">Search their recipes</label>
+        <input id="fq" class="input search" type="search" placeholder="Search their recipes" value=${q} onInput=${(e) => setQ(e.target.value)} /></div>
+      ${list === null ? html`<p class="muted"><span class="spin"></span> Loading…</p>`
+        : shown.length ? html`<ul class="rows lib-grid">${shown.map((r) => html`<${RecipeRow} r=${r} onOpen=${() => ctx.openFriendRecipe(fid, r)} right=${r.loved ? html`<span style="color:var(--dark)" aria-label="Starred">${Ico.star(true)}</span>` : null} />`)}</ul>`
+        : html`<p class="muted" style="margin:0">${list.length ? 'No recipes match.' : 'No recipes yet.'}</p>`}
+    </section>`;
+}
+
+// ---------- dietary panel on the recipe page ----------
+async function askSwaps(r, diet, conflicts, signal) {
+  const sample = window.claude?.use ? await window.claude.use('sample') : null;
+  if (!sample) throw { code: 'not_available' };
+  const prompt = `Suggest ingredient swaps so this recipe fits my dietary needs. Give amounts that match the recipe's amounts.
+
+My needs: ${describeDiet(diet)}
+
+Recipe: ${r.title} (serves ${r.servings || 2})
+Ingredients:
+${(r.ingredients || []).map((i) => '- ' + [i.qty, i.unit, i.item].filter((x) => x != null && x !== '').join(' ') + (i.note ? ', ' + i.note : '')).join('\n')}
+
+Ingredients that look like a problem: ${conflicts.map((c) => c.ing.item + ' (' + c.labels.join(', ') + ')').join('; ') || 'none spotted by keyword, but check them all'}.
+
+Rules: only swap what's needed. Keep the dish's flavor and texture as close as you can. If there's no good swap for an ingredient, say so in "note". If the whole dish can't really work, say that in "tip". Never mention calories, macros or nutrition numbers.
+
+Reply with only one JSON object: {"swaps": [{"ingredient": "the original ingredient as written", "swap": "what to use instead", "amount": "like 1 cup, or empty", "note": "short tip or empty"}], "tip": "one short sentence or empty"}`;
+  return sample.json(prompt, { signal });
+}
+function describeDiet(d) {
+  const parts = [];
+  if (d?.allergens?.length) parts.push('allergic to ' + d.allergens.map((k) => ALLERGENS[k]?.label.toLowerCase()).join(', '));
+  if (d?.diets?.length) parts.push(d.diets.map((k) => DIETS[k]?.label.toLowerCase()).join(', '));
+  if (d?.avoid?.length) parts.push('avoids ' + d.avoid.join(', '));
+  return parts.join('; ') || 'none';
+}
+const hasDiet = (d) => !!(d && ((d.allergens || []).length || (d.diets || []).length || (d.avoid || []).length));
+const SWAP_ERRORS = { ...PREP_ERRORS, not_available: 'Asking Claude needs this page open in Claude.', not_granted: "Claude isn't allowed on this page yet." };
+
+function DietPanel({ r, ctx, scale, conflicts }) {
+  const diet = ctx.settings.diet;
+  const contains = recipeAllergens(r);
+  const advisory = needsAdvisory(r);
+  const [ai, setAi] = useState(null);
+  const [busy, setBusy] = useState(null);
+  const [err, setErr] = useState('');
+  const swaps = conflicts.map((c) => ({ c, s: swapFor(c, scale) }));
+  const ask = async () => {
+    setErr('');
+    const ctl = new AbortController();
+    setBusy(ctl);
+    try {
+      const x = await askSwaps(r, diet, conflicts, ctl.signal);
+      setAi({ swaps: (Array.isArray(x?.swaps) ? x.swaps : []).filter((s) => s?.ingredient && s?.swap).slice(0, 20).map((s) => ({ ingredient: String(s.ingredient), swap: String(s.swap), amount: String(s.amount || ''), note: String(s.note || '') })), tip: String(x?.tip || '') });
+    } catch (e) { if (e?.code !== 'cancelled' && e?.name !== 'AbortError') setErr(SWAP_ERRORS[e?.code] || 'Something went wrong. Try again.'); } finally { setBusy(null); }
+  };
+  // A copy of the recipe with the swaps applied, opened in the editor so the method can be rewritten to match
+  const makeVersion = () => {
+    const d = clone(r);
+    delete d.id; d.notes = []; d.loved = false; d.photos = []; d.title = r.title + ' (my version)';
+    d.copiedFrom = ctx.ext ? { uid: ctx.ext.owner, id: r.id } : { uid: ME, id: r.id };
+    const byName = new Map((ai?.swaps || []).map((s) => [dietNorm(s.ingredient).trim(), s]));
+    d.ingredients = (r.ingredients || []).map((ing, i) => {
+      const a = byName.get(dietNorm(ing.item).trim()) || [...byName.entries()].find(([k]) => k && dietNorm(ing.item).includes(' ' + k + ' '))?.[1];
+      const b = swaps.find((x) => x.c.i === i)?.s;
+      if (a) {
+        const m = String(a.amount).trim().match(/^([\d.\/\s½¼¾⅓⅔⅛]+)\s*(.*)$/);
+        return { ...ing, item: a.swap, note: 'instead of ' + ing.item, guess: false, ...(m ? { qty: parseQty(m[1]), unit: normUnit(m[2]) } : {}) };
+      }
+      if (b?.to) return { ...ing, item: b.to, note: 'instead of ' + ing.item, guess: false };
+      return ing;
+    });
+    ctx.go('add', { draft: d, orig: r.ingredients || [] });
+  };
+  const canVersion = swaps.some((x) => x.s?.to) || ai?.swaps?.length;
+  return html`<section class="panel white diet" aria-labelledby="dp-h">
+    <h2 id="dp-h" class="h3">Allergens and diet</h2>
+    <p class="contains"><b>Contains:</b> ${contains.length ? contains.map((k) => ALLERGENS[k].label).join(', ') + '.' : 'none of the nine major allergens were spotted.'}</p>
+    ${advisory ? html`<p class="advisory"><b>Consumer advisory:</b> consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>` : null}
+    ${conflicts.length ? html`<div class="clashes">
+      <span class="label">For you</span>
+      <ul>${swaps.map(({ c, s }) => html`<li>
+        <span><b>${c.ing.item}</b> <span class="chip warn">${c.labels.join(' · ')}</span></span>
+        <span class="swap">${s ? html`${s.to ? 'Swap: ' : ''}${s.amount ? html`<b>${s.amount}</b> ` : null}${s.text}` : 'No built-in swap. Ask Claude below.'}</span>
+      </li>`)}</ul>
+    </div>` : hasDiet(diet) ? html`<p class="muted" style="margin:0">Nothing here clashes with your allergies or diet.</p>`
+      : html`<p class="muted" style="margin:0">Add your allergies or diet in <button class="linkbtn" onClick=${() => ctx.go('account')}>My account</button> to get flags and swaps.</p>`}
+    ${ai ? html`<div class="clashes"><span class="label">Claude's swaps</span>
+      ${ai.swaps.length ? html`<ul>${ai.swaps.map((s) => html`<li><span><b>${s.ingredient}</b></span><span class="swap">Swap: ${s.amount ? html`<b>${s.amount}</b> ` : null}${s.swap}${s.note ? html`<br /><span class="muted">${s.note}</span>` : null}</span></li>`)}</ul>` : html`<p class="muted" style="margin:0">No swaps needed.</p>`}
+      ${ai.tip ? html`<p class="muted" style="margin:0">${ai.tip}</p>` : null}</div>` : null}
+    ${err ? html`<div class="banner" role="alert">${err}</div>` : null}
+    ${hasDiet(diet) ? html`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      ${busy ? html`<button class="btn dark small" disabled><span class="spin"></span> Asking Claude…</button><button class="btn small" onClick=${() => busy.abort()}>Stop</button>`
+        : html`<button class="btn dark small" onClick=${ask}>${ai ? 'Ask again' : 'Ask Claude for swaps'}</button>`}
+      ${canVersion ? html`<button class="btn small" onClick=${makeVersion}>Make my version</button>` : null}
+    </div>` : null}
+    <p class="muted" style="margin:0">Spotted from ingredient names. Always check labels, especially for allergies.</p>
+  </section>`;
+}
+
+function SendToFriend({ r, ctx }) {
+  const [to, setTo] = useState('');
+  if (!ctx.friendIds.length) return null;
+  return html`<form class="inline-form" onSubmit=${(e) => { e.preventDefault(); if (!to) return; ctx.sendRecipe(r, to); setTo(''); }}>
+    <div class="field"><label class="label" for="sndto">Send to a friend</label>
+      <select id="sndto" class="select" value=${to} onChange=${(e) => setTo(e.target.value)}>
+        <option value="">Pick a friend</option>
+        ${ctx.friendIds.map((id) => html`<option value=${id}>${atName(ctx.profiles[id])}</option>`)}
+      </select></div>
+    <button class="btn dark" type="submit" disabled=${!to}>Send</button>
+  </form>`;
+}
+
+// ---------- restaurants page ----------
+let PLACES = null;
+function loadPlaces() {
+  if (!PLACES) PLACES = fetch('restaurants.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { PLACES = null; throw e; });
+  return PLACES;
+}
+function PlaceCard({ p, from, fromName, diet }) {
+  const fits = placeDietFits(p, diet);
+  const web = safeUrl(p.website);
+  const dietTags = [['diet_vegan', 'Vegan options'], ['diet_vegetarian', 'Vegetarian options'], ['diet_gluten_free', 'Gluten-free options']].filter(([k]) => p[k] === 'yes' || p[k] === 'only');
+  return html`<li class="place">
+    <div class="ph"><span class="t">${p.name}</span>${from ? html`<span class="dist">${milesBetween(from, [p.lat, p.lon]).toFixed(1)} mi</span>` : null}</div>
+    <span class="muted">${[prettyCuisine(p), p.addr].filter(Boolean).join(' · ')}</span>
+    ${dietTags.length || fits ? html`<span class="chips">${dietTags.map(([, l]) => html`<span class="chip acc">${l}</span>`)}</span>` : null}
+    ${p.opening_hours ? html`<span class="muted hours">Hours: ${p.opening_hours}</span>` : null}
+    <span class="links">
+      <a href=${mapsLink(p)} target="_blank" rel="noopener">Map</a>
+      ${web ? html`<a href=${web} target="_blank" rel="noopener">Website</a>` : null}
+      <a href=${osmLink(p)} target="_blank" rel="noopener">OpenStreetMap</a>
+    </span>
+  </li>`;
+}
+function PlacesPage({ ctx }) {
+  const { settings, recipes } = ctx;
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState(false);
+  const [pick, setPick] = useState('foryou');
+  const [dietOnly, setDietOnly] = useState(false);
+  const [more, setMore] = useState(false);
+  useEffect(() => { loadPlaces().then(setData).catch(() => setErr(true)); }, []);
+  const areaId = settings.placesArea || 'durham';
+  const area = data?.areas.find((a) => a.id === areaId) || data?.areas[0];
+  const nears = NEAR[area?.id] || [];
+  const nearIdx = Math.min(settings.placesNear || 0, Math.max(0, nears.length - 1));
+  const from = nears[nearIdx] ? [nears[nearIdx][1], nears[nearIdx][2]] : null;
+  const taste = useMemo(() => tasteProfile(recipes), [recipes]);
+  const diet = settings.diet;
+  const dietable = placeDietFits({}, diet) !== null;
+  const places = useMemo(() => (area?.places || []).map((p) => ({ p, cs: placeCuisines(p), d: from ? milesBetween(from, [p.lat, p.lon]) : 0 }))
+    .filter((x) => !dietOnly || placeDietFits(x.p, diet)).sort((a, b) => a.d - b.d), [area, from?.[0], dietOnly, diet]);
+  const setS = (patch) => ctx.saveSettings({ ...clone(settings), ...patch });
+  const top = taste.slice(0, 4);
+  const groups = pick === 'foryou' ? top.map((t) => ({ key: t.key, label: t.label, why: 'Because you save ' + t.examples.slice(0, 2).join(' and '), list: places.filter((x) => x.cs.includes(t.key)).slice(0, 6) }))
+    : [{ key: pick, label: CUISINES[pick].label, list: places.filter((x) => x.cs.includes(pick)).slice(0, more ? 80 : 20), total: places.filter((x) => x.cs.includes(pick)).length }];
+  const topLabel = (top[0]?.label || 'restaurants').split(' ')[0].toLowerCase();
+  return html`
+    <${TopBar} left="Restaurants" ctx=${ctx} />
+    <${Title} a="Eat" b="out" />
+    <section class="panel" aria-labelledby="ta-h">
+      <div class="panel-head"><h2 id="ta-h" class="h3">Your taste</h2><span class="muted">From the recipes you save (starred ones count double)</span></div>
+      ${top.length ? html`<div class="chips">${top.map((t) => html`<span class="chip acc">${t.label}</span>`)}</div>`
+        : html`<p class="muted" style="margin:0">Save a few recipes and this picks restaurants that match what you like to cook.</p>`}
+      <div class="inline-form">
+        <div class="field"><label class="label" for="par">Area</label>
+          <select id="par" class="select" value=${area?.id || ''} onChange=${(e) => setS({ placesArea: e.target.value, placesNear: 0 })}>
+            ${(data?.areas || []).map((a) => html`<option value=${a.id}>${a.label}</option>`)}
+          </select></div>
+        ${nears.length ? html`<div class="field"><label class="label" for="pnr">Near</label>
+          <select id="pnr" class="select" value=${nearIdx} onChange=${(e) => setS({ placesNear: Number(e.target.value) })}>
+            ${nears.map((n, i) => html`<option value=${i}>${n[0]}</option>`)}
+          </select></div>` : null}
+      </div>
+      <div class="chips" role="group" aria-label="Cuisine">
+        <button class="toggle" aria-pressed=${pick === 'foryou'} onClick=${() => { setPick('foryou'); setMore(false); }}>For you</button>
+        ${[...top.map((t) => t.key), ...Object.keys(CUISINES).filter((k) => !top.some((t) => t.key === k))].map((k) => html`<button class="toggle" aria-pressed=${pick === k} onClick=${() => { setPick(k); setMore(false); }}>${CUISINES[k].label}</button>`)}
+      </div>
+      ${dietable ? html`<label class="radio"><input type="checkbox" checked=${dietOnly} onChange=${(e) => setDietOnly(e.target.checked)} /> Only places tagged for my diet (fewer places are tagged)</label>` : null}
+    </section>
+    ${err ? html`<div class="banner" role="alert">Couldn't load the restaurant list. Reload to try again.</div>` : !data ? html`<p class="muted"><span class="spin"></span> Loading restaurants…</p>`
+      : pick === 'foryou' && !top.length ? null
+      : groups.map((g) => html`<section class="panel white" aria-label=${g.label}>
+        <div class="panel-head"><h2 class="h3">${g.label}</h2>${g.why ? html`<span class="muted">${g.why}</span>` : g.total != null ? html`<span class="muted">${g.total} in ${area.label}</span>` : null}</div>
+        ${g.list.length ? html`<ul class="places">${g.list.map((x) => html`<${PlaceCard} p=${x.p} from=${from} diet=${diet} />`)}</ul>`
+          : html`<p class="muted" style="margin:0">None tagged in ${area.label}${dietOnly ? ' for your diet' : ''}.</p>`}
+        ${g.total > g.list.length ? html`<button class="linkbtn" style="align-self:flex-start" onClick=${() => setMore(true)}>Show more</button>` : null}
+      </section>`)}
+    <p class="muted credit">Restaurant data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>${data ? ', pulled ' + fmtShort(parseIso(data.fetched)) : ''}. Places change, so check before you go.
+      Somewhere else? <a href=${'https://www.google.com/maps/search/' + encodeURIComponent(topLabel + ' restaurants near me')} target="_blank" rel="noopener">Search Maps for ${topLabel} near you</a>.</p>`;
+}
+
+// Phones: the bottom bar has room for four pages, so everything else lives here
+function MorePage({ ctx }) {
+  const items = [['add', 'Add a recipe', 'Paste a caption or recipe'], ['places', 'Restaurants', 'Places near you that match your taste'], ['friends', 'Friends', ctx.incoming.length ? ctx.incoming.length + ' new request' + (ctx.incoming.length > 1 ? 's' : '') : "Browse and send each other's recipes"],
+    ['account', 'My account', atName(ctx.profile) + ' · allergies and diet'], ['prefs', 'Settings', 'Stores, pantry and colors']];
+  return html`
+    <${TopBar} left="More" ctx=${ctx} />
+    <${Title} a="More" b="" />
+    <section class="panel white"><ul class="rows">${items.map(([k, t, s]) => html`<li><button class="rowbtn" onClick=${() => ctx.go(k)}>
+      <span class="txt"><span class="t">${t}</span><span class="muted">${s}</span></span>${Ico.arrow(30)}</button></li>`)}</ul></section>`;
+}
 
 // ---------- shared pieces ----------
 function TopBar({ left, ctx }) {
@@ -620,6 +1282,7 @@ function TopBar({ left, ctx }) {
     <span>${left}</span>
     <span style="display:flex;align-items:center;gap:12px">
       <span>${ctx.settings.appName}</span>
+      ${ctx.profile ? html`<button class="linkbtn uname" onClick=${() => ctx.go('account')}>${atName(ctx.profile)}</button>` : null}
       <button class="round gear" style="border-color:var(--main);color:var(--dark)" aria-label="Settings" onClick=${() => ctx.go('prefs')}>${Ico.gear()}</button>
     </span>
   </div>`;
@@ -671,6 +1334,7 @@ function RecipeCard({ r, why, onOpen }) {
     <span class="chips" style="justify-content:center">
       ${(r.stores || []).slice(0, 1).map((s) => html`<span class="chip">${s}</span>`)}
       ${LEVELS[r.level] ? html`<span class="chip acc">${LEVELS[r.level]}</span>` : null}
+      ${conflictSummary(dietConflicts(r, MYDIET)) ? html`<span class="chip warn">${conflictSummary(dietConflicts(r, MYDIET))}</span>` : null}
       ${isExample(r) ? html`<span class="chip acc">Example</span>` : null}
     </span>
   </button>`;
@@ -678,9 +1342,11 @@ function RecipeCard({ r, why, onOpen }) {
 function RecipeRow({ r, onOpen, right }) {
   const meta = [(r.stores || [])[0] || 'Any store', r.time, r.mealType].filter(Boolean).join(' · ');
   const guesses = (r.ingredients || []).filter((i) => i.guess).length;
+  const clash = conflictSummary(dietConflicts(r, MYDIET));
   return html`<li><button class="rowbtn" onClick=${onOpen}>
     <span class="thumb">${r.source?.url ? Ico.play() : Ico.bowl(22)}</span>
     <span class="txt"><span class="t">${r.title}</span><span class="muted">${meta}</span></span>
+    ${clash ? html`<span class="chip warn">${clash}</span>` : null}
     ${LEVELS[r.level] ? html`<span class="chip acc">${LEVELS[r.level]}</span>` : null}
     ${guesses ? html`<span class="chip acc">Check ${guesses} ${guesses > 1 ? 'guesses' : 'guess'}</span>` : null}
     ${isExample(r) ? html`<span class="chip acc">Example</span>` : null}
@@ -772,7 +1438,9 @@ function Recipes({ ctx }) {
 }
 
 function RecipePage({ ctx }) {
-  const r = ctx.recipes[ctx.rid];
+  const ext = ctx.ext;
+  const r = ext ? ext.r : ctx.recipes[ctx.rid];
+  const ro = !!ext;
   const [servings, setServings] = useState(r?.servings || 2);
   const [planOpen, setPlanOpen] = useState(false);
   const [pday, setPday] = useState(0);
@@ -792,6 +1460,8 @@ function RecipePage({ ctx }) {
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [viewing]);
+  const conflicts = r ? dietConflicts(r, ctx.settings.diet) : [];
+  const clashIdx = new Map(conflicts.map((c) => [c.i, c]));
   if (!r) return html`<${TopBar} left="Recipe" ctx=${ctx} /><div class="empty"><p>This recipe isn't here anymore.</p><button class="btn" onClick=${() => ctx.go('recipes')}>Back to recipes</button></div>`;
   const scale = servings / (r.servings || 1);
   const [l1, l2] = splitTitle(r.title);
@@ -832,14 +1502,14 @@ function RecipePage({ ctx }) {
   const removePhoto = (p) => {
     const cur = latest.current;
     ctx.saveRecipe({ ...clone(cur), photos: (cur.photos || []).filter((x) => x.id !== p.id) });
-    ctx.assets?.delete(p.asset).catch(() => {});
     setConfirmPhoto(null);
   };
   const photos = r.photos || [];
   const wkStart = parseIso(ctx.week);
   return html`
     <div class="topbar">
-      <button class="btn small" onClick=${() => ctx.go('recipes')}>${Ico.back()} Recipes</button>
+      ${ro ? html`<button class="btn small" onClick=${() => ctx.go('friend', { id: ext.owner })}>${Ico.back()} ${atName(ctx.profiles[ext.owner])}'s recipes</button>`
+        : html`<button class="btn small" onClick=${() => ctx.go('recipes')}>${Ico.back()} Recipes</button>`}
       <button class="round gear" style="border-color:var(--main);color:var(--dark)" aria-label="Settings" onClick=${() => ctx.go('prefs')}>${Ico.gear()}</button>
     </div>
     <div class="recipe-grid">
@@ -858,12 +1528,16 @@ function RecipePage({ ctx }) {
               ${(r.tags || []).filter((t) => t !== 'example').map((t) => html`<span class="chip line">${t}</span>`)}
               ${r.creator ? html`<span class="chip line">${r.creator}</span>` : null}
               ${isExample(r) ? html`<span class="chip acc">Example</span>` : null}
+              ${conflicts.length ? html`<span class="chip warn">${conflictSummary(conflicts)}</span>` : null}
             </div>
-            <div class="hero-actions">
+            ${ro ? html`<div class="hero-actions">
+              <button class="btn solid" onClick=${() => ctx.copyRecipe(r, ext.owner)}>Copy to my recipes ${Ico.arrow(30)}</button>
+              <span class="muted">From ${atName(ctx.profiles[ext.owner])}</span>
+            </div>` : html`<div class="hero-actions">
               <button class="btn solid" onClick=${() => setPlanOpen(!planOpen)} aria-expanded=${planOpen}>Add to meal plan ${Ico.arrow(30)}</button>
               <button class="btn on-main" aria-pressed=${!!r.loved} onClick=${() => update({ loved: !r.loved })}>${Ico.star(r.loved)} ${r.loved ? 'Starred' : 'Star'}</button>
               ${Object.entries(LEVELS).map(([k, l]) => html`<button class="btn on-main" aria-pressed=${r.level === k} onClick=${() => update({ level: r.level === k ? '' : k })}>${r.level === k ? '✓ ' : ''}${l}</button>`)}
-            </div>
+            </div>`}
             ${planOpen ? html`<div class="inline-form" style="background:var(--card);color:var(--dark);border-radius:24px;padding:14px">
               <div class="field"><label class="label" for="pday">Day (week of ${fmtShort(wkStart)})</label>
                 <select id="pday" class="select" value=${pday} onChange=${(e) => setPday(Number(e.target.value))}>
@@ -887,22 +1561,24 @@ function RecipePage({ ctx }) {
             </div>
           </div>
           <ul class="ing">
-            ${(r.ingredients || []).map((i) => html`<li>
+            ${(r.ingredients || []).map((i, n) => html`<li class=${clashIdx.has(n) ? 'clash' : ''} title=${clashIdx.has(n) ? clashIdx.get(n).labels.join(', ') : ''}>
               <span class="amt">${fmtAmount(typeof i.qty === 'number' ? i.qty * scale : null, i.unit) || '—'}</span>
               <span class="item"><span class=${i.guess ? 'guess' : ''} title=${i.guess ? i.guessNote : ''}>${i.item}</span>${i.note ? html`<span class="note">, ${i.note}</span>` : null}</span>
               ${i.store ? html`<span class="chip">${i.store}</span>` : null}
             </li>`)}
           </ul>
-          ${(r.ingredients || []).some((i) => i.guess) ? html`<p class="muted" style="margin:0"><span class="guess">Highlighted</span> amounts were estimated because the source didn't say. <button class="linkbtn" onClick=${() => ctx.go('add', { editId: r.id })}>Check them</button></p>` : null}
+          ${(r.ingredients || []).some((i) => i.guess) ? html`<p class="muted" style="margin:0"><span class="guess">Highlighted</span> amounts were estimated because the source didn't say. ${ro ? null : html`<button class="linkbtn" onClick=${() => ctx.go('add', { editId: r.id })}>Check them</button>`}</p>` : null}
+          ${conflicts.length ? html`<p class="muted" style="margin:0"><span class="clash-key">Marked</span> ingredients clash with your allergies or diet. Swaps are below.</p>` : null}
         </section>
+        <${DietPanel} r=${r} ctx=${ctx} scale=${scale} conflicts=${conflicts} key=${r.id} />
       </div>
       <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
         <section class="panel white" aria-labelledby="m-h">
           <h2 id="m-h">Method</h2>
           ${(r.steps || []).length ? html`<ol class="steps">${r.steps.map((s, i) => html`<li><span class="n">${i + 1}</span><span class="s">${s}</span></li>`)}</ol>`
-            : html`<p class="muted" style="margin:0">No steps were included. <button class="linkbtn" onClick=${() => ctx.go('add', { editId: r.id })}>Add them</button></p>`}
+            : html`<p class="muted" style="margin:0">No steps were included.${ro ? null : html` <button class="linkbtn" onClick=${() => ctx.go('add', { editId: r.id })}>Add them</button>`}</p>`}
         </section>
-        <section class="panel white" aria-labelledby="n-h">
+        ${ro ? null : html`<section class="panel white" aria-labelledby="n-h">
           <h2 id="n-h" class="h2">My notes</h2>
           <form class="inline-form" onSubmit=${addNote}>
             <div class="field" style="flex:0 1 170px"><label class="label" for="nkind">Type</label>
@@ -917,18 +1593,19 @@ function RecipePage({ ctx }) {
             <span class="label" style="display:flex;justify-content:space-between;gap:8px">${n.kind} · ${fmtShort(parseIso(n.date))}<button class="linkbtn" style="font-size:12px" onClick=${() => delNote(n.id)}>Delete</button></span>
             <p>${n.text}</p>
           </div>`)}
-        </section>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
+        </section>`}
+        ${ro ? null : html`<${SendToFriend} r=${r} ctx=${ctx} />`}
+        ${ro ? null : html`<div style="display:flex;flex-wrap:wrap;gap:10px">
           <button class="btn" onClick=${() => ctx.go('add', { editId: r.id })}>Edit recipe</button>
           ${confirmDel ? html`<button class="btn danger" onClick=${() => ctx.deleteRecipe(r.id)}>Yes, delete it</button><button class="btn" onClick=${() => setConfirmDel(false)}>Keep it</button>`
             : html`<button class="btn danger" onClick=${() => setConfirmDel(true)}>Delete</button>`}
-        </div>
+        </div>`}
       </div>
     </div>
     <section class="panel white" aria-labelledby="ph-h" style="margin-top:24px">
       <div class="panel-head" style="align-items:center;flex-wrap:wrap;gap:12px">
         <h2 id="ph-h">Photos</h2>
-        ${ctx.assets ? html`<label class="btn dark addphoto">${uploading ? html`<span class="spin"></span> Adding ${uploading}…` : 'Add my photos'}
+        ${ctx.assets && !ro ? html`<label class="btn dark addphoto">${uploading ? html`<span class="spin"></span> Adding ${uploading}…` : 'Add my photos'}
           <input type="file" accept="image/*" multiple class="sr" disabled=${!!uploading} onChange=${addPhotos} /></label>` : null}
       </div>
       ${photos.length ? html`<div class="photos-grid">${photos.map((p) => html`<figure class="photo">
@@ -936,7 +1613,7 @@ function RecipePage({ ctx }) {
           <img src=${photoUrl(p)} alt=${p.from === 'video' ? 'The finished dish in the video' : 'My photo of the dish'} loading="lazy" /></button>
         <figcaption>
           <span class=${'chip' + (p.from === 'video' ? '' : ' acc')}>${p.from === 'video' ? 'From the video' : 'Mine'}</span>
-          ${confirmPhoto === p.id ? html`<button class="linkbtn" onClick=${() => removePhoto(p)}>Yes, remove</button><button class="linkbtn" onClick=${() => setConfirmPhoto(null)}>Keep</button>`
+          ${ro ? null : confirmPhoto === p.id ? html`<button class="linkbtn" onClick=${() => removePhoto(p)}>Yes, remove</button><button class="linkbtn" onClick=${() => setConfirmPhoto(null)}>Keep</button>`
             : html`<button class="linkbtn" onClick=${() => setConfirmPhoto(p.id)}>Remove</button>`}
         </figcaption>
       </figure>`)}</div>`
@@ -960,14 +1637,15 @@ const blankRecipe = () => ({ title: '', servings: 2, time: '', mealType: 'Dinner
 function AddPage({ ctx }) {
   const editId = ctx.addOpts?.editId;
   const editing = editId && ctx.recipes[editId];
-  const [stage, setStage] = useState(editing ? 'edit' : 'paste');
+  const seed = !editing && ctx.addOpts?.draft;
+  const [stage, setStage] = useState(editing || seed ? 'edit' : 'paste');
   const [text, setText] = useState(() => lsGet('rb-draft-text', ''));
   const [url, setUrl] = useState('');
   const [busy, setBusy] = useState(null);
   const [err, setErr] = useState('');
-  const [draft, setDraft] = useState(editing ? toDraft(editing) : null);
+  const [draft, setDraft] = useState(editing ? toDraft(editing) : seed ? toDraft(seed) : null);
   // Ingredients as they were before this edit, so a rewrite knows what changed
-  const [origIngs, setOrigIngs] = useState(() => (editing ? (editing.ingredients || []).map(ingLine) : null));
+  const [origIngs, setOrigIngs] = useState(() => (editing ? (editing.ingredients || []).map(ingLine) : seed ? (ctx.addOpts.orig || seed.ingredients || []).map(ingLine) : null));
   const [stepAsk, setStepAsk] = useState('');
   const [stepBusy, setStepBusy] = useState(null);
   const [stepMsg, setStepMsg] = useState(null);
@@ -1025,7 +1703,7 @@ function AddPage({ ctx }) {
   if (stage === 'paste') return html`
     <${TopBar} left="Add a recipe" ctx=${ctx} />
     <${Title} a="New" b="recipe" />
-    <${ImportQueue} ctx=${ctx} />
+    ${ctx.isOwner ? html`<${ImportQueue} ctx=${ctx} />` : null}
     <section class="panel white">
       <h2 class="h3">Or paste the recipe text</h2>
       <div class="field">
@@ -1565,15 +2243,20 @@ function PrefsPage({ ctx }) {
 // ---------- app ----------
 function App() {
   const [db, setDb] = useState(undefined);
+  const [me, setMe] = useState(undefined);
+  const [isOwner, setIsOwner] = useState(false);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [recipes, setRecipes] = useState({});
   const [imports, setImports] = useState({});
+  const [profiles, setProfiles] = useState(null);
+  const [shareDocs, setShareDocs] = useState({});
   const [week, setWeek] = useState(isoDate(mondayOf(new Date())));
   const [plan, setPlan] = useState({ cells: {} });
   const [groc, setGroc] = useState(EMPTY_GROC);
   const initial = (location.hash || '').slice(1);
-  const [view, setView] = useState(VIEWS.includes(initial) && initial !== 'recipe' ? initial : 'home');
+  const [view, setView] = useState(VIEWS.includes(initial) && !['recipe', 'friend'].includes(initial) ? initial : 'home');
   const [rid, setRid] = useState(null);
+  const [ext, setExt] = useState(null);
   const [addOpts, setAddOpts] = useState(null);
   const [filter, setFilter] = useState({ store: null, meal: 'all', starred: false });
   const [menuOpen, setMenuOpen] = useState(() => lsGet('rb-menu', true));
@@ -1583,75 +2266,135 @@ function App() {
   useEffect(() => { let t; showToast = (m) => { setToast(m); clearTimeout(t); t = setTimeout(() => setToast(''), 3200); }; }, []);
   useEffect(() => {
     let alive = true;
-    (window.claude?.use ? window.claude.use('db') : Promise.resolve(null)).then((d) => { if (!alive) return; DB = d; setDb(d); }).catch(() => alive && setDb(null));
-    (window.claude?.use ? window.claude.use('assets') : Promise.resolve(null)).then((a) => alive && setAssets(a)).catch(() => {});
+    const use = (n) => (window.claude?.use ? window.claude.use(n) : Promise.resolve(null));
+    Promise.all([use('db'), use('user')]).then(async ([d, u]) => {
+      if (!alive) return;
+      const id = u && d ? await u.id().catch(() => null) : null;
+      if (!alive) return;
+      ME = id || null;
+      setIsOwner(!!(u && u.isOwner()));
+      DB = id ? d : null;
+      setMe(id || null); setDb(id ? d : null);
+    }).catch(() => { if (alive) { setMe(null); setDb(null); } });
+    use('assets').then((a) => alive && setAssets(a)).catch(() => {});
     return () => { alive = false; };
   }, []);
   const onErr = (e) => { if (e?.code !== 'revoked') showToast("Lost the connection to your saved data. Reload to reconnect."); };
   useEffect(() => {
-    if (!db) return;
-    const u1 = db.doc('settings/main').onSnapshot((s) => { if (s.exists) setSettings({ ...DEFAULT_SETTINGS, ...clone(s.data()) }); }, onErr);
-    const u2 = db.collection('recipes').onSnapshot((q) => { const m = {}; q.docs.forEach((d) => { m[d.id] = { ...clone(d.data()), id: d.id }; }); setRecipes(m); }, onErr);
-    const u3 = db.collection('imports').onSnapshot((q) => { const m = {}; q.docs.forEach((d) => { m[d.id] = { ...clone(d.data()), id: d.id }; }); setImports(m); }, onErr);
-    return () => { u1(); u2(); u3(); };
-  }, [db]);
+    if (!db || !me) return;
+    const subs = [
+      db.collection('users').onSnapshot((q) => { const m = {}; q.docs.forEach((d) => { m[d.id] = clone(d.data()); }); setProfiles(m); }, onErr),
+      db.doc(priv('settings')).onSnapshot((s) => setSettings(s.exists ? { ...DEFAULT_SETTINGS, ...clone(s.data()) } : DEFAULT_SETTINGS), onErr),
+      db.collection(pub('recipes')).onSnapshot((q) => { const m = {}; q.docs.forEach((d) => { m[d.id] = { ...clone(d.data()), id: d.id }; }); setRecipes(m); }, onErr),
+      db.collection(priv('imports/items')).onSnapshot((q) => { const m = {}; q.docs.forEach((d) => { m[d.id] = { ...clone(d.data()), id: d.id }; }); setImports(m); }, onErr),
+      // Recipes friends sent me, plus my own outbox (shares/<me>) so sending can add to it
+      db.collection('shares').where('toIds', 'array-contains', me).onSnapshot((q) => { const m = {}; q.docs.forEach((d) => { m[d.id] = clone(d.data()); }); setShareDocs((o) => ({ ...m, [me]: o[me] })); }, () => {}),
+      db.doc('shares/' + me).onSnapshot((s) => setShareDocs((o) => ({ ...o, [me]: s.exists ? clone(s.data()) : null })), () => {}),
+    ];
+    return () => subs.forEach((u) => u());
+  }, [db, me]);
   useEffect(() => {
-    if (!db) return;
+    if (!db || !me) return;
     setPlan({ cells: {} }); setGroc(EMPTY_GROC);
-    const u1 = db.doc('plans/' + week).onSnapshot((s) => setPlan(s.exists ? { cells: {}, ...clone(s.data()) } : { cells: {} }), onErr);
-    const u2 = db.doc('grocery/' + week).onSnapshot((s) => setGroc(s.exists ? { ...EMPTY_GROC, ...clone(s.data()) } : EMPTY_GROC), onErr);
+    const u1 = db.doc(priv('plans/weeks/' + week)).onSnapshot((s) => setPlan(s.exists ? { cells: {}, ...clone(s.data()) } : { cells: {} }), onErr);
+    const u2 = db.doc(priv('grocery/weeks/' + week)).onSnapshot((s) => setGroc(s.exists ? { ...EMPTY_GROC, ...clone(s.data()) } : EMPTY_GROC), onErr);
     return () => { u1(); u2(); };
-  }, [db, week]);
+  }, [db, me, week]);
   useEffect(() => applyPalette(settings.palette), [settings.palette]);
   useEffect(() => lsSet('rb-menu', menuOpen), [menuOpen]);
+  MYDIET = settings.diet || null;
+
+  const profile = profiles && me ? profiles[me] || null : undefined;
+  const allProfiles = profiles || {};
+  const myFriends = profile?.friends || [];
+  const friendIds = myFriends.filter((id) => (allProfiles[id]?.friends || []).includes(me) && allProfiles[id]?.username);
+  const ignored = settings.ignoredRequests || [];
+  const incoming = Object.keys(allProfiles).filter((id) => id !== me && (allProfiles[id].friends || []).includes(me) && !myFriends.includes(id) && !ignored.includes(id));
+  const dismissed = settings.dismissedShares || [];
+  const inbox = Object.entries(shareDocs).filter(([from]) => from !== me && friendIds.includes(from))
+    .flatMap(([from, d]) => (d?.items || []).filter((x) => x.to === me && !dismissed.includes(x.id)).map((x) => ({ ...x, from })))
+    .sort((a, b) => String(b.at).localeCompare(String(a.at)));
 
   const go = (v, opts) => {
-    setView(v); setAddOpts(v === 'add' ? opts || null : null);
-    if (v !== 'recipe') { try { history.replaceState(null, '', '#' + v); } catch {} }
+    setView(v); setAddOpts(v === 'add' || v === 'friend' ? opts || null : null);
+    if (v !== 'recipe') setExt(null);
+    if (!['recipe', 'friend'].includes(v)) { try { history.replaceState(null, '', '#' + v); } catch {} }
     window.scrollTo(0, 0);
   };
+  const saveSettings = (next) => { setSettings(next); write(priv('settings'), next); };
+  const saveRecipe = (r) => {
+    const id = r.id || newRecipeId();
+    const body = { ...clone(r), updatedAt: new Date().toISOString() };
+    delete body.id;
+    if (!body.createdAt) body.createdAt = body.updatedAt;
+    setRecipes((m) => ({ ...m, [id]: { ...body, id } }));
+    write(pub('recipes/' + id), body);
+    return id;
+  };
+  // A friend's recipe (or one they sent) becomes mine: no notes or star, and it remembers where it came from
+  const copyRecipe = (r, fromId, quiet) => {
+    const c = clone(r);
+    delete c.id; delete c.updatedAt;
+    c.notes = []; c.loved = false; c.createdAt = new Date().toISOString();
+    c.copiedFrom = { uid: fromId, id: r.id || null };
+    const id = saveRecipe(c);
+    if (!quiet) showToast('Copied to your recipes');
+    return id;
+  };
+  const saveProfile = (next) => write(pub(), next);
   const ctx = {
-    db, assets, settings, recipes, imports, plan, groc, week,
+    db, assets, settings, recipes, imports, plan, groc, week, me, isOwner, profile, profiles: allProfiles, friendIds, incoming, inbox, ext,
     queueImport: (url) => {
-      const id = DB ? DB.collection('imports').doc().id : 'i' + uid();
+      const id = DB ? DB.collection(priv('imports/items')).doc().id : 'i' + uid();
       const body = { url, status: 'waiting', createdAt: new Date().toISOString() };
       setImports((m) => ({ ...m, [id]: { ...body, id } }));
-      write('imports/' + id, body);
+      write(priv('imports/items/' + id), body);
       showToast('Added. Your Mac will import it.');
     },
-    retryImport: (x) => { const body = { url: x.url, status: 'waiting', createdAt: new Date().toISOString() }; setImports((m) => ({ ...m, [x.id]: { ...body, id: x.id } })); write('imports/' + x.id, body); },
-    removeImport: (id) => { setImports((m) => { const n = { ...m }; delete n[id]; return n; }); removeDoc('imports/' + id); }, rid, addOpts, filter, setFilter, setWeek, go,
-    openRecipe: (id) => { setRid(id); go('recipe'); },
-    saveSettings: (next) => { setSettings(next); write('settings/main', next); },
-    saveRecipe: (r) => {
-      const id = r.id || newRecipeId();
-      const body = { ...clone(r), updatedAt: new Date().toISOString() };
-      delete body.id;
-      if (!body.createdAt) body.createdAt = body.updatedAt;
-      setRecipes((m) => ({ ...m, [id]: { ...body, id } }));
-      write('recipes/' + id, body);
-      return id;
+    retryImport: (x) => { const body = { url: x.url, status: 'waiting', createdAt: new Date().toISOString() }; setImports((m) => ({ ...m, [x.id]: { ...body, id: x.id } })); write(priv('imports/items/' + x.id), body); },
+    removeImport: (id) => { setImports((m) => { const n = { ...m }; delete n[id]; return n; }); removeDoc(priv('imports/items/' + id)); }, rid, addOpts, filter, setFilter, setWeek, go,
+    openRecipe: (id) => { setRid(id); setExt(null); go('recipe'); },
+    openFriendRecipe: (owner, r) => { setRid(null); go('recipe'); setExt({ owner, r }); },
+    saveSettings, saveRecipe, copyRecipe, saveProfile,
+    deleteRecipe: (id) => { setRecipes((m) => { const n = { ...m }; delete n[id]; return n; }); removeDoc(pub('recipes/' + id)); showToast('Recipe deleted'); go('recipes'); },
+    savePlan: (next) => { setPlan(next); write(priv('plans/weeks/' + week), next); },
+    saveGroc: (next) => { setGroc(next); write(priv('grocery/weeks/' + week), next); },
+    setFriend: (id, on) => {
+      const friends = on ? [...new Set([...myFriends, id])] : myFriends.filter((x) => x !== id);
+      saveProfile({ ...profile, friends });
+      if (on) showToast((allProfiles[id]?.friends || []).includes(me) ? 'You and ' + atName(allProfiles[id]) + ' are friends' : 'Request sent to ' + atName(allProfiles[id]));
     },
-    deleteRecipe: (id) => {
-      (recipes[id]?.photos || []).forEach((p) => assets?.delete(p.asset).catch(() => {}));
-      setRecipes((m) => { const n = { ...m }; delete n[id]; return n; }); removeDoc('recipes/' + id); showToast('Recipe deleted'); go('recipes'); },
-    savePlan: (next) => { setPlan(next); write('plans/' + week, next); },
-    saveGroc: (next) => { setGroc(next); write('grocery/' + week, next); },
+    sendRecipe: (r, to) => {
+      const snap = clone(r);
+      delete snap.id; snap.notes = []; snap.loved = false;
+      const prev = shareDocs[me]?.items || [];
+      const items = [{ id: uid(), to, recipe: snap, at: new Date().toISOString() }, ...prev].slice(0, 20);
+      const next = { items, toIds: [...new Set(items.map((x) => x.to))] };
+      setShareDocs((o) => ({ ...o, [me]: next }));
+      write('shares/' + me, next);
+      showToast('Sent to ' + atName(allProfiles[to]));
+    },
+    acceptShare: (x) => { copyRecipe(x.recipe, x.from, true); saveSettings({ ...clone(settings), dismissedShares: [...dismissed, x.id].slice(-200) }); showToast(x.recipe.title + ' added to your recipes'); },
+    dismissShare: (id) => saveSettings({ ...clone(settings), dismissedShares: [...dismissed, id].slice(-200) }),
     removeExamples: () => {
       const ids = Object.values(recipes).filter(isExample).map((r) => r.id);
-      ids.forEach((id) => removeDoc('recipes/' + id));
+      ids.forEach((id) => removeDoc(pub('recipes/' + id)));
       setRecipes((m) => { const n = { ...m }; ids.forEach((id) => delete n[id]); return n; });
       const next = clone(plan); let changed = false;
       Object.keys(next.cells || {}).forEach((k) => { const f = next.cells[k].filter((x) => !ids.includes(x.rid)); if (f.length !== next.cells[k].length) changed = true; if (f.length) next.cells[k] = f; else delete next.cells[k]; });
-      if (changed) { setPlan(next); write('plans/' + week, next); }
+      if (changed) { setPlan(next); write(priv('plans/weeks/' + week), next); }
       showToast('Example recipes removed');
     },
   };
 
-  const nav = [['home', 'Home', Ico.home], ['plan', 'Meal Plan', Ico.cal], ['recipes', 'Recipes', Ico.book], ['grocery', 'Grocery List', Ico.cart]];
-  const current = view === 'recipe' ? 'recipes' : view;
-  const pages = { home: Home, plan: PlanPage, recipes: Recipes, recipe: RecipePage, grocery: GroceryPage, add: AddPage, prefs: PrefsPage };
+  const nav = [['home', 'Home', Ico.home], ['plan', 'Meal Plan', Ico.cal], ['recipes', 'Recipes', Ico.book], ['grocery', 'Grocery List', Ico.cart], ['places', 'Restaurants', Ico.pin], ['friends', 'Friends', Ico.people]];
+  const current = view === 'recipe' ? (ext ? 'friends' : 'recipes') : view === 'friend' ? 'friends' : view;
+  const pages = { home: Home, plan: PlanPage, recipes: Recipes, recipe: RecipePage, grocery: GroceryPage, add: AddPage, prefs: PrefsPage, places: PlacesPage, friends: FriendsPage, friend: FriendPage, account: AccountPage, more: MorePage };
   const Page = pages[view] || Home;
+  const inMore = ['more', 'add', 'places', 'friends', 'friend', 'account', 'prefs'].includes(view) || (view === 'recipe' && ext);
+  // Waiting on sign-in and the profile list; then a missing profile means a new person: make an account first
+  if (db && me && profile === undefined) return html`<main class="loading"><span class="spin"></span> Loading your kitchen…</main>`;
+  if (db && me && profile === null) return html`<main class="onboard-wrap"><${Onboarding} ctx=${ctx} /></main>${toast ? html`<div class="toast" role="status">${toast}</div>` : null}`;
 
   return html`
     <div class="app">
@@ -1659,9 +2402,10 @@ function App() {
         <div class="side-head"><span>MENU</span><button class="round" aria-label="Collapse menu" aria-expanded="true" onClick=${() => setMenuOpen(false)}>${Ico.back()}</button></div>
         <div class="rule"></div>
         <ul class="menu">
-          ${nav.map(([k, l]) => html`<li><button aria-current=${current === k ? 'page' : null} onClick=${() => { if (k === 'recipes') setFilter({ ...filter, store: null }); go(k); }}>${l}</button>
+          ${nav.map(([k, l]) => html`<li><button aria-current=${current === k ? 'page' : null} onClick=${() => { if (k === 'recipes') setFilter({ ...filter, store: null }); go(k); }}>${l}${k === 'friends' && (incoming.length || inbox.length) ? html` <span class="badge">${incoming.length + inbox.length}</span>` : null}</button>
             ${k === 'recipes' ? html`<ul class="sub">${Object.entries(MEAL_GROUPS).map(([mk, g]) => html`<li><button aria-current=${view === 'recipes' && filter.meal === mk ? 'true' : null} onClick=${() => { setFilter({ store: null, meal: mk, starred: false }); go('recipes'); }}>${g.label}</button></li>`)}</ul>` : null}
           </li>`)}
+          <li><button aria-current=${current === 'account' ? 'page' : null} onClick=${() => go('account')}>My account</button></li>
           <li><button aria-current=${current === 'prefs' ? 'page' : null} onClick=${() => go('prefs')}>Settings</button></li>
         </ul>
         <button class="btn solid add" onClick=${() => go('add')}>Add a recipe ${Ico.arrow(34)}</button>
@@ -1670,16 +2414,16 @@ function App() {
         <span class="side-word" aria-hidden="true">Menu</span>
       </nav>`}
       <main>
-        ${db === null ? html`<div class="banner">Open this page in Claude to save recipes. Changes here won't be kept.</div>` : null}
-        <${Page} ctx=${ctx} key=${view + (view === 'recipe' ? rid : '') + (view === 'add' ? JSON.stringify(addOpts) : '')} />
+        ${db === null ? html`<div class="banner">Open this page in Claude and sign in to use your account. Changes here won't be kept.</div>` : null}
+        <${Page} ctx=${ctx} key=${view + (view === 'recipe' ? (ext ? ext.owner + ext.r.id : rid) : '') + (view === 'add' || view === 'friend' ? JSON.stringify(addOpts) : '')} />
       </main>
     </div>
     <nav class="bottomnav" aria-label="Main">
       <button aria-current=${current === 'home' ? 'page' : null} onClick=${() => go('home')}>${Ico.home()}Home</button>
       <button aria-current=${current === 'plan' ? 'page' : null} onClick=${() => go('plan')}>${Ico.cal()}Plan</button>
-      <button aria-current=${current === 'recipes' ? 'page' : null} onClick=${() => go('recipes')}>${Ico.book()}Recipes</button>
-      <button aria-current=${current === 'add' ? 'page' : null} onClick=${() => go('add')}>${Ico.plus()}Add</button>
+      <button aria-current=${current === 'recipes' && !ext ? 'page' : null} onClick=${() => go('recipes')}>${Ico.book()}Recipes</button>
       <button aria-current=${current === 'grocery' ? 'page' : null} onClick=${() => go('grocery')}>${Ico.cart()}Groceries</button>
+      <button aria-current=${inMore ? 'page' : null} onClick=${() => go('more')}>${Ico.menu()}More${incoming.length + inbox.length ? html`<span class="badge dot" aria-label="New"></span>` : null}</button>
     </nav>
     ${toast ? html`<div class="toast" role="status">${toast}</div>` : null}`;
 }
