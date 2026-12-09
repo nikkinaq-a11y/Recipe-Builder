@@ -41,6 +41,24 @@ On claude.ai this step was done by hand in Claude Code.
   network could open it too, so use plain `npm start` on shared Wi-Fi.
 - `PORT=9000 npm start` uses another port.
 
+## Put it online with Dokploy
+
+1. Turn the Duke VM on (vcm.duke.edu), then open the Dokploy dashboard at http://67.159.76.228:3000.
+2. Run `./deploy-zip.sh` in the project folder. It makes `deploy/recipe-builder.zip`.
+3. In Dokploy, create a new Application (for example `recipe-builder`). Under **General**, choose **Drop**, upload
+   the zip, and set **Build Type** to **Dockerfile**.
+4. Under **Environment**, add:
+   - `ANTHROPIC_API_KEY=sk-ant-...` (an API key from console.anthropic.com; the server has no Claude login)
+   - `SITE_PASSWORD=...` (visitors type this once; without it anyone with the link could edit your recipes and use
+     your API credits)
+5. Under **Advanced → Mounts**, add a volume mounted at `/app/server/state`, so saved data and photos survive
+   redeploys.
+6. **Deploy**, then under **Domains** add a domain on port **8787** with HTTPS (Let's Encrypt), like the earlier
+   sslip.io links.
+
+The online copy starts from `seed.json`, like the local one. Reel imports work there without spoken audio (no
+whisper on the server), and Instagram sometimes blocks downloads from servers.
+
 ## How it works
 
 - `runtime.js` gives the page the same `window.claude.use('db' | 'user' | 'assets' | 'sample')` it gets on claude.ai.

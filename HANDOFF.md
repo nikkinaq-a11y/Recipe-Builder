@@ -29,6 +29,10 @@ Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
   photo storage, and Claude (`claude -p` with the user's account, or the Claude API when `ANTHROPIC_API_KEY` is set).
   It also imports queued reel links on its own (`server/importer.mjs`). See `server/README.md`. The live claude.ai
   data and the local data are separate copies from 2026-12-09 on.
+- **Dokploy (prepared 2026-12-09, not deployed yet):** `Dockerfile` + `./deploy-zip.sh` (→ `deploy/recipe-builder.zip`,
+  git-ignored). Needs `ANTHROPIC_API_KEY` and `SITE_PASSWORD` env vars and a volume at `/app/server/state`. Steps in
+  `server/README.md`. The VM (67.159.76.228) was off on 2026-12-09. The Docker build hasn't been tested (no Docker
+  on the Mac).
 - **Tests:** `tests/run.mjs` drives the app in headless Chrome against a mock db (see `tests/README.md`). Run it after
   app changes.
 - **Git repo:** this folder, branch `main`, pushed to the private GitHub repo `nikkinaq-a11y/Recipe-Builder`.

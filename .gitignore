@@ -11,3 +11,4 @@ assets/Ingredients1.webp
 server/node_modules/
 server/state/
 server/.env
+deploy/

@@ -77,6 +77,20 @@ export const newBlobId = () => crypto.randomBytes(16).toString('hex');
 export const blobPath = (id) => path.join(BLOBS, id + '.jpg');
 const findBlob = (id) => [blobPath(id), path.join(root, 'data', 'photos', id + '.jpg')].find((f) => fs.existsSync(f));
 
+// ---------- optional password (set SITE_PASSWORD when the site is on the internet) ----------
+const PASSWORD = process.env.SITE_PASSWORD || '';
+const passToken = PASSWORD ? crypto.createHash('sha256').update('rb:' + PASSWORD).digest('hex') : '';
+const unlocked = (req) => !PASSWORD || cookies(req).rb_pass === passToken;
+const lockPage = (wrong) => `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recipe Builder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&display=swap">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F8F6EA;color:#24492B;font-family:'Red Hat Display',system-ui,sans-serif}
+form{background:#D3E8C6;border-radius:28px;padding:36px 32px;width:min(340px,86vw);display:grid;gap:14px}
+h1{margin:0;font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1}h1 span{color:#3E7B45}
+input,button{font:inherit;font-size:17px;border-radius:999px;padding:12px 18px;border:2px solid #3E7B45}
+button{background:#3E7B45;color:#fff;font-weight:700;cursor:pointer}p{margin:0;font-weight:500}</style>
+<form method="post" action="/unlock"><h1><span>Recipe</span> Builder</h1><p>${wrong ? "That password didn't match. Try again." : 'Enter the password to come in.'}</p>
+<label><input type="password" name="password" autofocus required aria-label="Password" style="width:100%;box-sizing:border-box"></label><button>Come in</button></form>`;
+
 function page() {
   const html = fs.readFileSync(path.join(root, 'app', 'index.html'), 'utf8');
   const head = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<script src="/runtime.js"></script>\n';
@@ -88,6 +102,17 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const uid = uidOf(req);
   try {
+    if (PASSWORD && req.method === 'POST' && url.pathname === '/unlock') {
+      const pw = new URLSearchParams((await readBody(req)).toString('utf8')).get('password') || '';
+      const ok = pw.length === PASSWORD.length && crypto.timingSafeEqual(Buffer.from(pw), Buffer.from(PASSWORD));
+      if (!ok) return send(res, 401, lockPage(true), 'text/html; charset=utf-8');
+      res.writeHead(303, { 'set-cookie': `rb_pass=${passToken}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`, location: '/' });
+      return res.end();
+    }
+    if (!unlocked(req)) {
+      if (req.method === 'GET' && url.pathname === '/') return send(res, 200, lockPage(false), 'text/html; charset=utf-8');
+      return send(res, 401, { error: { code: 'locked' } });
+    }
     if (req.method === 'GET' && url.pathname === '/') {
       const as = url.searchParams.get('as');
       if (as != null) {
@@ -173,5 +198,7 @@ server.listen(PORT, HOST, () => {
   else console.log('  Phones: start with `npm run share` to open it to your Wi-Fi');
   console.log(`  AI: ${a.label} (${a.model})${a.mode === 'account' ? ' - set ANTHROPIC_API_KEY to use the API instead' : ''}`);
   console.log(`  Try it as someone new: http://localhost:${PORT}/?as=guest   Back to you: /?as=owner\n`);
+  if (PASSWORD) console.log('  Password required (SITE_PASSWORD is set)');
+  if (a.mode === 'account' && process.env.HOST === '0.0.0.0' && !process.env.ANTHROPIC_API_KEY) console.log('  Note: no ANTHROPIC_API_KEY, so the AI only works if the claude command is installed and signed in here');
   startImporter({ db, owner: OWNER, root, newBlobId, blobPath });
 });
