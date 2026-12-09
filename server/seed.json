@@ -1,0 +1,4148 @@
+{
+ "users/u_8kDDGYq6vX2h4m7nJulXfw": {
+  "createdAt": "2026-12-07T22:31:04.216Z",
+  "friends": [],
+  "name": "",
+  "username": "nikkicooks"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ex-green-goddess": {
+  "createdAt": "2026-10-25T18:00:00.000Z",
+  "creator": "",
+  "ingredients": [
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "shredded cabbage",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "bag"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cucumbers",
+    "note": "diced",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "green onions",
+    "note": "",
+    "qty": 3,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cilantro",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "bunch"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "Green Goddess Dressing",
+    "note": "",
+    "qty": 1,
+    "store": "Trader Joe's",
+    "unit": "jar"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "lime",
+    "note": "juiced",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "loved": false,
+  "mealType": "Lunch",
+  "notes": [],
+  "servings": 4,
+  "source": {
+   "url": ""
+  },
+  "status": "want",
+  "steps": [
+   "Finely chop the cabbage, cucumbers, green onions and cilantro.",
+   "Toss with the dressing and lime juice.",
+   "Eat with chips or split into containers for the week."
+  ],
+  "stores": [
+   "Trader Joe's"
+  ],
+  "tags": [
+   "example",
+   "meal prep",
+   "no cook"
+  ],
+  "time": "15 min",
+  "title": "Green goddess crunch salad",
+  "updatedAt": "2026-10-25T18:00:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ex-shrimp-tacos": {
+  "createdAt": "2026-10-22T18:00:00.000Z",
+  "creator": "",
+  "ingredients": [
+   {
+    "aisle": "Meat & Seafood",
+    "guess": false,
+    "guessNote": "",
+    "item": "shrimp",
+    "note": "peeled",
+    "qty": 1,
+    "store": null,
+    "unit": "lb"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "chili powder",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "limes",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Bakery",
+    "guess": false,
+    "guessNote": "",
+    "item": "corn tortillas",
+    "note": "",
+    "qty": 8,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "shredded cabbage",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cilantro",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "bunch"
+   }
+  ],
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "servings": 3,
+  "source": {
+   "url": ""
+  },
+  "status": "want",
+  "steps": [
+   "Toss the shrimp with chili powder and the juice of one lime.",
+   "Sear in a hot pan for 2 minutes per side.",
+   "Warm the tortillas and fill with cabbage, shrimp, cilantro and more lime."
+  ],
+  "stores": [],
+  "tags": [
+   "example",
+   "quick"
+  ],
+  "time": "20 min",
+  "title": "Chili-lime shrimp tacos",
+  "updatedAt": "2026-10-22T18:00:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ex-taco-wraps": {
+  "createdAt": "2026-10-23T18:00:00.000Z",
+  "creator": "",
+  "ingredients": [
+   {
+    "aisle": "Meat & Seafood",
+    "guess": false,
+    "guessNote": "",
+    "item": "ground turkey",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "lb"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "taco seasoning",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "butter lettuce",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "head"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cilantro",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "bunch"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "limes",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "avocado",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "pico de gallo",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   }
+  ],
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "servings": 4,
+  "source": {
+   "url": ""
+  },
+  "status": "tried",
+  "steps": [
+   "Brown the turkey in a skillet, breaking it up as it cooks.",
+   "Stir in the taco seasoning with a splash of water and simmer for 2 minutes.",
+   "Spoon into lettuce cups and top with avocado, pico, cilantro and lime."
+  ],
+  "stores": [],
+  "tags": [
+   "example",
+   "quick"
+  ],
+  "time": "20 min",
+  "title": "Turkey taco lettuce wraps",
+  "updatedAt": "2026-10-23T18:00:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-C3pwvB3O4Fc": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@sportsdietitiantracy",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "extra virgin olive oil",
+    "note": "for the vinaigrette",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "water",
+    "note": "for the vinaigrette",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "lemon",
+    "note": "juiced",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "Dijon mustard",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt and pepper",
+    "note": "to taste",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "bell peppers",
+    "note": "diced",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "grape tomatoes",
+    "note": "diced",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "red onion",
+    "note": "finely diced",
+    "qty": 0.5,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Frozen",
+    "guess": false,
+    "guessNote": "",
+    "item": "corn",
+    "note": "frozen or canned",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "black-eyed peas",
+    "note": "drained and rinsed",
+    "qty": 1,
+    "store": null,
+    "unit": "can"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "black beans",
+    "note": "drained and rinsed",
+    "qty": 1,
+    "store": null,
+    "unit": "can"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cilantro",
+    "note": "chopped",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Bakery",
+    "guess": false,
+    "guessNote": "",
+    "item": "protein tortillas",
+    "note": "cut into triangles",
+    "qty": 5,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Snack",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "852d3786d285f0859c0a24a1a825ea1d",
+    "from": "video",
+    "id": "v1"
+   }
+  ],
+  "servings": 5,
+  "source": {
+   "url": "https://www.instagram.com/p/C3pwvB3O4Fc/"
+  },
+  "status": "want",
+  "steps": [
+   "Shake the olive oil, water, lemon juice, Dijon, maple syrup, salt and pepper together in a lidded jar.",
+   "Combine the peppers, tomatoes, red onion, corn, black-eyed peas, black beans and cilantro in a big bowl.",
+   "Pour in about ¾ of the vinaigrette and mix. Taste and add more as you like.",
+   "Cut the tortillas into triangles with kitchen scissors and air-fry at 400°F for 6–8 minutes until golden and crispy. Let cool a bit.",
+   "Meal prep: the salad gets better as it sits. Cool the chips on a wire rack before bagging so they don't go soggy."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "air fryer",
+   "make ahead"
+  ],
+  "time": "20 min",
+  "title": "Bean salad dip with crispy tortilla chips",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-C4--uo8RdaI": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@jakecohen",
+  "ingredients": [
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "cottage cheese",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "lb"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "vanilla",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "almond flour",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "vanilla protein powder",
+    "note": "optional",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "dark chocolate chips",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [
+   {
+    "date": "2026-10-26",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Video is Dr. Amy Shah reacting to Jake Cohen's recipe. Amounts are from his published version."
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "8e5a487ba45200555c84148f199711a9",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "9d48ba3a754f910a04c52137e2de4b22",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 6,
+  "source": {
+   "url": "https://www.instagram.com/p/C4--uo8RdaI/"
+  },
+  "status": "want",
+  "steps": [
+   "Blend the cottage cheese, maple syrup and vanilla until completely smooth.",
+   "Scrape into a bowl and stir in the almond flour and protein powder.",
+   "Fold in the chocolate chips.",
+   "Eat with a spoon. Keep in an airtight container in the fridge. Don't bake it."
+  ],
+  "stores": [],
+  "tags": [
+   "no bake",
+   "blender",
+   "make ahead"
+  ],
+  "time": "10 min",
+  "title": "Cottage cheese cookie dough",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-C7wtv-UI_tn": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@healthy_floflo",
+  "ingredients": [
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "peppers",
+    "note": "sliced",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "red onion",
+    "note": "sliced",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Meat & Seafood",
+    "guess": false,
+    "guessNote": "",
+    "item": "chicken breast",
+    "note": "sliced into thin even strips",
+    "qty": 300,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "lime",
+    "note": "juiced",
+    "qty": 0.5,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "oil",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "fajita seasoning",
+    "note": "",
+    "qty": 30,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "yogurt",
+    "note": "for the sauce",
+    "qty": 100,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "garlic powder",
+    "note": "for the sauce",
+    "qty": 0.5,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt",
+    "note": "for the sauce",
+    "qty": 0.25,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Bakery",
+    "guess": false,
+    "guessNote": "",
+    "item": "tortillas",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cilantro",
+    "note": "to serve",
+    "qty": 0.5,
+    "store": null,
+    "unit": "bunch"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "avocado",
+    "note": "to serve",
+    "qty": 0.5,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "level": "easy",
+  "loved": true,
+  "mealType": "Dinner",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "920418ce5d1fbb38f69f888d5b69e95f",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "2e3281c67646f574a153b228dc63099b",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 2,
+  "source": {
+   "url": "https://www.instagram.com/p/C7wtv-UI_tn/"
+  },
+  "status": "want",
+  "steps": [
+   "Put the peppers, onion, garlic, chicken, oil, lime juice and fajita seasoning in the air fryer basket and toss with tongs until coated.",
+   "Air-fry at 350°F (180°C) for 12 minutes, mixing halfway.",
+   "Stir the yogurt, garlic powder and salt into a quick sauce.",
+   "Fill the wraps with the chicken and veggies, then top with the yogurt sauce, avocado and cilantro."
+  ],
+  "stores": [],
+  "tags": [
+   "air fryer",
+   "one basket",
+   "quick"
+  ],
+  "time": "20 min",
+  "title": "Air fryer chicken fajitas",
+  "updatedAt": "2026-10-27T13:43:51.222Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-CtuxWG-pYqu": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@bromabakery",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "tahini",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "",
+    "qty": 0.33,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "vanilla extract",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "cinnamon",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "old-fashioned oats",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "almond flour",
+    "note": "",
+    "qty": 3,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "dark chocolate",
+    "note": "chopped",
+    "qty": 4,
+    "store": null,
+    "unit": "oz"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "dates",
+    "note": "chopped",
+    "qty": 3,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "Sprinkled on in the video; not in her written recipe",
+    "item": "flaky sea salt",
+    "note": "for topping",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [
+   {
+    "date": "2026-10-26",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Amounts from Broma Bakery's website (bromabakery.com), since the post had no recipe."
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "22d8de8059d9c439e60eb1f24d4a5066",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "486d75a38b010722b2193cce0dad2e48",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 12,
+  "source": {
+   "url": "https://www.instagram.com/p/CtuxWG-pYqu/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 350°F and line a baking sheet with parchment.",
+   "Stir the tahini, maple syrup and vanilla together in a large bowl.",
+   "Mix in the oats, almond flour, salt, cinnamon, dates and chocolate. Let it rest 10 minutes to thicken. Too runny: add 1 tbsp almond flour. Too thick: add 1 tbsp tahini.",
+   "Scoop onto the sheet, flatten each slightly with your palm, and sprinkle with flaky salt.",
+   "Bake 10–12 minutes, until the edges are golden but the centers still look underbaked."
+  ],
+  "stores": [],
+  "tags": [
+   "gluten free",
+   "vegan",
+   "one bowl"
+  ],
+  "time": "30 min",
+  "title": "Tahini oatmeal chocolate chunk cookies",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-CuKVBfyKgZf": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@wellnesswsandra",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "oats",
+    "note": "",
+    "qty": 40,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "banana",
+    "note": "plus slices for topping",
+    "qty": 0.5,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "cinnamon",
+    "note": "plus more for topping",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "or honey",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "water",
+    "note": "",
+    "qty": 100,
+    "store": null,
+    "unit": "ml"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "Greek yogurt",
+    "note": "thick, high-protein style like Fage",
+    "qty": 100,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "sweetener",
+    "note": "optional",
+    "qty": 0.5,
+    "store": null,
+    "unit": "tsp"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "705387b0226e2d9709cbb075549bc7f7",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "ce5688b587185e73fa82ef3a76a1b17c",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 1,
+  "source": {
+   "url": "https://www.instagram.com/p/CuKVBfyKgZf/"
+  },
+  "status": "want",
+  "steps": [
+   "Mix the oats, water, half banana (mashed in), cinnamon and maple syrup until combined.",
+   "Microwave for 1½ minutes.",
+   "Stir the sweetener into the yogurt and spread it over the oat layer.",
+   "Refrigerate 2 hours or overnight.",
+   "Top with a few banana slices and a sprinkle of cinnamon."
+  ],
+  "stores": [],
+  "tags": [
+   "make ahead",
+   "microwave",
+   "no protein powder"
+  ],
+  "time": "5 min + chilling",
+  "title": "Banana cinnamon overnight oats",
+  "updatedAt": "2026-10-26T22:07:29.965Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DOuCejcjRBV": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@healthywith.alex",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "almond flour",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "protein powder",
+    "note": "unflavored or vanilla",
+    "qty": 0.33,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "cinnamon",
+    "note": "or pumpkin pie spice",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "pumpkin puree",
+    "note": "more for a softer dough",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "vanilla extract",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "cashew butter",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "more if you like it sweeter",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "flaky sea salt",
+    "note": "mixed in and on top",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "mini chocolate chips",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Snack",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "42cc494937266348ba1616147cfc5981",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "9d8c7dbd2bf9f94e7789fba7e8b5ec97",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 8,
+  "source": {
+   "url": "https://www.instagram.com/p/DOuCejcjRBV/"
+  },
+  "status": "want",
+  "steps": [
+   "Mix the almond flour, protein powder, cinnamon and salt in a bowl.",
+   "Add the pumpkin, vanilla, cashew butter and maple syrup and stir until a dough forms. Add more pumpkin if it's too stiff.",
+   "Fold in the mini chocolate chips.",
+   "Top with flaky salt and eat with a spoon. Keeps in a jar in the fridge."
+  ],
+  "stores": [],
+  "tags": [
+   "no bake",
+   "fall",
+   "make ahead"
+  ],
+  "time": "10 min",
+  "title": "Pumpkin cookie dough",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DZpenSlxmN3": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@zmargotz",
+  "ingredients": [
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "banana",
+    "note": "mashed, fresh or frozen",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "plain Greek yogurt",
+    "note": "",
+    "qty": 0.33,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "almond butter",
+    "note": "or any nut butter",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "scoop chocolate protein powder",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "black cocoa powder",
+    "note": "1–2 tbsp; regular cocoa works",
+    "qty": 1.5,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "Toppings are optional and unmeasured",
+    "item": "rainbow candy-coated chocolate chips",
+    "note": "or chocolate chips, nuts, cacao nibs",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "Only needed with some protein powders",
+    "item": "almond flour",
+    "note": "only if it needs thickening",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "d419f22cdef774bbd1aede0af592f888",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "e48dd9bb4fdb0c5ea72751344eb84b0b",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 1,
+  "source": {
+   "url": "https://www.instagram.com/p/DZpenSlxmN3/"
+  },
+  "status": "want",
+  "steps": [
+   "Mix the banana, Greek yogurt and nut butter in a medium bowl.",
+   "Add the protein powder, cocoa and salt and mix again. Thicken with a little almond or oat flour (or more yogurt) if needed.",
+   "Freeze about 10 minutes to firm up, or eat right away.",
+   "Top with your favorite mix-ins."
+  ],
+  "stores": [],
+  "tags": [
+   "no bake",
+   "single serve",
+   "chocolate"
+  ],
+  "time": "10 min",
+  "title": "Cosmic brownie batter",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DaBxm8SRspp": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@bakedbymelissa",
+  "ingredients": [
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "lemon",
+    "note": "juiced",
+    "qty": 0.5,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "toasted sesame oil",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "white miso",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "garlic",
+    "note": "grated",
+    "qty": 1,
+    "store": null,
+    "unit": "clove"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "rice vinegar",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "nutritional yeast",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Frozen",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "shelled edamame",
+    "note": "thawed",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "Persian cucumbers",
+    "note": "quartered and chopped to edamame size",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "green onions",
+    "note": "sliced",
+    "qty": 3,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "shown in the video; amount not stated",
+    "item": "sesame seeds",
+    "note": "black and white",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": true,
+    "guessNote": "She uses the Costco seaweed snacks",
+    "item": "roasted seaweed snacks",
+    "note": "cut into thin strips",
+    "qty": 1,
+    "store": null,
+    "unit": "package"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Side",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "c4e6058ae8908a7cf3e34cfe741f998e",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "dc82a8f0c0941434fadede1d2ef3c37e",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 2,
+  "source": {
+   "url": "https://www.instagram.com/p/DaBxm8SRspp/"
+  },
+  "status": "want",
+  "steps": [
+   "Whisk the lemon juice, sesame oil, miso, garlic, rice vinegar, nutritional yeast and salt until creamy.",
+   "Add the edamame, chopped cucumber and green onion and toss to coat.",
+   "Sprinkle with black and white sesame seeds.",
+   "Top with thin strips of seaweed snacks right before eating."
+  ],
+  "stores": [],
+  "tags": [
+   "no cook",
+   "snack",
+   "vegetarian"
+  ],
+  "time": "15 min",
+  "title": "Miso edamame cucumber salad",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DaajFH_xCAQ": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@jenneatsgoood",
+  "ingredients": [
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "coconut aminos",
+    "note": "or tamari / soy sauce",
+    "qty": 0.33,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "limes",
+    "note": "juiced (about 4 tbsp)",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "white miso",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "toasted sesame oil",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "chili garlic sauce",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "fresh ginger",
+    "note": "grated",
+    "qty": 2,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "garlic powder",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "red pepper flakes",
+    "note": "optional",
+    "qty": 0.25,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "extra-firm tofu",
+    "note": "high-protein style, ½-inch cubes",
+    "qty": 16,
+    "store": null,
+    "unit": "oz"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "tapioca flour",
+    "note": "or arrowroot / cornstarch",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Frozen",
+    "guess": false,
+    "guessNote": "",
+    "item": "shelled edamame",
+    "note": "thawed",
+    "qty": 12,
+    "store": null,
+    "unit": "oz"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "mangoes",
+    "note": "diced",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "English cucumber",
+    "note": "diced",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "red bell pepper",
+    "note": "diced",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "green onions",
+    "note": "sliced, plus more to garnish",
+    "qty": 6,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cilantro",
+    "note": "chopped, plus more to garnish",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "sesame seeds",
+    "note": "optional",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "Served over rice in the video; not in her written recipe",
+    "item": "cooked rice",
+    "note": "to serve",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "level": "",
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [
+   {
+    "date": "2026-10-26",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Amounts from Jenn's website (jenneatsgoood.com), since the post had no recipe."
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "7e952dc08096369790bcaf4be9c6d878",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "c05c4e4f7c3fa7923fd90a67c60a0058",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 4,
+  "source": {
+   "url": "https://www.instagram.com/p/DaajFH_xCAQ/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 425°F and line a sheet pan with parchment.",
+   "Shake all the sauce ingredients together in a jar. Pour about half into a big bowl.",
+   "Toss the tofu and tapioca flour in the bowl until coated. Spread on the pan with space between pieces and bake about 20 minutes, flipping halfway.",
+   "Meanwhile add the edamame, mango, cucumber, pepper, green onion and cilantro to the same bowl with the rest of the sauce and mix.",
+   "Divide over rice, top with the tofu, and garnish with more green onion, cilantro and sesame seeds."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "vegan",
+   "sheet pan"
+  ],
+  "time": "40 min",
+  "title": "Mango miso edamame salad with crispy tofu",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DasA76LRyyT-couscous": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@drhazelwallace",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "quinoa",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "chickpeas",
+    "note": "drained",
+    "qty": 1,
+    "store": null,
+    "unit": "can"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cherry tomatoes",
+    "note": "halved",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cucumber",
+    "note": "diced",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "red onion",
+    "note": "diced",
+    "qty": 0.5,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "fresh herbs",
+    "note": "parsley and mint, chopped",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "extra virgin olive oil",
+    "note": "for the dressing",
+    "qty": 3,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "lemon",
+    "note": "juiced, for the dressing",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": false,
+    "guessNote": "",
+    "item": "pistachios",
+    "note": "chopped",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   }
+  ],
+  "level": "",
+  "loved": false,
+  "mealType": "Lunch",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "6a8747ff49b37047eb1ce0956f4992f0",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "fddc56a9699e97f807248280efa826c6",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 4,
+  "source": {
+   "url": "https://www.instagram.com/p/DasA76LRyyT/"
+  },
+  "status": "want",
+  "steps": [
+   "Cook the pearl couscous, drain and let cool.",
+   "Pan-fry the halloumi cubes until golden.",
+   "Shake the olive oil, lemon juice, herbs, salt and pepper into a dressing.",
+   "Combine the couscous, butter beans, tomatoes, cucumber, red onion, olives and halloumi, pour over the dressing and toss.",
+   "Top with pistachios and divide into containers for the week."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "mediterranean"
+  ],
+  "time": "30 min",
+  "title": "Pearl couscous & butter bean salad",
+  "updatedAt": "2026-10-28T15:25:08.387Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DasA76LRyyT-eggs": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@drhazelwallace",
+  "ingredients": [
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "eggs",
+    "note": "",
+    "qty": 10,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "pesto",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "spinach",
+    "note": "chopped",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "red bell pepper",
+    "note": "diced",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "feta",
+    "note": "crumbled",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "olive oil spray",
+    "note": "for the tin",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "f9ab9a11ca8922b6839a545224149f38",
+    "from": "video",
+    "id": "v1"
+   }
+  ],
+  "servings": 12,
+  "source": {
+   "url": "https://www.instagram.com/p/DasA76LRyyT/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 350°F and spray a 12-cup muffin tin.",
+   "Whisk the eggs with the pesto, salt and pepper.",
+   "Divide the spinach, red pepper and feta between the cups and pour the egg over.",
+   "Bake 20–25 minutes until set. Cool, then refrigerate for the week."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "mediterranean"
+  ],
+  "time": "30 min",
+  "title": "Pesto, spinach & feta egg cups",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DasA76LRyyT-parfait": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@drhazelwallace",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "rolled oats",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "pistachios",
+    "note": "chopped",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "mixed seeds",
+    "note": "pumpkin and sunflower",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "olive oil",
+    "note": "",
+    "qty": 3,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "maple syrup",
+    "note": "or honey",
+    "qty": 3,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "cinnamon",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "plain yogurt",
+    "note": "live yogurt",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "not in the caption; recipe is behind 'comment for recipe'",
+    "item": "raspberries",
+    "note": "or mixed berries",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   }
+  ],
+  "level": "",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "8b267e2088a2a7cbd4e7b559111924ea",
+    "from": "video",
+    "id": "v1"
+   }
+  ],
+  "servings": 4,
+  "source": {
+   "url": "https://www.instagram.com/p/DasA76LRyyT/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 325°F. Toss the oats, pistachios, seeds, olive oil, maple syrup and cinnamon on a lined tray.",
+   "Bake 20–25 minutes, stirring halfway, until golden. Cool completely.",
+   "Layer yogurt, berries and granola in jars for the week."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "mediterranean"
+  ],
+  "time": "35 min",
+  "title": "Pistachio granola yogurt parfaits",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-Dbpk6T_soKF": {
+  "createdAt": "2026-10-26T21:10:00.000Z",
+  "creator": "@dandumbrell",
+  "ingredients": [
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "carrots",
+    "note": "peeled, cut into rounds",
+    "qty": 400,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "glutinous rice flour",
+    "note": "200 to 250 g, as needed",
+    "qty": 225,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "garlic",
+    "note": "minced",
+    "qty": 2,
+    "store": null,
+    "unit": "clove"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "spring onions",
+    "note": "finely sliced",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "red chili flakes",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "neutral oil",
+    "note": "heated until hot",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "soy sauce",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "black vinegar",
+    "note": "or rice vinegar",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   }
+  ],
+  "level": "aspirational",
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "b50b1bf46df46b1261ed21674aaed70c",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "8c118ae5793492cef0b7cf7c6fb2e100",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 2,
+  "source": {
+   "url": "https://www.instagram.com/p/Dbpk6T_soKF/"
+  },
+  "status": "want",
+  "steps": [
+   "Put the carrots in a saucepan, just cover with salted water, and boil until fork tender. Drain, then mash or blend until smooth while still hot.",
+   "While it's still warm, mix in 200 g of the rice flour until a dough forms. Add more flour until smooth and not sticky; if it's crumbly, add a little hot water.",
+   "Pinch off small pieces, roll into balls, and press a finger into the center of each to make a button shape.",
+   "Cook in boiling water for about 3 minutes, or until 30 seconds after they float.",
+   "Divide between two bowls and top with the garlic, spring onions and chili flakes.",
+   "Pour the hot oil over the top, stir in the soy sauce and vinegar, toss with the noodles and serve right away."
+  ],
+  "stores": [],
+  "tags": [
+   "homemade noodles",
+   "gluten free",
+   "chili oil"
+  ],
+  "time": "45 min",
+  "title": "Carrot button noodles",
+  "updatedAt": "2026-10-26T21:10:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-De48ShYh4K_-bites": {
+  "createdAt": "2026-10-30T22:40:00.000Z",
+  "creator": "@ournourishingtable",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "",
+    "qty": 0.333,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "coconut oil",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "tahini",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "desiccated coconut",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": false,
+    "guessNote": "",
+    "item": "dried cranberries",
+    "note": "",
+    "qty": 0.333,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": false,
+    "guessNote": "",
+    "item": "pepitas",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "hemp seeds",
+    "note": "",
+    "qty": 0.333,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "sesame seeds",
+    "note": "",
+    "qty": 0.333,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "puffed quinoa",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "dark chocolate",
+    "note": "",
+    "qty": 200,
+    "store": null,
+    "unit": "g"
+   }
+  ],
+  "level": "",
+  "loved": false,
+  "mealType": "Snack",
+  "notes": [
+   {
+    "date": "2026-10-30",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Full recipe from the creator's site: https://ournourishingtable.com/no-bake-energy-bites/"
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-30",
+    "asset": "d5b0c166a15d7f7a3c492e545dc23b9c",
+    "from": "video",
+    "id": "v1"
+   }
+  ],
+  "servings": 16,
+  "source": {
+   "url": "https://www.instagram.com/p/De48ShYh4K_/"
+  },
+  "status": "want",
+  "steps": [
+   "Line an 8 × 8 inch tin and a baking tray with parchment.",
+   "Mix the coconut, cranberries, pepitas, hemp seeds, sesame seeds and puffed quinoa in a large bowl.",
+   "Warm the maple syrup, coconut oil and tahini in a small saucepan over low heat, whisking. Once it bubbles, pour it over the dry ingredients and stir well.",
+   "Press firmly into the tin in an even layer and freeze for about 1 hour.",
+   "Melt the chocolate in a bowl over simmering water.",
+   "Cut the slab into 2-inch squares. Dip the bottom of each in chocolate, set on the tray and drizzle more over the top. Chill until set.",
+   "Store in an airtight container in the fridge."
+  ],
+  "stores": [],
+  "tags": [
+   "no bake",
+   "meal prep",
+   "freezer"
+  ],
+  "time": "1 hr 25 min",
+  "title": "No-bake energy bites",
+  "updatedAt": "2026-10-30T22:40:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-De48ShYh4K_-oats": {
+  "createdAt": "2026-10-30T22:40:00.000Z",
+  "creator": "@ournourishingtable",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "rolled oats",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "chia seeds",
+    "note": "for the oats",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "almond butter",
+    "note": "",
+    "qty": 4,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "vanilla extract",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "Greek yogurt",
+    "note": "for the oats",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "soy milk",
+    "note": "or any milk",
+    "qty": 1.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "for the oats",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "unflavored protein powder",
+    "note": "",
+    "qty": 0.333,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Frozen",
+    "guess": false,
+    "guessNote": "",
+    "item": "frozen raspberries",
+    "note": "for the compote",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "for the compote",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "chia seeds",
+    "note": "for the compote",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "Greek yogurt",
+    "note": "to serve",
+    "qty": 0.333,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "fresh raspberries",
+    "note": "to serve",
+    "qty": 125,
+    "store": null,
+    "unit": "g"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [
+   {
+    "date": "2026-10-30",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Full recipe from the creator's site: https://ournourishingtable.com/high-protein-overnight-oats/"
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-30",
+    "asset": "6d634b53f2728633ce8081c3cfaf4dfc",
+    "from": "video",
+    "id": "v1"
+   }
+  ],
+  "servings": 4,
+  "source": {
+   "url": "https://www.instagram.com/p/De48ShYh4K_/"
+  },
+  "status": "want",
+  "steps": [
+   "Whisk the oats, chia seeds, almond butter, vanilla, yogurt, milk, maple syrup and protein powder in a large bowl. Cover and chill for 1–2 hours.",
+   "For the compote, warm the frozen raspberries, maple syrup and 2 tbsp water in a saucepan over low heat, stirring now and then, for 5 minutes.",
+   "Stir in the chia seeds. Once the compote starts to thicken, take it off the heat and let it cool.",
+   "Divide the compote between 4 jars, then top with the oats, a spoonful of yogurt and fresh raspberries.",
+   "Keeps in the fridge with lids on for up to 4 days."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "make ahead",
+   "jars"
+  ],
+  "time": "15 min + chill",
+  "title": "Raspberry chia overnight oats",
+  "updatedAt": "2026-10-30T22:40:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-De48ShYh4K_-salad": {
+  "createdAt": "2026-10-30T22:40:00.000Z",
+  "creator": "@ournourishingtable",
+  "ingredients": [
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "zucchini",
+    "note": "medium, sliced into rounds",
+    "qty": 4,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "red onion",
+    "note": "cut into thin wedges",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cherry tomatoes",
+    "note": "",
+    "qty": 200,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "extra virgin olive oil",
+    "note": "for roasting",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "quinoa",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "chicken broth",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "flat-leaf parsley",
+    "note": "small, roughly chopped",
+    "qty": 1,
+    "store": null,
+    "unit": "bunch"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "arugula",
+    "note": "",
+    "qty": 60,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": false,
+    "guessNote": "",
+    "item": "pepitas",
+    "note": "toasted",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "goat cheese",
+    "note": "",
+    "qty": 100,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "extra virgin olive oil",
+    "note": "for the dressing",
+    "qty": 40,
+    "store": null,
+    "unit": "ml"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "lemon juice",
+    "note": "about 1 lemon",
+    "qty": 40,
+    "store": null,
+    "unit": "ml"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "Dijon mustard",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "honey",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tsp"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Lunch",
+  "notes": [
+   {
+    "date": "2026-10-30",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Full recipe from the creator's site: https://ournourishingtable.com/roasted-zucchini-and-quinoa-salad"
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-30",
+    "asset": "f8ab85ec3e29218cbb1ce79cefa8afea",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-30",
+    "asset": "edb3c91a95bd4dfcaf52c786440ccd3d",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 4,
+  "source": {
+   "url": "https://www.instagram.com/p/De48ShYh4K_/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 350°F (fan) and line a large baking tray with parchment.",
+   "Rinse the quinoa three times and drain. Put it in a saucepan with the broth and a pinch of salt and bring to a boil.",
+   "Once most of the liquid is absorbed, turn the heat to low, cover and cook until the bubbling stops. Turn off the heat and let it steam, lid on, for 10 minutes. Fluff with a fork.",
+   "Toss the zucchini, red onion and cherry tomatoes with the olive oil, salt and pepper on the tray. Spread in one layer and roast for 25 minutes.",
+   "Whisk the dressing: olive oil, lemon juice, Dijon and honey, with a pinch of salt.",
+   "Let the quinoa and veggies cool, then toss them with the parsley, arugula and dressing.",
+   "Top with crumbled goat cheese and toasted pepitas. Keeps in containers in the fridge for up to 4 days, even dressed."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "packed lunch",
+   "sheet pan"
+  ],
+  "time": "40 min",
+  "title": "Roasted zucchini quinoa salad",
+  "updatedAt": "2026-10-30T22:40:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-De48ShYh4K_-slice": {
+  "createdAt": "2026-10-30T22:40:00.000Z",
+  "creator": "@ournourishingtable",
+  "ingredients": [
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "eggs",
+    "note": "large",
+    "qty": 6,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "zucchini",
+    "note": "large, grated",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "carrot",
+    "note": "large, finely grated",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "brown onion",
+    "note": "grated",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "green onions",
+    "note": "finely sliced",
+    "qty": 5,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "buckwheat flour",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "arrowroot flour",
+    "note": "or tapioca starch",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "baking powder",
+    "note": "",
+    "qty": 2,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "sea salt flakes",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "extra virgin olive oil",
+    "note": "",
+    "qty": 0.667,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cherry tomatoes",
+    "note": "halved",
+    "qty": 100,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Meat & Seafood",
+    "guess": false,
+    "guessNote": "",
+    "item": "bacon",
+    "note": "optional, thinly sliced",
+    "qty": 2,
+    "store": null,
+    "unit": "slice"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Snack",
+  "notes": [
+   {
+    "date": "2026-10-30",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Full recipe from the creator's site: https://ournourishingtable.com/gluten-free-zucchini-slice/"
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-30",
+    "asset": "c9d7d46d8c420b6e9312e7b513c9e2ed",
+    "from": "video",
+    "id": "v1"
+   }
+  ],
+  "servings": 12,
+  "source": {
+   "url": "https://www.instagram.com/p/De48ShYh4K_/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 350°F and grease a large baking dish.",
+   "Crack the eggs into a large bowl.",
+   "Add the olive oil, zucchini, carrot, onion and green onions. Sift in the buckwheat flour, arrowroot, baking powder, salt and pepper.",
+   "Whisk with a fork until well combined. Stir in the bacon if using.",
+   "Spread into the dish and top with the halved cherry tomatoes.",
+   "Bake for 45 minutes, then slice. Good warm or cold in a lunchbox."
+  ],
+  "stores": [],
+  "tags": [
+   "meal prep",
+   "gluten free",
+   "dairy free"
+  ],
+  "time": "1 hr",
+  "title": "Gluten-free zucchini slice",
+  "updatedAt": "2026-10-30T22:40:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-De5XNdKBcAX": {
+  "createdAt": "2026-10-26T21:30:00.000Z",
+  "creator": "@makayla_thomas_fit",
+  "ingredients": [
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": false,
+    "guessNote": "",
+    "item": "Oreo Thins",
+    "note": "2 for the crust, 1 for the middle, 1 on top",
+    "qty": 4,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": true,
+    "guessNote": "Filling is from her cookbook; usual fluff recipe",
+    "item": "Greek yogurt",
+    "note": "for the filling",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "Filling is from her cookbook; usual fluff recipe",
+    "item": "sugar-free chocolate pudding mix",
+    "note": "for the filling",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Frozen",
+    "guess": true,
+    "guessNote": "Filling is from her cookbook; usual fluff recipe",
+    "item": "light whipped topping",
+    "note": "for the filling",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": false,
+    "guessNote": "",
+    "item": "gummy worms",
+    "note": "for topping",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "95410c118b8711ae20322abd24ae3d35",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "1c4da5a4c9949515e02ba4984805aef3",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 1,
+  "source": {
+   "url": "https://www.instagram.com/p/De5XNdKBcAX/"
+  },
+  "status": "want",
+  "steps": [
+   "Crush 2 Oreo Thins into the bottom of a small glass cup.",
+   "Mix the filling until thick, like a no-bake cheesecake.",
+   "Spread half the filling over the crust.",
+   "Crush 1 more Oreo Thin over the top, then add the rest of the filling.",
+   "Crush the last Oreo Thin on top and add gummy worms. Keep in the fridge."
+  ],
+  "stores": [],
+  "tags": [
+   "no bake",
+   "single serve",
+   "halloween"
+  ],
+  "time": "10 min",
+  "title": "Halloween dirt pudding fluff cups",
+  "updatedAt": "2026-10-26T21:30:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DeFFglzh477": {
+  "createdAt": "2026-10-30T22:40:00.000Z",
+  "creator": "@imcurrentlycraving",
+  "ingredients": [
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "cottage cheese",
+    "note": "for the dough",
+    "qty": 1,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "pumpkin puree",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "for the dough",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "vanilla extract",
+    "note": "a dash",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "The caption just says pumpkin spice, no amount.",
+    "item": "pumpkin pie spice",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "The caption doesn't give an amount.",
+    "item": "ground cloves",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "flour",
+    "note": "plus a little for rolling",
+    "qty": 2,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "medjool dates",
+    "note": "pitted, soaked in water",
+    "qty": 8,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "for the filling",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "The caption just says cinnamon, no amount.",
+    "item": "cinnamon",
+    "note": "plus extra for dusting",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "cottage cheese",
+    "note": "for the frosting",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "maple syrup",
+    "note": "for the frosting",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   }
+  ],
+  "level": "aspirational",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-30",
+    "asset": "39162e342c1f9b65a51c9fad8baf5b52",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-30",
+    "asset": "90480fc4aa86850e94fc8072467eaedb",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 6,
+  "source": {
+   "url": "https://www.instagram.com/p/DeFFglzh477/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 350°F.",
+   "Blend the cottage cheese, pumpkin, maple syrup, vanilla, pumpkin spice, cloves and salt until smooth.",
+   "Add the mixture to a bowl with the flour and mix (or use a stand mixer) until a ball of dough forms.",
+   "Roll the dough out on a lightly floured surface.",
+   "For the filling, blend the soaked dates, cinnamon and maple syrup with a splash of water until smooth.",
+   "Spread the date filling over the dough (save a little for the frosting), roll it up and slice into 6 rolls.",
+   "Bake for 30–40 minutes.",
+   "While they bake, blend the leftover date filling with the 1/4 cup cottage cheese and maple syrup to make the frosting.",
+   "Spread the frosting over the warm rolls and dust with cinnamon."
+  ],
+  "stores": [],
+  "tags": [
+   "fall",
+   "baking",
+   "date filling"
+  ],
+  "time": "50 min",
+  "title": "Pumpkin cottage cheese cinnamon rolls",
+  "updatedAt": "2026-10-30T22:40:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DeFaF2kyZBO": {
+  "createdAt": "2026-10-26T21:10:00.000Z",
+  "creator": "@thrivekenzie",
+  "ingredients": [
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "pumpkin puree",
+    "note": "",
+    "qty": 180,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "egg whites",
+    "note": "liquid",
+    "qty": 195,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "egg",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "arrowroot",
+    "note": "",
+    "qty": 8,
+    "store": null,
+    "unit": "g"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "Caption says vanilla but not how much",
+    "item": "vanilla",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "Caption doesn't give an amount",
+    "item": "pumpkin pie spice",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": true,
+    "guessNote": "Topping amount not stated",
+    "item": "Greek yogurt",
+    "note": "for topping",
+    "qty": 0.33,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Snacks & Drinks",
+    "guess": true,
+    "guessNote": "Topping amount not stated",
+    "item": "almonds",
+    "note": "diced, for topping",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Breakfast",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "8a674ad49a68cc27c6056ccb629a78a0",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "8051947fd27404b04e8f487f75f72b90",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 1,
+  "source": {
+   "url": "https://www.instagram.com/p/DeFaF2kyZBO/"
+  },
+  "status": "want",
+  "steps": [
+   "In a microwave-safe bowl, whisk the pumpkin puree, egg whites, egg, arrowroot, vanilla, pumpkin pie spice and salt until smooth.",
+   "Microwave for 60 seconds, then stir.",
+   "Microwave another 30 to 45 seconds, until set.",
+   "Let it sit for 1 to 2 minutes.",
+   "Top with Greek yogurt and diced almonds."
+  ],
+  "stores": [],
+  "tags": [
+   "microwave",
+   "warm breakfast",
+   "no stove"
+  ],
+  "time": "5 min",
+  "title": "Microwave pumpkin custard",
+  "updatedAt": "2026-10-26T21:10:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DeZtqGRKQOw": {
+  "createdAt": "2026-10-30T22:40:00.000Z",
+  "creator": "@quinnstrange",
+  "ingredients": [
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "bananas",
+    "note": "1 per pint",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "Amount not shown in the video.",
+    "item": "vanilla bean paste",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "salt",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "pinch"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": true,
+    "guessNote": "She pours to the pint's fill line; this is about how much two pints take.",
+    "item": "milk",
+    "note": "to the fill line",
+    "qty": 1.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "Looks like one scoop per pint.",
+    "item": "scoops vanilla protein powder",
+    "note": "1 per pint (she uses Truvani)",
+    "qty": 2,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": true,
+    "guessNote": "Amount not shown in the video.",
+    "item": "pumpkin pie spice",
+    "note": "for the pumpkin pie pint",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "Amount not shown in the video.",
+    "item": "pumpkin puree",
+    "note": "for the pumpkin pie pint",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": true,
+    "guessNote": "Amount not shown in the video.",
+    "item": "chocolate chips",
+    "note": "for topping",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dessert",
+  "notes": [
+   {
+    "date": "2026-10-30",
+    "id": "src1",
+    "kind": "Note",
+    "text": "The caption has no recipe; ingredients come from the video and the amounts are estimates. The video shows two pints: banana bread, and a pumpkin pie version."
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-30",
+    "asset": "6481a48a3f4e70edb3630361c58550ea",
+    "from": "video",
+    "id": "v1"
+   }
+  ],
+  "servings": 2,
+  "source": {
+   "url": "https://www.instagram.com/p/DeZtqGRKQOw/"
+  },
+  "status": "want",
+  "steps": [
+   "Mash one banana into the bottom of each Ninja Creami pint.",
+   "Add the vanilla bean paste, a pinch of salt and the protein powder to each.",
+   "For the pumpkin pie pint, also add the pumpkin puree and pumpkin pie spice.",
+   "Pour in milk to the fill line and mix well.",
+   "Freeze for at least 6 hours, ideally 24.",
+   "Spin on the Ice Cream setting. If it's crumbly, re-spin (she spun hers twice).",
+   "Top the banana bread pint with chocolate chips."
+  ],
+  "stores": [],
+  "tags": [
+   "ninja creami",
+   "frozen treat",
+   "make ahead"
+  ],
+  "time": "5 min + 24 hr freeze",
+  "title": "Banana bread Ninja Creami",
+  "updatedAt": "2026-10-30T22:40:00.000Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DeecDpcoCVF": {
+  "createdAt": "2026-10-26T18:30:00.000Z",
+  "creator": "@parsleyandprosecco",
+  "ingredients": [
+   {
+    "aisle": "Meat & Seafood",
+    "guess": false,
+    "guessNote": "",
+    "item": "salmon",
+    "note": "skinned, center cut, cubed",
+    "qty": 2,
+    "store": null,
+    "unit": "lb"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "fresh ginger",
+    "note": "grated (about 1 knob)",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "garlic",
+    "note": "grated",
+    "qty": 5,
+    "store": null,
+    "unit": "clove"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "soy sauce",
+    "note": "for the salmon",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "rice wine vinegar",
+    "note": "for the salmon",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "sesame oil",
+    "note": "for the salmon",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "honey",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "sesame seeds",
+    "note": "for the salmon",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "Persian cucumbers",
+    "note": "sliced (4 to 5)",
+    "qty": 4.5,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "soy sauce",
+    "note": "for the cucumber salad",
+    "qty": 2,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "sesame oil",
+    "note": "for the cucumber salad",
+    "qty": 0.5,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "rice wine vinegar",
+    "note": "for the cucumber salad",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "sesame seeds",
+    "note": "for the cucumber salad",
+    "qty": 1,
+    "store": null,
+    "unit": "tsp"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "cauliflower rice",
+    "note": "uncooked, to serve",
+    "qty": 2,
+    "store": "Trader Joe's",
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "avocado",
+    "note": "sliced, to serve",
+    "qty": 0.5,
+    "store": null,
+    "unit": ""
+   }
+  ],
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [],
+  "photos": [
+   {
+    "added": "2026-10-26",
+    "asset": "7dc1a675a639c53a7459643778556d94",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "d2b4f2f15d643d3194277a9e65936489",
+    "from": "video",
+    "id": "v2"
+   },
+   {
+    "added": "2026-10-26",
+    "asset": "56fe8c87658c050f99a3357883f6489b",
+    "from": "video",
+    "id": "v3"
+   }
+  ],
+  "servings": 4,
+  "source": {
+   "url": "https://www.instagram.com/reel/DeecDpcoCVF/"
+  },
+  "status": "want",
+  "steps": [
+   "Cut the salmon into bite-size cubes and put them in a bowl.",
+   "Start the rice.",
+   "Grate the ginger and garlic, then stir them into the soy sauce, rice wine vinegar, sesame oil and honey.",
+   "Pour the sauce over the salmon and toss to coat.",
+   "Slice the cucumbers and toss with the soy sauce, sesame oil, rice wine vinegar and sesame seeds for the cucumber salad.",
+   "Sear the salmon in a hot pan, then add the rest of the sauce and let it reduce until sticky. Finish with sesame seeds.",
+   "Serve the salmon over rice with the cucumber salad and sliced avocado."
+  ],
+  "stores": [
+   "Trader Joe's"
+  ],
+  "tags": [
+   "meal prep",
+   "bowls",
+   "cucumber salad"
+  ],
+  "time": "30 min",
+  "title": "Honey soy salmon bowls",
+  "updatedAt": "2026-10-28T12:30:37.105Z"
+ },
+ "users/u_8kDDGYq6vX2h4m7nJulXfw/recipes/ig-DfDcLVaRoIb": {
+  "createdAt": "2026-10-30T22:40:00.000Z",
+  "creator": "@fitness4lazygirls",
+  "ingredients": [
+   {
+    "aisle": "Meat & Seafood",
+    "guess": false,
+    "guessNote": "",
+    "item": "salmon fillet",
+    "note": "skinless",
+    "qty": 4,
+    "store": null,
+    "unit": "oz"
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "Dijon mustard",
+    "note": "",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "lemon",
+    "note": "juiced, used throughout",
+    "qty": 1,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Spices & Sauces",
+    "guess": false,
+    "guessNote": "",
+    "item": "paprika",
+    "note": "to taste",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "fresh dill",
+    "note": "optional, plus 1 tbsp chopped for the salad",
+    "qty": null,
+    "store": null,
+    "unit": ""
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "orzo",
+    "note": "dry",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Pantry",
+    "guess": false,
+    "guessNote": "",
+    "item": "chicken stock",
+    "note": "",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": true,
+    "guessNote": "The recipe says garlic to taste.",
+    "item": "garlic",
+    "note": "minced",
+    "qty": 1,
+    "store": null,
+    "unit": "clove"
+   },
+   {
+    "aisle": "Dairy & Eggs",
+    "guess": false,
+    "guessNote": "",
+    "item": "parmesan",
+    "note": "grated",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   },
+   {
+    "aisle": "Frozen",
+    "guess": false,
+    "guessNote": "",
+    "item": "frozen corn",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Frozen",
+    "guess": false,
+    "guessNote": "",
+    "item": "frozen shelled edamame",
+    "note": "",
+    "qty": 0.25,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "cucumber",
+    "note": "chopped",
+    "qty": 0.5,
+    "store": null,
+    "unit": "cup"
+   },
+   {
+    "aisle": "Produce",
+    "guess": false,
+    "guessNote": "",
+    "item": "red onion",
+    "note": "diced",
+    "qty": 1,
+    "store": null,
+    "unit": "tbsp"
+   }
+  ],
+  "level": "easy",
+  "loved": false,
+  "mealType": "Dinner",
+  "notes": [
+   {
+    "date": "2026-10-30",
+    "id": "src1",
+    "kind": "Note",
+    "text": "Full recipe from the creator's Substack: https://fitness4lazygirls.substack.com/p/lemon-dijon-salmon-with-orzo-and"
+   }
+  ],
+  "photos": [
+   {
+    "added": "2026-10-30",
+    "asset": "bbf36c2b9e14e2f1ff49d33f37f30ef2",
+    "from": "video",
+    "id": "v1"
+   },
+   {
+    "added": "2026-10-30",
+    "asset": "666d204e702b6c28191f9a59b3102c20",
+    "from": "video",
+    "id": "v2"
+   }
+  ],
+  "servings": 1,
+  "source": {
+   "url": "https://www.instagram.com/p/DfDcLVaRoIb/"
+  },
+  "status": "want",
+  "steps": [
+   "Heat the oven to 400°F.",
+   "Season the salmon with salt, pepper, paprika and garlic powder. Brush with Dijon, squeeze over some lemon juice and sprinkle with dill.",
+   "Bake for 12–15 minutes, depending on thickness, until cooked through.",
+   "Meanwhile, put the orzo, stock, garlic, salt and pepper in a small saucepan. Simmer for 8–10 minutes until the orzo is tender and most of the liquid is absorbed, adding a splash more stock or water if needed.",
+   "Take the orzo off the heat and stir in the juice of half the lemon and the parmesan.",
+   "Microwave the corn and edamame for about a minute to thaw. Toss with the cucumber, red onion, chopped dill (or parsley), a squeeze of lemon, salt and pepper.",
+   "Serve the salmon with the orzo and salad, with extra lemon and dill if you like."
+  ],
+  "stores": [],
+  "tags": [
+   "one pan",
+   "quick",
+   "salmon"
+  ],
+  "time": "20 min",
+  "title": "Lemon Dijon salmon with orzo & corn salad",
+  "updatedAt": "2026-10-30T22:40:00.000Z"
+ },
+ "usernames/nikkicooks": {
+  "at": "2026-12-07T22:30:50.186Z",
+  "uid": "u_8kDDGYq6vX2h4m7nJulXfw"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/settings": {
+  "appName": "Recipe Builder",
+  "diet": {
+   "allergens": [
+    "wheat"
+   ],
+   "avoid": [],
+   "diets": [
+    "dairyfree"
+   ]
+  },
+  "mainStore": "Vons",
+  "palette": "terracotta",
+  "pantry": [
+   "Olive oil",
+   "Salt",
+   "Black pepper",
+   "Garlic powder"
+  ],
+  "stores": [
+   "Trader Joe's",
+   "Vons",
+   "Whole Foods",
+   "Gelson's",
+   "Harris Teeter"
+  ]
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/plans/weeks/2026-10-26": {
+  "cells": {
+   "0|dinner": [
+    {
+     "id": "exp1",
+     "kind": "cook",
+     "name": "Hot honey chicken bowls",
+     "rid": "ex-hot-honey"
+    }
+   ],
+   "1|lunch": [
+    {
+     "id": "exp2",
+     "kind": "prep",
+     "name": "Hot honey chicken bowls",
+     "rid": "ex-hot-honey"
+    }
+   ],
+   "2|dinner": [
+    {
+     "id": "exp3",
+     "kind": "cook",
+     "name": "Turkey taco lettuce wraps",
+     "rid": "ex-taco-wraps"
+    }
+   ],
+   "3|lunch": [
+    {
+     "id": "exp4",
+     "kind": "prep",
+     "name": "Turkey taco lettuce wraps",
+     "rid": "ex-taco-wraps"
+    }
+   ]
+  },
+  "days": {},
+  "prep": {
+   "at": "2026-10-28T16:06:08.168Z",
+   "meals": [
+    {
+     "day": 0,
+     "id": "cqod6ax3siw",
+     "kind": "prep",
+     "meal": "breakfast",
+     "name": "Pesto, spinach & feta egg cups",
+     "rid": "ig-DasA76LRyyT-eggs",
+     "why": "Egg cups reheat fast before the day starts."
+    },
+    {
+     "day": 0,
+     "id": "s1jsfc73siw",
+     "kind": "snack",
+     "meal": "snacks",
+     "name": "Bean salad dip with crispy tortilla chips",
+     "rid": "ig-C3pwvB3O4Fc",
+     "why": "Easy, satisfying grab-and-go snack before afternoon practice."
+    },
+    {
+     "day": 1,
+     "id": "ur95y7x3siw",
+     "kind": "prep",
+     "meal": "breakfast",
+     "name": "Pesto, spinach & feta egg cups",
+     "rid": "ig-DasA76LRyyT-eggs",
+     "why": "Leftover egg cups from the Sunday batch."
+    },
+    {
+     "day": 1,
+     "id": "r9m79md3siw",
+     "kind": "snack",
+     "meal": "snacks",
+     "name": "Cottage cheese cookie dough",
+     "rid": "ig-C4--uo8RdaI",
+     "why": "Ready-made snack to refuel after afternoon workout."
+    },
+    {
+     "day": 2,
+     "id": "6uui8po3siw",
+     "kind": "prep",
+     "meal": "breakfast",
+     "name": "Pesto, spinach & feta egg cups",
+     "rid": "ig-DasA76LRyyT-eggs",
+     "why": "Leftover egg cups, no morning cooking."
+    },
+    {
+     "day": 2,
+     "id": "hwc2xgh3siw",
+     "kind": "prep",
+     "meal": "lunch",
+     "name": "Green goddess crunch salad",
+     "rid": "ex-green-goddess",
+     "why": "No-cook, fresh lunch that uses the cabbage, cilantro and lime also needed for the tacos."
+    },
+    {
+     "day": 2,
+     "id": "7wfd33x3siw",
+     "kind": "snack",
+     "meal": "snacks",
+     "name": "Bean salad dip with crispy tortilla chips",
+     "rid": "ig-C3pwvB3O4Fc",
+     "why": "Satisfying snack to fuel afternoon practice."
+    },
+    {
+     "day": 3,
+     "id": "aigayzw3siw",
+     "kind": "prep",
+     "meal": "breakfast",
+     "name": "Pesto, spinach & feta egg cups",
+     "rid": "ig-DasA76LRyyT-eggs",
+     "why": "Last of the fridge egg cups."
+    },
+    {
+     "day": 3,
+     "id": "q33ygzi3siw",
+     "kind": "snack",
+     "meal": "snacks",
+     "name": "Cottage cheese cookie dough",
+     "rid": "ig-C4--uo8RdaI",
+     "why": "Easy post-workout snack from the prepped batch."
+    },
+    {
+     "day": 3,
+     "id": "2gg6kui3siw",
+     "kind": "cook",
+     "meal": "dinner",
+     "name": "Honey soy salmon bowls",
+     "rid": "ig-DeecDpcoCVF",
+     "why": "Hearty meal after afternoon training; makes extra portions for Friday lunch."
+    },
+    {
+     "day": 4,
+     "id": "44aboxc3siw",
+     "kind": "cook",
+     "meal": "breakfast",
+     "name": "Banana cinnamon overnight oats",
+     "rid": "ig-CuKVBfyKgZf",
+     "why": "Quick 5-minute overnight oats."
+    },
+    {
+     "day": 4,
+     "id": "huifpri3siw",
+     "kind": "prep",
+     "meal": "lunch",
+     "name": "Honey soy salmon bowls",
+     "rid": "ig-DeecDpcoCVF",
+     "why": "Leftover salmon bowls from Thursday's batch."
+    },
+    {
+     "day": 4,
+     "id": "ozozjzl3siw",
+     "kind": "snack",
+     "meal": "snacks",
+     "name": "Miso edamame cucumber salad",
+     "rid": "ig-DaBxm8SRspp",
+     "why": "Light no-cook snack before afternoon activity, using the cucumbers and green onions left from the bowls."
+    },
+    {
+     "day": 4,
+     "id": "ibyyw8m3siw",
+     "kind": "cook",
+     "meal": "dinner",
+     "name": "Air fryer chicken fajitas",
+     "rid": "ig-C7wtv-UI_tn",
+     "why": "Starred, quick one-basket dinner after practice."
+    },
+    {
+     "day": 5,
+     "id": "1tlsfyb3siw",
+     "kind": "cook",
+     "meal": "breakfast",
+     "name": "Pistachio granola yogurt parfaits",
+     "rid": "ig-DasA76LRyyT-parfait",
+     "why": "A make-ahead parfait batch for a relaxed weekend morning."
+    },
+    {
+     "day": 5,
+     "id": "iyepihf3siw",
+     "kind": "prep",
+     "meal": "lunch",
+     "name": "Green goddess crunch salad",
+     "rid": "ex-green-goddess",
+     "why": "Leftover crunch salad base from the Sunday prep."
+    },
+    {
+     "day": 5,
+     "id": "ppozs893siw",
+     "kind": "snack",
+     "meal": "snacks",
+     "name": "Banana with peanut butter",
+     "rid": null,
+     "why": "Simple, easy snack before afternoon workout."
+    },
+    {
+     "day": 5,
+     "id": "rwprh6o3siw",
+     "kind": "cook",
+     "meal": "dinner",
+     "name": "Chili-lime shrimp tacos",
+     "rid": "ex-shrimp-tacos",
+     "why": "Quick 20-minute dinner after the workout, reusing cabbage, cilantro and limes."
+    },
+    {
+     "day": 6,
+     "id": "sdyi6sf3siw",
+     "kind": "prep",
+     "meal": "breakfast",
+     "name": "Pistachio granola yogurt parfaits",
+     "rid": "ig-DasA76LRyyT-parfait",
+     "why": "Leftover parfait from Saturday's batch."
+    },
+    {
+     "day": 6,
+     "id": "auz9oiw3siw",
+     "kind": "cook",
+     "meal": "lunch",
+     "name": "Pearl couscous & butter bean salad",
+     "rid": "ig-DasA76LRyyT-couscous",
+     "why": "Make-ahead Mediterranean lunch; Sunday has more time to cook."
+    },
+    {
+     "day": 6,
+     "id": "75qamgx3siw",
+     "kind": "snack",
+     "meal": "snacks",
+     "name": "Pumpkin cookie dough",
+     "rid": "ig-DOuCejcjRBV",
+     "why": "Easy no-bake snack to have on hand after afternoon activity."
+    },
+    {
+     "day": 6,
+     "id": "0ssfmf83siw",
+     "kind": "cook",
+     "meal": "dinner",
+     "name": "Mango miso edamame salad with crispy tofu",
+     "rid": "ig-DaajFH_xCAQ",
+     "why": "Sheet-pan dinner with more time on Sunday; leftovers can start next week's lunches."
+    }
+   ],
+   "sessions": [
+    {
+     "tasks": [
+      "Bake the pesto, spinach & feta egg cups, cool, and portion into containers (fridge for Mon to Thu, freeze the rest for later in the week)",
+      "Make the bean salad dip and keep the chopped veg and dip in a container; crisp the protein tortilla chips in the air fryer and store separately",
+      "Mix the green goddess crunch salad base (cabbage, cucumbers, green onions, cilantro) without dressing, and store dressing and lime on the side",
+      "Mix up the cottage cookie dough in the blender and portion into small containers for post-workout snacks",
+      "Assemble the banana cinnamon overnight oats for Friday the night before, not on Sunday, so the banana stays fresh"
+     ],
+     "when": "Sunday before"
+    }
+   ],
+   "summary": "Mon through Thu dinners and lunches are already set, so this plan fills breakfasts all week, Fri to Sun lunches and dinners, and snacks around the afternoon practices and workouts. One Sunday prep session makes grab-and-go breakfasts and snacks, and the recipes share cilantro, cucumber, cabbage, limes and avocado so produce gets used up. Fresh cooking stays quick and easy for the busy days."
+  }
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/0kvghasswkmul68lbwpv": {
+  "createdAt": "2026-10-26T20:56:56.519Z",
+  "recipeId": "ig-DaBxm8SRspp",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DaBxm8SRspp/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/0qrsj9sxp3oz423bg3b2": {
+  "createdAt": "2026-10-30T21:19:42.111Z",
+  "recipeId": "ig-DeFFglzh477",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DeFFglzh477/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/0vz1n7qw7oh1bmhrzq63": {
+  "createdAt": "2026-10-26T20:57:09.999Z",
+  "recipeId": "ig-DZpenSlxmN3",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DZpenSlxmN3/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/29p5dxstcsxsl1kcpyle": {
+  "createdAt": "2026-10-26T20:55:10.996Z",
+  "recipeId": "ig-Dbpk6T_soKF",
+  "status": "done",
+  "url": "https://www.instagram.com/p/Dbpk6T_soKF/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/2p10y3t36dm8i91nx1o1": {
+  "createdAt": "2026-10-26T21:00:18.791Z",
+  "recipeId": "ig-C4--uo8RdaI",
+  "status": "done",
+  "url": "https://www.instagram.com/p/C4--uo8RdaI/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/39pyvsql8tbjxycw7vo0": {
+  "createdAt": "2026-10-26T20:58:28.086Z",
+  "recipeId": "ig-DOuCejcjRBV",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DOuCejcjRBV/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/5zrq5pboq30eek2ymuf3": {
+  "createdAt": "2026-10-26T20:54:59.704Z",
+  "recipeId": "ig-DcBwWYtBwPk",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DcBwWYtBwPk/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/8bahc213d2y2bfpoalie": {
+  "createdAt": "2026-10-26T20:54:26.582Z",
+  "recipeId": "ig-DeFaF2kyZBO",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DeFaF2kyZBO/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/96lcecp9cc0otdog5q6q": {
+  "createdAt": "2026-10-26T20:59:10.482Z",
+  "recipeId": "ig-C3pwvB3O4Fc",
+  "status": "done",
+  "url": "https://www.instagram.com/p/C3pwvB3O4Fc/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/97g81wiqsio4e5obljms": {
+  "createdAt": "2026-10-26T20:59:25.308Z",
+  "recipeId": "ig-CtuxWG-pYqu",
+  "status": "done",
+  "url": "https://www.instagram.com/p/CtuxWG-pYqu/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/avbwkzqmkm9b7z8x4vro": {
+  "createdAt": "2026-10-26T21:00:45.625Z",
+  "recipeId": "ig-CuKVBfyKgZf",
+  "status": "done",
+  "url": "https://www.instagram.com/p/CuKVBfyKgZf/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/i97q8muhpljqifc1qu83": {
+  "createdAt": "2026-10-30T21:20:03.678Z",
+  "recipeId": "ig-De48ShYh4K_-oats",
+  "status": "done",
+  "url": "https://www.instagram.com/p/De48ShYh4K_/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/j5hj0rmp5bp2pced1jq3": {
+  "createdAt": "2026-10-26T20:56:37.411Z",
+  "recipeId": "ig-DasA76LRyyT-couscous",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DasA76LRyyT/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/le9djqq4sp0kymexg7je": {
+  "createdAt": "2026-10-26T20:58:52.437Z",
+  "recipeId": "ig-C7wtv-UI_tn",
+  "status": "done",
+  "url": "https://www.instagram.com/p/C7wtv-UI_tn/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/pxkvd35e5el69f38pyls": {
+  "createdAt": "2026-10-30T21:19:49.562Z",
+  "recipeId": "ig-DeZtqGRKQOw",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DeZtqGRKQOw/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/qii74fjbg50n81gydrxy": {
+  "createdAt": "2026-10-26T20:56:48.994Z",
+  "recipeId": "ig-DaajFH_xCAQ",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DaajFH_xCAQ/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/tp6lwnugz6xqlld98bdp": {
+  "createdAt": "2026-10-30T21:19:31.963Z",
+  "recipeId": "ig-DfDcLVaRoIb",
+  "status": "done",
+  "url": "https://www.instagram.com/p/DfDcLVaRoIb/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/vahe7h1uvozrz2iv54tw": {
+  "createdAt": "2026-10-26T20:59:40.857Z",
+  "recipeId": "ig-De5XNdKBcAX",
+  "status": "done",
+  "url": "https://www.instagram.com/p/De5XNdKBcAX/"
+ },
+ "data/users/u_8kDDGYq6vX2h4m7nJulXfw/imports/items/ywdpe9tqdr89npfgnnn4": {
+  "createdAt": "2026-10-26T18:20:31.192Z",
+  "recipeId": "ig-DeecDpcoCVF",
+  "status": "done",
+  "url": "https://www.instagram.com/reel/DeecDpcoCVF/?utm_source=ig_web_button_share_sheet&exln=MWQ1ZGUxMzBkMA=="
+ }
+}

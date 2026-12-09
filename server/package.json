@@ -1,0 +1,14 @@
+{
+  "name": "recipe-builder-local",
+  "version": "1.0.0",
+  "description": "Runs Recipe Builder in Chrome outside claude.ai",
+  "scripts": {
+    "start": "node server.mjs",
+    "share": "HOST=0.0.0.0 node server.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  },
+  "private": true
+}

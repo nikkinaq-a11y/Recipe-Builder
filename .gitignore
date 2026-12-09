@@ -6,3 +6,8 @@ importer/models/
 assets/Ingredients1.webp
 
 .DS_Store
+
+# Local server: installed packages and its live data (db.json, uploaded photos, import scratch)
+server/node_modules/
+server/state/
+server/.env

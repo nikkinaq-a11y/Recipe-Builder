@@ -1,6 +1,6 @@
 # Recipe Builder: handoff for a new chat
 
-Last updated 2026-12-07. Read this first, then `PLAN.md` for the full plan and history.
+Last updated 2026-12-09. Read this first, then `PLAN.md` for the full plan and history.
 
 ## What it is
 A recipe app, first built for the user only and now with accounts so classmates and friends can use it (for the
@@ -20,12 +20,22 @@ Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
   app asks new people for a username. Viewers need a claude.ai account and Contributor ("can use") access to save.
 - **Hosting later:** the user plans to move to Dokploy after the class. Then sign-in, the db, photo storage and the
   Claude calls (`sample`) all need replacing; restaurants could then query OpenStreetMap live.
-- **Moving the folder:** the user will move this folder into their multimedia class folder at the very end. Wait for
-  them to say so (they don't want to lose the chat thread).
+- **Folder:** moved on 2026-12-09 to `~/Documents/Duke/Current Classes/Multimedia Comms/Recipe Builder` (the final
+  project for the multimedia class). It sits inside the Current-Classes repo's folder but is its own repo; the parent
+  repo doesn't track it.
+- **Local version (2026-12-09):** `server/` runs the same `app/index.html` in Chrome at http://localhost:8787
+  (`cd server && npm start`). It stands in for claude.ai: a JSON db (`server/state/db.json`, seeded from
+  `server/seed.json`, a copy of the live db from 2026-12-09), sign-in (owner by default, `/?as=<name>` for a new person),
+  photo storage, and Claude (`claude -p` with the user's account, or the Claude API when `ANTHROPIC_API_KEY` is set).
+  It also imports queued reel links on its own (`server/importer.mjs`). See `server/README.md`. The live claude.ai
+  data and the local data are separate copies from 2026-12-09 on.
 - **Tests:** `tests/run.mjs` drives the app in headless Chrome against a mock db (see `tests/README.md`). Run it after
   app changes.
-- **Git repo:** this folder, branch `main`. It's local only, with no GitHub remote yet. The user was offered a
-  private GitHub repo and hasn't replied.
+- **Git repo:** this folder, branch `main`, pushed to the private GitHub repo `nikkinaq-a11y/Recipe-Builder`.
+  For the class turn-in, the repo has to be public (or the professor added) for the link to open.
+- **Photos restored 2026-12-09:** 9 dish photos from the 2026-10-30 imports were missing from `data/photos` (their
+  scratch files were gone). They were replaced with frames picked by the new importer from fresh downloads, saved
+  under the same asset ids, so the local version shows them. The claude.ai copies are the originals.
 - **Backup:** `data/` holds a snapshot of the database plus the dish photos (`data/photos/<assetId>.jpg`). Re-export
   and commit when the user asks to "back up the recipes".
 - **Style:** Red Hat Display, with bold two-tone one-line titles that are right-aligned. Default palette is "Garden"
@@ -147,11 +157,8 @@ Gotchas:
   cards.
 
 ## Open items
-- **Automatic imports.** The user said "trigger here for now". Options offered:
-  - a launchd timer on the Mac every 10–30 minutes running `claude -p` (recommended)
-  - an Apple Shortcut, possibly opened from the Import button (untested; may be blocked inside claude.ai)
-  The page can't contact the Mac directly.
-- **Private GitHub repo:** waiting on the user.
+- **Automatic imports.** Done in the local version (`server/importer.mjs`). On claude.ai they're still by hand
+  (steps above).
 - **Todoist** (send the grocery list / meal plan): planned, not built.
 - **Moving hosting off claude.ai** (GitHub Pages + Firebase) to drop the claude.ai bar: the user said "later".
 - **Food/medication journal:** a later phase. Written notes only, no scores.
