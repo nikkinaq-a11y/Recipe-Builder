@@ -33,7 +33,7 @@ Stores: Trader Joe's, Vons (main), Whole Foods, Gelson's, Harris Teeter.
   app changes.
 - **Git repo:** this folder, branch `main`, pushed to the private GitHub repo `nikkinaq-a11y/Recipe-Builder`.
   For the class turn-in, the repo has to be public (or the professor added) for the link to open.
-- **Photos restored 2026-12-09:** 9 dish photos from the 2026-10-30 imports were missing from `data/photos` (their
+- **Photos restored 2026-12-09:** 10 dish photos from the 2026-10-30 imports were missing from `data/photos` (their
   scratch files were gone). They were replaced with frames picked by the new importer from fresh downloads, saved
   under the same asset ids, so the local version shows them. The claude.ai copies are the originals.
 - **Backup:** `data/` holds a snapshot of the database plus the dish photos (`data/photos/<assetId>.jpg`). Re-export
