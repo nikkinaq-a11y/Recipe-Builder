@@ -1,6 +1,6 @@
 # Recipe Builder
 
-**Demo video:** [Recipe Builder Demo.mp4](Recipe%20Builder%20Demo.mp4) (6 min, website walkthrough)
+**Demo video:** [watch on YouTube](https://youtu.be/PnUZXshINJ0) (6 min, website walkthrough), or the file in this repo: [Recipe Builder Demo.mp4](Recipe%20Builder%20Demo.mp4)
 
 Turn saved food reels into recipes, a weekly meal plan, and a grocery list split by store. No calorie counting.
 
