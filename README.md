@@ -1,5 +1,7 @@
 # Recipe Builder
 
+**Demo video:** [Recipe Builder Demo.mp4](Recipe%20Builder%20Demo.mp4) (6 min, website walkthrough)
+
 Turn saved food reels into recipes, a weekly meal plan, and a grocery list split by store. No calorie counting.
 
 Final project for *Fundamentals of Web-Based Multimedia Communications: The Internet of Care* (Duke, Fall 2026).

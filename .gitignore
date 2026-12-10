@@ -12,3 +12,6 @@ server/node_modules/
 server/state/
 server/.env
 deploy/
+
+# Screen-recording master (12.8 GB); the tracked demo is the compressed Recipe Builder Demo.mp4
+*.mov
